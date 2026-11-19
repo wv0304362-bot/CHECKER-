@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>𝐵𝐴𝑁 𝐶𝐻𝐸𝐶𝐾𝐸𝑅 𝑍𝑅𝑋</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #111b21;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px 24px;
+    }
+
+    .top-bar {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      justify-content: flex-end;
+      padding: 8px 0 20px 0;
+    }
+
+    .dots-menu {
+      font-size: 22px;
+      color: #54656f;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 500;
+      color: #111b21;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: #54656f;
+      line-height: 1.45;
+      margin-bottom: 28px;
+    }
+
+    .subtitle a {
+      color: #008069;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .country-box {
+      width: 100%;
+      max-width: 280px;
+      border-bottom: 1.5px solid #00a884;
+      padding: 8px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .country-title {
+      width: 100%;
+      text-align: center;
+      font-size: 16px;
+      color: #111b21;
+      font-weight: 500;
+    }
+
+    .dropdown-arrow {
+      color: #00a884;
+      font-size: 12px;
+      position: absolute;
+      right: 6px;
+    }
+
+    .phone-row {
+      width: 100%;
+      max-width: 280px;
+      display: flex;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .ddi-box {
+      width: 68px;
+      border-bottom: 1.5px solid #00a884;
+      display: flex;
+      align-items: center;
+      padding: 6px 4px;
+      font-size: 16px;
+      color: #111b21;
+    }
+
+    .ddi-box span {
+      color: #54656f;
+      margin-right: 4px;
+    }
+
+    .ddi-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      color: #111b21;
+      background: transparent;
+    }
+
+    .number-box {
+      flex: 1;
+      border-bottom: 2px solid #00a884;
+      padding: 6px 4px;
+    }
+
+    .number-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      color: #111b21;
+      background: transparent;
+    }
+
+    .number-input::placeholder {
+      color: #8696a0;
+    }
+
+    .btn-checker {
+      width: 100%;
+      padding: 13px;
+      border-radius: 24px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      background-color: #e9edef;
+      color: #8696a0;
+      cursor: not-allowed;
+      transition: all 0.2s ease;
+    }
+
+    .btn-checker.active {
+      background-color: #00a884;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .btn-checker.active:hover {
+      background-color: #008f6f;
+    }
+
+    .divider {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      margin: 28px 0 18px 0;
+      color: #8696a0;
+      font-size: 13px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: #e9edef;
+    }
+
+    .divider span {
+      padding: 0 14px;
+    }
+
+    .meta-info {
+      font-size: 13.5px;
+      color: #54656f;
+      line-height: 1.4;
+      margin-bottom: 18px;
+    }
+
+    .profile-card {
+      width: 100%;
+      border: 1px solid #e9edef;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      text-align: left;
+    }
+
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: #111b21;
+      color: #00a884;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .profile-texts .small-label {
+      font-size: 12px;
+      color: #54656f;
+      margin-bottom: 2px;
+    }
+
+    .profile-texts .handle {
+      font-size: 13px;
+      font-weight: 600;
+      color: #111b21;
+    }
+
+    .arrow-right {
+      color: #54656f;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .status-box {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #008069;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="dots-menu">⋮</div>
+  </div>
+
+  <div class="container">
+    <h1>𝐶𝐻𝐸𝐶𝐾 𝐵𝑌 𝐿𝑂𝑇𝑈𝑍𝐼𝑁</h1>
+
+    <p class="subtitle">
+      Insira o número com DDD para verificar o status no WhatsApp via Umnico Checker.<br>
+      <a href="https://umnico.com/tools/whatsapp-checker/" target="_blank">Abrir ferramenta direta</a>
+    </p>
+
+    <div class="country-box">
+      <div class="country-title">𝐵𝐴𝑁 𝐶𝐻𝐸𝐶𝐾𝐸𝑅 𝑍𝑅𝑋</div>
+      <span class="dropdown-arrow">▼</span>
+    </div>
+
+    <div class="phone-row">
+      <div class="ddi-box">
+        <span>+</span>
+        <input type="tel" id="ddi" class="ddi-input" value="55" maxlength="4">
+      </div>
+      <div class="number-box">
+        <input type="tel" id="phone" class="number-input" placeholder="Número de telefone" maxlength="15">
+      </div>
+    </div>
+
+    <button id="checkBtn" class="btn-checker" disabled>𝐶𝐻𝐸𝐾𝐸𝑅</button>
+    <div id="statusMsg" class="status-box">Número copiado! Redirecionando para o Umnico Checker...</div>
+
+    <div class="divider"><span>ou</span></div>
+
+    <p class="meta-info">
+      Use a verificação rápida para consultar o status da conta e economize tempo.
+    </p>
+
+    <div class="profile-card">
+      <div class="profile-left">
+        <div class="avatar">ZRX</div>
+        <div class="profile-texts">
+          <div class="small-label">Desenvolvido por</div>
+          <div class="handle">༺𝐿𝑂𝑇𝑈𝑋༻†༺ZRX༻</div>
+        </div>
+      </div>
+      <div class="arrow-right">›</div>
+    </div>
+  </div>
+
+  <script>
+    const ddiInput = document.getElementById('ddi');
+    const phoneInput = document.getElementById('phone');
+    const checkBtn = document.getElementById('checkBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    function validateInput() {
+      const cleanPhone = phoneInput.value.replace(/\D/g, '');
+      if (cleanPhone.length >= 8) {
+        checkBtn.disabled = false;
+        checkBtn.classList.add('active');
+      } else {
+        checkBtn.disabled = true;
+        checkBtn.classList.remove('active');
+      }
+    }
+
+    phoneInput.addEventListener('input', validateInput);
+
+    checkBtn.addEventListener('click', () => {
+      const cleanDdi = ddiInput.value.replace(/\D/g, '');
+      const cleanPhone = phoneInput.value.replace(/\D/g, '');
+      const fullNumber = `+${cleanDdi}${cleanPhone}`;
+
+      // Copia o número formatado automaticamente para facilitar colar no site
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(fullNumber).catch(() => {});
+      }
+
+      statusMsg.style.display = 'block';
+
+      setTimeout(() => {
+        window.open('https://umnico.com/tools/whatsapp-checker/', '_blank');
+      }, 600);
+    });
+  </script>
+
+</body>
+</html>
