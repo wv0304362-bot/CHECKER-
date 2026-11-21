@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Realm of Classes — Pixel Side-Scroller v0.2</title>
+  <title>Realm of Classes — Pixel RPG v0.3</title>
   <style>
     :root {
-      --bg: #0b0c10;
-      --panel: #141620;
-      --panel-2: #1c1f2e;
+      --bg: #0a0b10;
+      --panel: #131520;
+      --panel-2: #1b1e2e;
       --border: #2e344d;
       --text: #f3f4f8;
       --muted: #9aa1b8;
@@ -47,14 +47,14 @@
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      background: #0b0c12;
+      background: #0a0b10;
       padding: 12px;
       overflow-y: auto;
     }
 
     .creator-card {
       width: 100%;
-      max-width: 900px;
+      max-width: 920px;
       background: var(--panel);
       border: 2px solid var(--border);
       padding: 16px;
@@ -88,7 +88,7 @@
 
     .creator-grid {
       display: grid;
-      grid-template-columns: 220px 1fr;
+      grid-template-columns: 230px 1fr;
       gap: 16px;
     }
 
@@ -99,7 +99,7 @@
     }
 
     .preview-box {
-      background: #0e1018;
+      background: #0d1018;
       border: 2px solid var(--border);
       padding: 12px;
       display: flex;
@@ -110,9 +110,8 @@
     }
 
     #previewCanvas {
-      width: 160px;
-      height: 180px;
-      background: linear-gradient(180deg, #1d2b44 0%, #2a3f5f 72%, #2d4a22 72%, #3b2618 82%);
+      width: 176px;
+      height: 196px;
       border: 2px solid var(--border);
     }
 
@@ -240,7 +239,7 @@
       padding: 7px 10px;
     }
 
-    /* ================= TELA DO JOGO (2D DE LADO) ================= */
+    /* ================= TELA DO JOGO ================= */
     #gameScreen {
       position: fixed;
       inset: 0;
@@ -268,7 +267,7 @@
     }
 
     .hud-card {
-      background: rgba(16, 18, 28, 0.88);
+      background: rgba(14, 16, 26, 0.9);
       border: 2px solid var(--border);
       padding: 7px 10px;
       pointer-events: auto;
@@ -370,7 +369,7 @@
       color: var(--gold);
     }
 
-    /* ================= CONTROLES TOUCH LATERAIS ================= */
+    /* ================= CONTROLES TOUCH ================= */
     .touch-dpad {
       position: fixed;
       left: 14px;
@@ -393,7 +392,7 @@
     .pad-btn {
       width: 62px;
       height: 62px;
-      background: rgba(24, 28, 44, 0.85);
+      background: rgba(24, 28, 44, 0.88);
       border: 2px solid #64748b;
       color: #fff;
       font-weight: bold;
@@ -409,7 +408,7 @@
     .action-btn {
       width: 68px;
       height: 68px;
-      background: rgba(225, 29, 72, 0.85);
+      background: rgba(225, 29, 72, 0.88);
       border: 2px solid #fecdd3;
       color: #fff;
       font-weight: bold;
@@ -420,7 +419,7 @@
     .jump-btn {
       width: 62px;
       height: 62px;
-      background: rgba(14, 116, 144, 0.85);
+      background: rgba(14, 116, 144, 0.88);
       border: 2px solid #67e8f9;
       color: #fff;
       font-weight: bold;
@@ -461,18 +460,18 @@
     <div class="creator-card">
       <div class="creator-header">
         <div>
-          <h1>REALM OF CLASSES <span style="color:#fda4af;">• PIXEL 2D</span></h1>
-          <div style="font-size:0.75rem;color:var(--muted);">Câmera Lateral • Escolha sua Raça e monte seu personagem em Pixel Art</div>
+          <h1>REALM OF CLASSES <span style="color:#fda4af;">• PIXEL ART</span></h1>
+          <div style="font-size:0.75rem;color:var(--muted);">2D Lateral • Sprites sombreados em pixel art, roupas e raças únicas</div>
         </div>
         <span class="badge">ARMA INICIAL: MURRO</span>
       </div>
 
       <div class="creator-grid">
         <div class="preview-box">
-          <canvas id="previewCanvas" width="160" height="180"></canvas>
+          <canvas id="previewCanvas" width="176" height="196"></canvas>
           <div id="previewClassTag" style="font-weight:bold;font-size:0.86rem;color:#fda4af;">Humano</div>
           <div id="previewRaceDesc" style="font-size:0.72rem;color:var(--muted);text-align:center;">
-            Aparência base equilibrada.
+            Aparência base equilibrada com sombreamento em pixel art.
           </div>
         </div>
 
@@ -486,7 +485,7 @@
             <div>
               <label for="shirtSelect">Blusa / Tronco</label>
               <select id="shirtSelect">
-                <option value="none" selected>Sem Blusa (Tronco Livre)</option>
+                <option value="none" selected>Sem Blusa (Só Calça)</option>
                 <option value="tunic">Túnica Medieval</option>
                 <option value="vest">Colete de Couro</option>
                 <option value="armor">Peitoral de Ferro</option>
@@ -511,11 +510,11 @@
             <div class="swatches-row">
               <div class="swatch-item">
                 <span>Pele</span>
-                <input id="colSkin" type="color" value="#eab696" />
+                <input id="colSkin" type="color" value="#e6b08e" />
               </div>
               <div class="swatch-item">
                 <span>Cabelo</span>
-                <input id="colHair" type="color" value="#5c3822" />
+                <input id="colHair" type="color" value="#5e361e" />
               </div>
               <div class="swatch-item">
                 <span>Olhos</span>
@@ -527,13 +526,13 @@
               </div>
               <div class="swatch-item">
                 <span>Calça</span>
-                <input id="colPants" type="color" value="#263248" />
+                <input id="colPants" type="color" value="#273449" />
               </div>
             </div>
           </div>
 
           <div class="field-group">
-            <label>Escolha Sua Raça Única (muda a forma do personagem e não pode trocar depois)</label>
+            <label>Escolha Sua Raça Única (muda o visual do personagem e não pode trocar depois)</label>
             <div id="classesGrid" class="classes-grid"></div>
           </div>
         </div>
@@ -581,7 +580,6 @@
       </div>
     </div>
 
-    <!-- Controles Touch Laterais -->
     <div class="touch-dpad">
       <button id="btnLeft" class="pad-btn" type="button">◀</button>
       <button id="btnRight" class="pad-btn" type="button">▶</button>
@@ -609,12 +607,29 @@
   <div id="toast"></div>
 
   <script>
+    // ================= UTILITÁRIOS DE COR PARA PIXEL SHADING =================
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function shadeHex(hex, factor) {
+      const { r, g, b } = hexToRgb(hex);
+      const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+      return `rgb(${clamp(r * factor)}, ${clamp(g * factor)}, ${clamp(b * factor)})`;
+    }
+
     // ================= RAÇAS / CLASSES =================
     const CLASSES = {
       humano: {
         id: 'humano',
         name: 'Humano',
-        visualNote: 'Forma humana clássica equilibrada.',
+        visualNote: 'Silhueta humana clássica com sombreamento em pixel art.',
         perk: '+20% XP ganho e recuperação rápida de vigor.',
         maxHp: 115,
         punchDmg: 15,
@@ -626,7 +641,7 @@
       vampiro: {
         id: 'vampiro',
         name: 'Vampiro',
-        visualNote: 'Pele pálida, presas aparentes, olhos com brilho e capa sombria.',
+        visualNote: 'Pele pálida, presas, olhos rubi e capa escura sombreada.',
         perk: 'Rouba vida no murro e corre mais rápido de noite. Sofre leve dano ao sol.',
         maxHp: 110,
         punchDmg: 16,
@@ -639,7 +654,7 @@
       fera: {
         id: 'fera',
         name: 'Fera',
-        visualNote: 'Orelhas de lobo, cauda peluda e garras nos punhos.',
+        visualNote: 'Orelhas de fera no topo, cauda espessa e garras nos punhos.',
         perk: '+45% dano no murro, pulo alto e empurrão forte.',
         maxHp: 125,
         punchDmg: 22,
@@ -650,7 +665,7 @@
       demonio: {
         id: 'demonio',
         name: 'Demônio',
-        visualNote: 'Chifres escuros, cauda pontuda e marcas infernais no corpo.',
+        visualNote: 'Chifres recurvos, cauda pontuda e marcas infernais.',
         perk: 'Muita vida e dano pesado; fica mais forte com pouca vida.',
         maxHp: 135,
         punchDmg: 19,
@@ -661,7 +676,7 @@
       elfo: {
         id: 'elfo',
         name: 'Elfo',
-        visualNote: 'Orelhas longas e pontudas com tiara élfica.',
+        visualNote: 'Orelhas élficas longas e pontudas com tiara dourada.',
         perk: 'Muito ágil, maior alcance no murro e 25% de crítico.',
         maxHp: 100,
         punchDmg: 15,
@@ -672,7 +687,7 @@
       }
     };
 
-    const STORAGE_KEY = 'realm_pixel_side_v02';
+    const STORAGE_KEY = 'realm_pixel_rpg_v03';
 
     // ================= ESTADO DO JOGO =================
     const state = {
@@ -682,19 +697,19 @@
         classId: 'humano',
         lockedClass: false,
         appearance: {
-          skin: '#eab696',   // Pele natural
-          hair: '#5c3822',   // Cabelo castanho
-          eye: '#2563eb',    // Olhos azuis
-          shirtType: 'none', // Sem blusa por padrão
+          skin: '#e6b08e',
+          hair: '#5e361e',
+          eye: '#2563eb',
+          shirtType: 'none',
           shirtColor: '#7f1d1d',
           pantsType: 'simple',
-          pantsColor: '#263248'
+          pantsColor: '#273449'
         },
         x: 0,
         y: 0,
         vx: 0,
         vy: 0,
-        dir: 1, // 1 = direita, -1 = esquerda
+        dir: 1,
         onGround: false,
         hp: 115,
         maxHp: 115,
@@ -760,12 +775,7 @@
       return state.timeHours >= 19 || state.timeHours < 5.5;
     }
 
-    // ================= DESENHO DO PERSONAGEM EM PIXEL ART (DE LADO) =================
-    function pxRect(c, x, y, w, h, color) {
-      c.fillStyle = color;
-      c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
-    }
-
+    // ================= SPRITE EM PIXEL ART DETALHADO (COM CONTORNO E SOMBRA) =================
     function drawPixelCharacter(targetCtx, footX, footY, opts = {}) {
       const {
         pixelSize = 3,
@@ -778,166 +788,242 @@
       } = opts;
 
       const P = pixelSize;
-      // Paleta ajustada pela raça
-      let skin = appearance.skin;
-      if (classId === 'vampiro') skin = '#e2d9e8'; // pele pálida vampírica
-      const hair = appearance.hair;
-      const eye = classId === 'vampiro' ? '#ef4444' : appearance.eye;
-      const shirtType = appearance.shirtType;
-      const shirtCol = appearance.shirtColor;
-      const pantsType = appearance.pantsType;
-      const pantsCol = appearance.pantsColor;
+      const outline = '#120e16';
+
+      const baseSkin = classId === 'vampiro' ? '#dfd4e8' : appearance.skin;
+      const skinLight = shadeHex(baseSkin, 1.14);
+      const skinDark = shadeHex(baseSkin, 0.74);
+
+      const hairBase = appearance.hair;
+      const hairLight = shadeHex(hairBase, 1.24);
+      const hairDark = shadeHex(hairBase, 0.68);
+
+      const eyeColor = classId === 'vampiro' ? '#ef4444' : appearance.eye;
+      const eyeLight = shadeHex(eyeColor, 1.35);
+
+      const shirtBase = appearance.shirtColor;
+      const shirtLight = shadeHex(shirtBase, 1.2);
+      const shirtDark = shadeHex(shirtBase, 0.7);
+
+      const pantsBase = appearance.pantsColor;
+      const pantsLight = shadeHex(pantsBase, 1.18);
+      const pantsDark = shadeHex(pantsBase, 0.7);
+
+      function px(x, y, w = 1, h = 1, color) {
+        targetCtx.fillStyle = color;
+        targetCtx.fillRect(
+          Math.round(x * P),
+          Math.round(y * P),
+          Math.max(1, Math.round(w * P)),
+          Math.max(1, Math.round(h * P))
+        );
+      }
 
       targetCtx.save();
       targetCtx.imageSmoothingEnabled = false;
       targetCtx.translate(Math.round(footX), Math.round(footY));
       targetCtx.scale(dir, 1);
 
-      // Sombra quadrada no chão
-      pxRect(targetCtx, -7 * P, -1 * P, 14 * P, 2 * P, 'rgba(0,0,0,0.45)');
+      // Sombra no chão
+      px(-8, -1, 16, 2, 'rgba(0,0,0,0.45)');
 
-      const step = isMoving ? Math.round(Math.sin(walkTime * 12) * 2) : 0;
+      const swing = isMoving ? Math.round(Math.sin(walkTime * 12) * 3) : 0;
       const bob = isMoving ? Math.abs(Math.round(Math.sin(walkTime * 12))) : 0;
 
-      // ===== 1. DETALHES ATRÁS DO CORPO (CAPA / CAUDA) =====
+      // ===== 1. COSTAS / CAUDA / CAPA (COM CONTORNO) =====
       if (classId === 'vampiro') {
-        // Capa vampírica escura nas costas
-        pxRect(targetCtx, -7 * P, (-20 + bob) * P, 4 * P, 16 * P, '#1f0710');
-        pxRect(targetCtx, -8 * P, (-16 + bob) * P, 2 * P, 13 * P, '#4c0519');
+        px(-9, -25 + bob, 6, 21, outline);
+        px(-8, -24 + bob, 4, 19, '#230712');
+        px(-8, -24 + bob, 2, 19, '#4c0519');
       } else if (classId === 'fera') {
-        // Cauda de lobo/fera
-        pxRect(targetCtx, -9 * P, (-12 + bob) * P, 5 * P, 3 * P, hair);
-        pxRect(targetCtx, -11 * P, (-14 + bob) * P, 3 * P, 3 * P, hair);
+        px(-11, -16 + bob, 7, 5, outline);
+        px(-10, -15 + bob, 5, 3, hairBase);
+        px(-12, -18 + bob, 4, 4, outline);
+        px(-11, -17 + bob, 2, 2, hairLight);
       } else if (classId === 'demonio') {
-        // Cauda demoníaca pontuda
-        pxRect(targetCtx, -8 * P, (-10 + bob) * P, 4 * P, 2 * P, '#7f1d1d');
-        pxRect(targetCtx, -10 * P, (-12 + bob) * P, 3 * P, 2 * P, '#7f1d1d');
-        pxRect(targetCtx, -11 * P, (-14 + bob) * P, 2 * P, 3 * P, '#ef4444');
+        px(-10, -14 + bob, 6, 4, outline);
+        px(-9, -13 + bob, 4, 2, '#7f1d1d');
+        px(-13, -18 + bob, 5, 5, outline);
+        px(-12, -17 + bob, 3, 3, '#dc2626');
       }
 
-      // ===== 2. PERNAS & CALÇA =====
-      // Perna de trás
-      pxRect(targetCtx, (-3 - step) * P, -10 * P, 3 * P, 8 * P, pantsCol);
-      pxRect(targetCtx, (-3 - step) * P, -2 * P, 4 * P, 2 * P, '#1c1917'); // bota/pé
+      // ===== 2. PERNAS E CALÇA (CONTORNO + SOMBRA) =====
+      // Perna traseira
+      const backLegX = -4 - swing;
+      px(backLegX - 1, -13, 5, 11, outline);
+      px(backLegX, -12, 3, 8, pantsDark);
+      px(backLegX, -3, 4, 2, '#18181b');
 
-      // Perna da frente
-      pxRect(targetCtx, (0 + step) * P, -10 * P, 3 * P, 8 * P, pantsCol);
-      pxRect(targetCtx, (0 + step) * P, -2 * P, 4 * P, 2 * P, '#292524'); // bota/pé
+      // Perna dianteira
+      const frontLegX = 0 + swing;
+      px(frontLegX - 1, -13, 5, 11, outline);
+      px(frontLegX, -12, 3, 8, pantsBase);
+      px(frontLegX + 2, -12, 1, 8, pantsLight);
+      px(frontLegX, -3, 5, 2, '#27272a');
+      px(frontLegX + 1, -3, 2, 1, '#52525b');
 
-      // Detalhes por modelo de calça
-      if (pantsType === 'cargo') {
-        pxRect(targetCtx, (0 + step) * P, -7 * P, 3 * P, 2 * P, 'rgba(0,0,0,0.3)');
-      } else if (pantsType === 'ripped') {
-        pxRect(targetCtx, (1 + step) * P, -6 * P, 2 * P, 2 * P, skin);
-      } else if (pantsType === 'shinobi') {
-        pxRect(targetCtx, (0 + step) * P, -4 * P, 3 * P, 2 * P, '#e5e7eb');
-      } else if (pantsType === 'royal') {
-        pxRect(targetCtx, (1 + step) * P, -10 * P, 1 * P, 8 * P, '#f59e0b');
+      // Estilo da calça
+      if (appearance.pantsType === 'cargo') {
+        px(frontLegX, -9, 3, 3, pantsDark);
+        px(frontLegX + 1, -8, 1, 1, pantsLight);
+      } else if (appearance.pantsType === 'ripped') {
+        px(frontLegX + 1, -8, 2, 2, baseSkin);
+        px(frontLegX, -5, 1, 1, baseSkin);
+      } else if (appearance.pantsType === 'shinobi') {
+        px(frontLegX, -6, 3, 2, '#e2e8f0');
+      } else if (appearance.pantsType === 'royal') {
+        px(frontLegX + 1, -12, 1, 9, '#fbbf24');
       }
 
-      // Cós / Cinto
-      pxRect(targetCtx, -4 * P, -11 * P, 8 * P, 2 * P, '#18181b');
-      if (pantsType === 'royal') {
-        pxRect(targetCtx, 1 * P, -11 * P, 2 * P, 2 * P, '#fbbf24');
-      }
+      // Cinto
+      px(-5, -14, 10, 3, outline);
+      px(-4, -13, 8, 2, '#27272a');
+      px(1, -13, 2, 2, appearance.pantsType === 'royal' ? '#f59e0b' : '#94a3b8');
 
-      // ===== 3. TRONCO (SEM BLUSA OU COM BLUSA ESCOLHIDA) =====
-      const torsoY = -20 + bob;
-      if (shirtType === 'none') {
-        // Tronco sem blusa (peitoral e abdômen em pixel art)
-        pxRect(targetCtx, -4 * P, torsoY * P, 8 * P, 9 * P, skin);
-        // Sombra muscular do peito/abdômen
-        pxRect(targetCtx, 1 * P, (torsoY + 2) * P, 2 * P, 1 * P, 'rgba(0,0,0,0.18)');
-        pxRect(targetCtx, 0 * P, (torsoY + 5) * P, 3 * P, 1 * P, 'rgba(0,0,0,0.14)');
-        pxRect(targetCtx, 0 * P, (torsoY + 7) * P, 3 * P, 1 * P, 'rgba(0,0,0,0.14)');
+      // ===== 3. TRONCO (SEM BLUSA OU BLUSA DETALHADA) =====
+      const ty = -24 + bob;
+      px(-5, ty - 1, 10, 11, outline);
 
-        // Marcas demoníacas no peito se for Demônio
+      if (appearance.shirtType === 'none') {
+        // Tronco sem blusa (só calça): pele sombreada, peitoral e abdômen em pixel art
+        px(-4, ty, 8, 9, baseSkin);
+        px(2, ty, 2, 9, skinLight);     // luz lateral
+        px(-4, ty, 1, 9, skinDark);      // sombra atrás
+        px(0, ty + 3, 3, 1, skinDark);   // linha do peitoral
+        px(1, ty + 2, 2, 1, skinLight);  // brilho do peitoral
+        px(1, ty + 5, 2, 1, skinDark);   // abdômen
+        px(1, ty + 7, 2, 1, skinDark);   // abdômen inferior
+
         if (classId === 'demonio') {
-          pxRect(targetCtx, -1 * P, (torsoY + 1) * P, 2 * P, 4 * P, '#dc2626');
-          pxRect(targetCtx, 2 * P, (torsoY + 2) * P, 1 * P, 3 * P, '#dc2626');
+          px(-2, ty + 1, 2, 5, '#dc2626');
+          px(1, ty + 2, 1, 4, '#991b1b');
         }
       } else {
-        // Com blusa
-        pxRect(targetCtx, -4 * P, torsoY * P, 8 * P, 9 * P, shirtCol);
-        if (shirtType === 'vest') {
-          pxRect(targetCtx, 1 * P, torsoY * P, 2 * P, 9 * P, skin); // colete aberto no meio
-        } else if (shirtType === 'armor') {
-          pxRect(targetCtx, -4 * P, torsoY * P, 8 * P, 8 * P, '#94a3b8');
-          pxRect(targetCtx, -2 * P, (torsoY + 2) * P, 5 * P, 2 * P, '#cbd5e1');
-        } else if (shirtType === 'kimono') {
-          pxRect(targetCtx, 1 * P, torsoY * P, 2 * P, 9 * P, '#f8fafc');
-          pxRect(targetCtx, -4 * P, (torsoY + 7) * P, 8 * P, 2 * P, '#111827');
-        } else if (shirtType === 'cloak') {
-          pxRect(targetCtx, -5 * P, torsoY * P, 10 * P, 10 * P, shirtCol);
+        px(-4, ty, 8, 9, shirtBase);
+        px(2, ty, 2, 9, shirtLight);
+        px(-4, ty, 1, 9, shirtDark);
+
+        if (appearance.shirtType === 'vest') {
+          px(1, ty, 3, 9, baseSkin);
+          px(2, ty + 3, 2, 1, skinDark);
+        } else if (appearance.shirtType === 'armor') {
+          px(-4, ty, 8, 9, '#64748b');
+          px(1, ty, 3, 9, '#cbd5e1');
+          px(-1, ty + 2, 4, 2, '#f8fafc');
+        } else if (appearance.shirtType === 'kimono') {
+          px(1, ty, 2, 9, '#f8fafc');
+          px(-4, ty + 7, 8, 2, '#18181b');
+        } else if (appearance.shirtType === 'cloak') {
+          px(-6, ty - 1, 12, 11, outline);
+          px(-5, ty, 10, 9, shirtDark);
+          px(2, ty, 3, 9, shirtBase);
         }
       }
 
       // ===== 4. CABEÇA, CABELO CASTANHO E OLHOS AZUIS =====
-      const headY = -29 + bob;
-      // Base do rosto de perfil
-      pxRect(targetCtx, -4 * P, headY * P, 9 * P, 9 * P, skin);
+      const hy = -35 + bob;
+      // Contorno da cabeça
+      px(-5, hy - 1, 11, 11, outline);
+      // Rosto base e sombra
+      px(-4, hy, 9, 9, baseSkin);
+      px(2, hy + 2, 3, 6, skinLight);
+      px(-4, hy + 5, 3, 4, skinDark);
 
-      // Orelha (pontuda se for Elfo)
+      // Orelha (elfo tem orelha pontuda longa)
       if (classId === 'elfo') {
-        pxRect(targetCtx, -6 * P, (headY + 3) * P, 3 * P, 2 * P, skin);
-        pxRect(targetCtx, -7 * P, (headY + 2) * P, 2 * P, 1 * P, skin);
+        px(-9, hy + 2, 5, 4, outline);
+        px(-8, hy + 3, 4, 2, baseSkin);
+        px(-10, hy + 2, 2, 2, skinLight);
       } else {
-        pxRect(targetCtx, -3 * P, (headY + 4) * P, 2 * P, 2 * P, skin);
+        px(-4, hy + 4, 2, 3, skinDark);
       }
 
-      // Cabelo (castanho por padrão)
-      pxRect(targetCtx, -5 * P, (headY - 2) * P, 10 * P, 4 * P, hair); // topo
-      pxRect(targetCtx, -5 * P, (headY + 1) * P, 3 * P, 7 * P, hair);  // nuca
-      pxRect(targetCtx, 2 * P, (headY + 1) * P, 3 * P, 2 * P, hair);   // franja
+      // Cabelo castanho com luz e sombra
+      px(-6, hy - 3, 12, 5, outline);
+      px(-5, hy - 2, 10, 3, hairBase);
+      px(-3, hy - 2, 6, 1, hairLight);
+      px(-6, hy + 1, 3, 7, outline);
+      px(-5, hy + 1, 2, 6, hairDark);
+      // Franja sobre a testa
+      px(2, hy + 1, 3, 2, hairBase);
+      px(3, hy + 1, 2, 1, hairLight);
 
-      // Detalhes de cabeça por raça
+      // Detalhes de raça na cabeça
       if (classId === 'fera') {
-        // Orelhas de lobo/fera no topo
-        pxRect(targetCtx, -3 * P, (headY - 5) * P, 2 * P, 3 * P, hair);
-        pxRect(targetCtx, 1 * P, (headY - 5) * P, 2 * P, 3 * P, hair);
+        px(-4, hy - 7, 3, 5, outline);
+        px(-3, hy - 6, 1, 3, hairLight);
+        px(1, hy - 7, 3, 5, outline);
+        px(2, hy - 6, 1, 3, hairLight);
       } else if (classId === 'demonio') {
-        // Chifres curvados
-        pxRect(targetCtx, -2 * P, (headY - 5) * P, 2 * P, 3 * P, '#1f2937');
-        pxRect(targetCtx, 0 * P, (headY - 7) * P, 2 * P, 3 * P, '#991b1b');
+        px(-2, hy - 7, 3, 5, outline);
+        px(-1, hy - 6, 1, 3, '#334155');
+        px(0, hy - 9, 3, 4, outline);
+        px(1, hy - 8, 1, 2, '#ef4444');
       } else if (classId === 'elfo') {
-        // Tiara élfica dourada
-        pxRect(targetCtx, -4 * P, (headY + 1) * P, 9 * P, 1 * P, '#fbbf24');
+        px(-4, hy + 1, 9, 1, '#fbbf24');
+        px(1, hy, 1, 1, '#fef08a');
       }
 
-      // Olho (azul por padrão, olhando para frente)
-      pxRect(targetCtx, 2 * P, (headY + 4) * P, 2 * P, 2 * P, '#ffffff');
-      pxRect(targetCtx, 3 * P, (headY + 4) * P, 1 * P, 2 * P, eye);
+      // Olho azul (ou vermelho em vampiro) com brilho
+      px(2, hy + 4, 3, 3, outline);
+      px(2, hy + 4, 2, 2, eyeColor);
+      px(3, hy + 4, 1, 1, eyeLight);
 
-      // Presa aparente para Vampiro
+      // Boca / Presa vampírica
       if (classId === 'vampiro') {
-        pxRect(targetCtx, 4 * P, (headY + 7) * P, 1 * P, 2 * P, '#ffffff');
+        px(4, hy + 7, 2, 2, '#ffffff');
       }
 
       // ===== 5. BRAÇO E PUNHO (MURRO) =====
-      const punchOffset = punchAnim > 0 ? Math.round(Math.sin(punchAnim * Math.PI) * 7) : 0;
-      const sleeveCol = (shirtType !== 'none' && shirtType !== 'vest') ? shirtCol : skin;
+      const pOff = punchAnim > 0 ? Math.round(Math.sin(punchAnim * Math.PI) * 8) : 0;
+      const armCol = (appearance.shirtType !== 'none' && appearance.shirtType !== 'vest')
+        ? shirtBase
+        : baseSkin;
+      const armDark = (appearance.shirtType !== 'none' && appearance.shirtType !== 'vest')
+        ? shirtDark
+        : skinDark;
 
-      // Ombro / Braço
-      pxRect(targetCtx, (-1 + punchOffset * 0.4) * P, (torsoY + 1) * P, 4 * P, 4 * P, sleeveCol);
-      // Antebraço e Punho cerrado
-      pxRect(targetCtx, (1 + punchOffset) * P, (torsoY + 3) * P, 5 * P, 3 * P, skin);
+      const ay = ty + 1;
+      // Braço
+      px(-1 + Math.round(pOff * 0.35), ay - 1, 5, 5, outline);
+      px(0 + Math.round(pOff * 0.35), ay, 3, 3, armCol);
+      px(0 + Math.round(pOff * 0.35), ay + 2, 3, 1, armDark);
 
-      // Garras se for Fera
+      // Punho cerrado
+      const fx = 2 + pOff;
+      const fy = ay + 2;
+      px(fx - 1, fy - 1, 6, 5, outline);
+      px(fx, fy, 4, 3, baseSkin);
+      px(fx + 1, fy, 2, 1, skinLight);
+
       if (classId === 'fera') {
-        pxRect(targetCtx, (6 + punchOffset) * P, (torsoY + 3) * P, 2 * P, 1 * P, '#f8fafc');
-        pxRect(targetCtx, (6 + punchOffset) * P, (torsoY + 5) * P, 2 * P, 1 * P, '#f8fafc');
+        px(fx + 4, fy, 2, 1, '#f8fafc');
+        px(fx + 4, fy + 2, 2, 1, '#e2e8f0');
       }
 
       targetCtx.restore();
     }
 
     function renderPreview() {
-      pctx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+      const w = previewCanvas.width;
+      const h = previewCanvas.height;
+      pctx.imageSmoothingEnabled = false;
+
+      // Fundo em pixel art no preview
+      pctx.fillStyle = '#1b2b48';
+      pctx.fillRect(0, 0, w, h);
+      pctx.fillStyle = '#253c63';
+      pctx.fillRect(0, 20, w, 90);
+      pctx.fillStyle = '#2d5a27';
+      pctx.fillRect(0, 144, w, 12);
+      pctx.fillStyle = '#5c3a21';
+      pctx.fillRect(0, 156, w, 40);
+
       const cls = CLASSES[state.player.classId];
       previewClassTag.textContent = `${cls.name} • Murro ${cls.punchDmg}`;
       previewRaceDesc.textContent = cls.visualNote;
 
-      drawPixelCharacter(pctx, 80, 152, {
+      drawPixelCharacter(pctx, 88, 144, {
         pixelSize: 4,
         dir: 1,
         classId: state.player.classId,
@@ -974,18 +1060,16 @@
       });
     }
 
-    // ================= MUNDO 2D DE LADO (TERRARIA STYLE) =================
+    // ================= MUNDO 2D DE LADO =================
     function initWorld() {
       state.groundY = 0;
 
-      // Vilas seguras ao longo do mapa horizontal
       state.villages = [
         { x: 0, width: 380, name: 'Vila Inicial' },
         { x: 1850, width: 360, name: 'Vila da Fronteira' },
         { x: -1850, width: 360, name: 'Vila das Sombras' }
       ];
 
-      // Plataformas de madeira elevadas
       state.platforms = [
         { x: 320, y: -85, w: 140 },
         { x: 520, y: -155, w: 150 },
@@ -994,10 +1078,9 @@
         { x: -1150, y: -100, w: 170 }
       ];
 
-      // Árvores e rochas pixeladas
       state.resources = [];
       for (let i = -3200; i <= 3200; i += 160) {
-        if (Math.abs(i) < 180) continue; // deixa centro da vila livre
+        if (Math.abs(i) < 180) continue;
         if (Math.random() < 0.72) {
           const type = Math.random() < 0.65 ? 'tree' : 'rock';
           state.resources.push({
@@ -1056,7 +1139,7 @@
     }
 
     // ================= CONTROLES & COMBATE =================
-    const input = { left: false, right: false, jump: false };
+    const input = { left: false, right: false };
 
     window.addEventListener('keydown', (e) => {
       const k = e.key.toLowerCase();
@@ -1098,8 +1181,7 @@
     function doJump() {
       const p = state.player;
       if (!p.onGround) return;
-      const cls = CLASSES[p.classId];
-      p.vy = -cls.jumpForce;
+      p.vy = -CLASSES[p.classId].jumpForce;
       p.onGround = false;
     }
 
@@ -1116,12 +1198,11 @@
       const hitX = p.x + p.dir * reach;
       const hitY = p.y - 44;
 
-      // Partículas quadradas de impacto
       for (let i = 0; i < 6; i++) {
         state.particles.push({
           x: hitX,
           y: hitY,
-          vx: (p.dir * (60 + Math.random() * 110)),
+          vx: p.dir * (60 + Math.random() * 110),
           vy: (Math.random() - 0.5) * 140,
           life: 0.22,
           color: p.appearance.eye
@@ -1137,7 +1218,6 @@
       if (isCrit) dmg *= 1.65;
       dmg = Math.round(dmg);
 
-      // Acertar monstros
       for (let i = state.enemies.length - 1; i >= 0; i--) {
         const e = state.enemies[i];
         if (Math.abs(e.x - hitX) <= e.w / 2 + 28 && Math.abs((e.y - e.h / 2) - hitY) <= 45) {
@@ -1171,7 +1251,6 @@
         }
       }
 
-      // Acertar árvores / rochas
       for (const r of state.resources) {
         if (r.respawnTimer > 0) continue;
         if (Math.abs(r.x - hitX) <= 36 && Math.abs(p.y - state.groundY) < 40) {
@@ -1228,7 +1307,7 @@
         y: state.groundY,
         vx: 0,
         vy: 0,
-        w: isBrute ? 34 : 24,
+        w: isBrute ? 36 : 26,
         h: isBrute ? 56 : 42,
         hp: isBrute ? 55 + p.level * 8 : 28 + p.level * 5,
         maxHp: isBrute ? 55 + p.level * 8 : 28 + p.level * 5,
@@ -1241,7 +1320,6 @@
       });
     }
 
-    // ================= UPDATE & RENDER 2D LATERAL =================
     function updateGame(dt) {
       const p = state.player;
       const cls = CLASSES[p.classId];
@@ -1256,7 +1334,6 @@
         state.enemies = [];
       }
 
-      // Movimento horizontal
       let move = 0;
       if (input.left) move -= 1;
       if (input.right) move += 1;
@@ -1271,14 +1348,12 @@
         p.vx *= 0.72;
       }
 
-      // Gravidade e colisão com plataformas/chão
       const prevY = p.y;
       p.vy += 1150 * dt;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       p.onGround = false;
 
-      // Colisão com plataformas (somente caindo)
       if (p.vy >= 0) {
         for (const plat of state.platforms) {
           if (p.x >= plat.x && p.x <= plat.x + plat.w && prevY <= plat.y && p.y >= plat.y) {
@@ -1289,7 +1364,6 @@
         }
       }
 
-      // Chão principal
       if (p.y >= state.groundY) {
         p.y = state.groundY;
         p.vy = 0;
@@ -1302,7 +1376,6 @@
 
       p.stamina = Math.min(p.maxStamina, p.stamina + (cls.staminaRegen || 20) * dt);
 
-      // Vila segura
       let inVillage = false;
       for (const v of state.villages) {
         if (Math.abs(p.x - v.x) <= v.width / 2) {
@@ -1422,21 +1495,25 @@
 
       ctx.imageSmoothingEnabled = false;
 
-      // Céu 2D (Dia vs Noite)
-      ctx.fillStyle = night ? '#090d1c' : '#3b82f6';
-      ctx.fillRect(0, 0, w, h);
+      // Céu em faixas de pixel art
+      ctx.fillStyle = night ? '#070b18' : '#2f72d4';
+      ctx.fillRect(0, 0, w, h * 0.45);
+      ctx.fillStyle = night ? '#0d1429' : '#4a8fe7';
+      ctx.fillRect(0, h * 0.45, w, h * 0.35);
 
-      // Sol ou Lua pixelados no céu
+      // Sol / Lua
       ctx.fillStyle = night ? '#e2e8f0' : '#fde047';
-      ctx.fillRect(w - 110, 72, 36, 36);
+      ctx.fillRect(w - 108, 68, 32, 32);
 
-      // Montanhas pixeladas ao fundo (paralaxe)
-      ctx.fillStyle = night ? '#111827' : '#2563eb';
+      // Montanhas com sombra pixelada
       for (let i = -2; i < 8; i++) {
-        const mx = Math.round((i * 260 - (p.x * 0.15) % 260));
-        const my = Math.round(h * 0.68);
-        ctx.fillRect(mx, my - 90, 180, 160);
-        ctx.fillRect(mx + 30, my - 130, 120, 40);
+        const mx = Math.round(i * 280 - (p.x * 0.14) % 280);
+        const my = Math.round(h * 0.72);
+        ctx.fillStyle = night ? '#0f172a' : '#1d4ed8';
+        ctx.fillRect(mx, my - 80, 190, 140);
+        ctx.fillStyle = night ? '#1e293b' : '#3b82f6';
+        ctx.fillRect(mx + 24, my - 120, 140, 40);
+        ctx.fillRect(mx + 52, my - 144, 84, 24);
       }
 
       ctx.save();
@@ -1444,95 +1521,122 @@
       const camY = Math.round(h * 0.72 - p.y);
       ctx.translate(camX, camY);
 
-      // Chão estilo Terraria (camada de grama pixelada + blocos de terra)
-      const viewLeft = Math.floor((p.x - w) / 32) * 32;
-      const viewRight = Math.ceil((p.x + w) / 32) * 32;
-      for (let gx = viewLeft; gx <= viewRight; gx += 32) {
-        // Grama no topo
-        ctx.fillStyle = night ? '#14532d' : '#22c55e';
-        ctx.fillRect(gx, state.groundY, 32, 10);
-        // Terra abaixo
-        ctx.fillStyle = night ? '#291a12' : '#5c3a21';
-        ctx.fillRect(gx, state.groundY + 10, 32, 320);
-        // Pedrinhas nos blocos
-        ctx.fillStyle = night ? '#1c120c' : '#452b18';
-        ctx.fillRect(gx + 6, state.groundY + 22, 8, 8);
-        ctx.fillRect(gx + 18, state.groundY + 46, 8, 8);
+      // Solo detalhado em blocos de 24px
+      const viewLeft = Math.floor((p.x - w) / 24) * 24;
+      const viewRight = Math.ceil((p.x + w) / 24) * 24;
+      for (let gx = viewLeft; gx <= viewRight; gx += 24) {
+        const hash = Math.abs(Math.sin(gx * 19.37)) % 1;
+        // Grama com luz e sombra
+        ctx.fillStyle = night ? '#14532d' : '#16a34a';
+        ctx.fillRect(gx, state.groundY, 24, 12);
+        ctx.fillStyle = night ? '#166534' : '#4ade80';
+        ctx.fillRect(gx + 4, state.groundY, 12, 4);
+
+        // Terra sombreada
+        ctx.fillStyle = night ? '#271710' : '#5c3a21';
+        ctx.fillRect(gx, state.groundY + 12, 24, 320);
+        ctx.fillStyle = night ? '#1b0f0a' : '#432814';
+        ctx.fillRect(gx + (hash > 0.5 ? 4 : 12), state.groundY + 20, 8, 8);
+        ctx.fillRect(gx + (hash > 0.5 ? 12 : 4), state.groundY + 44, 8, 8);
       }
 
-      // Plataformas elevadas
+      // Plataformas de madeira com contorno
       for (const plat of state.platforms) {
+        ctx.fillStyle = '#120e16';
+        ctx.fillRect(plat.x - 2, plat.y - 2, plat.w + 4, 16);
         ctx.fillStyle = '#78350f';
         ctx.fillRect(plat.x, plat.y, plat.w, 12);
-        ctx.fillStyle = '#b45309';
+        ctx.fillStyle = '#d97706';
         ctx.fillRect(plat.x, plat.y, plat.w, 4);
       }
 
-      // Vilas (casinhas pixeladas e postes de luz)
+      // Vilas com casinhas detalhadas
       for (const v of state.villages) {
         const vx = v.x - v.width / 2;
-        // Cerca e placa da vila
-        ctx.fillStyle = 'rgba(251, 191, 36, 0.08)';
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.06)';
         ctx.fillRect(vx, -160, v.width, 160);
 
-        // Casa pixelada
+        // Casa
+        ctx.fillStyle = '#120e16';
+        ctx.fillRect(v.x - 54, -78, 108, 78);
         ctx.fillStyle = '#7c2d12';
         ctx.fillRect(v.x - 52, -76, 104, 76);
-        // Telhado triangular em degraus pixelados
+        ctx.fillStyle = '#9a3412';
+        ctx.fillRect(v.x - 20, -76, 72, 76);
+
+        // Telhado
+        ctx.fillStyle = '#120e16';
+        ctx.fillRect(v.x - 62, -118, 124, 42);
         ctx.fillStyle = '#991b1b';
-        ctx.fillRect(v.x - 60, -90, 120, 14);
-        ctx.fillRect(v.x - 44, -104, 88, 14);
-        ctx.fillRect(v.x - 24, -116, 48, 12);
-        // Porta e janela iluminada
+        ctx.fillRect(v.x - 60, -88, 120, 12);
+        ctx.fillRect(v.x - 46, -102, 92, 14);
+        ctx.fillRect(v.x - 28, -116, 56, 14);
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(v.x - 22, -116, 44, 6);
+
+        // Porta e janela
         ctx.fillStyle = '#451a03';
-        ctx.fillRect(v.x - 12, -44, 24, 44);
+        ctx.fillRect(v.x - 14, -44, 24, 44);
         ctx.fillStyle = '#fde047';
         ctx.fillRect(v.x + 22, -52, 18, 18);
 
-        // Poste com tocha
+        // Poste de luz
         ctx.fillStyle = '#334155';
-        ctx.fillRect(v.x - 95, -64, 6, 64);
+        ctx.fillRect(v.x - 95, -66, 6, 66);
         ctx.fillStyle = '#f97316';
-        ctx.fillRect(v.x - 98, -74, 12, 12);
+        ctx.fillRect(v.x - 99, -76, 14, 12);
+        ctx.fillStyle = '#fef08a';
+        ctx.fillRect(v.x - 96, -74, 8, 6);
 
         ctx.fillStyle = '#fef3c7';
         ctx.font = 'bold 12px monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(`🏕️ ${v.name} (Zona Segura)`, v.x, -132);
+        ctx.fillText(`🏕️ ${v.name} (Zona Segura)`, v.x, -134);
       }
 
-      // Árvores e Rochas Pixeladas
+      // Árvores e rochas em pixel art com contorno e sombra
       for (const r of state.resources) {
         if (r.respawnTimer > 0) continue;
         const sx = r.shake > 0 ? (Math.random() > 0.5 ? 3 : -3) : 0;
         if (r.type === 'tree') {
-          // Tronco quadrado
+          ctx.fillStyle = '#120e16';
+          ctx.fillRect(r.x - 10 + sx, state.groundY - 66, 20, 66);
           ctx.fillStyle = '#5c3a21';
           ctx.fillRect(r.x - 8 + sx, state.groundY - 64, 16, 64);
-          // Copa em blocos pixelados
-          ctx.fillStyle = night ? '#14532d' : '#16a34a';
-          ctx.fillRect(r.x - 32 + sx, state.groundY - 108, 64, 48);
+          ctx.fillStyle = '#7c4d2b';
+          ctx.fillRect(r.x - 2 + sx, state.groundY - 64, 6, 64);
+
+          // Copa sombreada
+          ctx.fillStyle = '#120e16';
+          ctx.fillRect(r.x - 34 + sx, state.groundY - 128, 68, 66);
+          ctx.fillStyle = night ? '#14532d' : '#15803d';
+          ctx.fillRect(r.x - 32 + sx, state.groundY - 108, 64, 44);
           ctx.fillStyle = night ? '#166534' : '#22c55e';
-          ctx.fillRect(r.x - 22 + sx, state.groundY - 126, 44, 22);
+          ctx.fillRect(r.x - 24 + sx, state.groundY - 126, 48, 22);
+          ctx.fillStyle = night ? '#22c55e' : '#4ade80';
+          ctx.fillRect(r.x - 16 + sx, state.groundY - 124, 24, 8);
         } else {
-          // Rocha quadrada
-          ctx.fillStyle = '#64748b';
+          ctx.fillStyle = '#120e16';
+          ctx.fillRect(r.x - 20 + sx, state.groundY - 34, 40, 34);
+          ctx.fillStyle = '#475569';
           ctx.fillRect(r.x - 18 + sx, state.groundY - 26, 36, 26);
           ctx.fillStyle = '#94a3b8';
-          ctx.fillRect(r.x - 12 + sx, state.groundY - 32, 24, 8);
+          ctx.fillRect(r.x - 14 + sx, state.groundY - 32, 24, 10);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fillRect(r.x - 10 + sx, state.groundY - 30, 12, 4);
         }
       }
 
-      // Monstros Noturnos Pixelados
+      // Monstros Noturnos com contorno
       for (const e of state.enemies) {
+        ctx.fillStyle = '#120e16';
+        ctx.fillRect(e.x - e.w / 2 - 2, e.y - e.h - 2, e.w + 4, e.h + 4);
         ctx.fillStyle = e.hitFlash > 0 ? '#ffffff' : e.color;
         ctx.fillRect(e.x - e.w / 2, e.y - e.h, e.w, e.h);
-        // Olhos brilhantes
         ctx.fillStyle = '#fde047';
         ctx.fillRect(e.x - 7, e.y - e.h + 10, 4, 4);
         ctx.fillRect(e.x + 3, e.y - e.h + 10, 4, 4);
 
-        // Barra de vida
         ctx.fillStyle = '#000';
         ctx.fillRect(e.x - e.w / 2, e.y - e.h - 10, e.w, 4);
         ctx.fillStyle = '#ef4444';
@@ -1550,23 +1654,22 @@
         isMoving: Math.abs(p.vx) > 12
       });
 
-      // Partículas quadradas
       for (const pt of state.particles) {
         ctx.fillStyle = pt.color;
-        ctx.fillRect(Math.round(pt.x), Math.round(pt.y), 5, 5);
+        ctx.fillRect(Math.round(pt.x), Math.round(pt.y), 6, 6);
       }
 
-      // Textos flutuantes
       ctx.font = 'bold 12px monospace';
       ctx.textAlign = 'center';
       for (const ft of state.floatingTexts) {
+        ctx.fillStyle = '#120e16';
+        ctx.fillText(ft.text, Math.round(ft.x) + 1, Math.round(ft.y) + 1);
         ctx.fillStyle = ft.color;
         ctx.fillText(ft.text, Math.round(ft.x), Math.round(ft.y));
       }
 
       ctx.restore();
 
-      // Escuridão noturna leve para manter tudo visível
       if (night) {
         ctx.fillStyle = 'rgba(4, 6, 16, 0.42)';
         ctx.fillRect(0, 0, w, h);
@@ -1672,7 +1775,6 @@
     document.getElementById('closeInvBtn').addEventListener('click', () => toggleInventory(false));
     document.getElementById('menuBtn').addEventListener('click', openCreator);
 
-    // ================= INIT =================
     initWorld();
     loadGame();
     openCreator();
