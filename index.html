@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Realm of Classes — Pixel RPG v0.3</title>
+  <title>Realm of Classes — Pixel RPG v0.4</title>
   <style>
     :root {
       --bg: #0a0b10;
@@ -54,7 +54,7 @@
 
     .creator-card {
       width: 100%;
-      max-width: 920px;
+      max-width: 940px;
       background: var(--panel);
       border: 2px solid var(--border);
       padding: 16px;
@@ -88,7 +88,7 @@
 
     .creator-grid {
       display: grid;
-      grid-template-columns: 230px 1fr;
+      grid-template-columns: 240px 1fr;
       gap: 16px;
     }
 
@@ -110,8 +110,8 @@
     }
 
     #previewCanvas {
-      width: 176px;
-      height: 196px;
+      width: 184px;
+      height: 204px;
       border: 2px solid var(--border);
     }
 
@@ -460,18 +460,18 @@
     <div class="creator-card">
       <div class="creator-header">
         <div>
-          <h1>REALM OF CLASSES <span style="color:#fda4af;">• PIXEL ART</span></h1>
-          <div style="font-size:0.75rem;color:var(--muted);">2D Lateral • Sprites sombreados em pixel art, roupas e raças únicas</div>
+          <h1>REALM OF CLASSES <span style="color:#fda4af;">• HIGH PIXEL ART</span></h1>
+          <div style="font-size:0.75rem;color:var(--muted);">2D Lateral • Sprites em grade de pixels detalhada (44x48), sombras e raças únicas</div>
         </div>
         <span class="badge">ARMA INICIAL: MURRO</span>
       </div>
 
       <div class="creator-grid">
         <div class="preview-box">
-          <canvas id="previewCanvas" width="176" height="196"></canvas>
+          <canvas id="previewCanvas" width="184" height="204"></canvas>
           <div id="previewClassTag" style="font-weight:bold;font-size:0.86rem;color:#fda4af;">Humano</div>
           <div id="previewRaceDesc" style="font-size:0.72rem;color:var(--muted);text-align:center;">
-            Aparência base equilibrada com sombreamento em pixel art.
+            Sprite em pixel art detalhado com sombreamento por camadas.
           </div>
         </div>
 
@@ -607,9 +607,9 @@
   <div id="toast"></div>
 
   <script>
-    // ================= UTILITÁRIOS DE COR PARA PIXEL SHADING =================
+    // ================= CORES E SOMBREAMENTO =================
     function hexToRgb(hex) {
-      const clean = hex.replace('#', '');
+      const clean = (hex || '#888888').replace('#', '');
       const num = parseInt(clean, 16);
       return {
         r: (num >> 16) & 255,
@@ -618,10 +618,10 @@
       };
     }
 
-    function shadeHex(hex, factor) {
+    function shade(hex, factor) {
       const { r, g, b } = hexToRgb(hex);
-      const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
-      return `rgb(${clamp(r * factor)}, ${clamp(g * factor)}, ${clamp(b * factor)})`;
+      const c = (v) => Math.max(0, Math.min(255, Math.round(v)));
+      return `rgb(${c(r * factor)}, ${c(g * factor)}, ${c(b * factor)})`;
     }
 
     // ================= RAÇAS / CLASSES =================
@@ -629,7 +629,7 @@
       humano: {
         id: 'humano',
         name: 'Humano',
-        visualNote: 'Silhueta humana clássica com sombreamento em pixel art.',
+        visualNote: 'Proporção humana detalhada com cabelo em camadas, olhos sombreados e definição muscular.',
         perk: '+20% XP ganho e recuperação rápida de vigor.',
         maxHp: 115,
         punchDmg: 15,
@@ -641,7 +641,7 @@
       vampiro: {
         id: 'vampiro',
         name: 'Vampiro',
-        visualNote: 'Pele pálida, presas, olhos rubi e capa escura sombreada.',
+        visualNote: 'Pele pálida, presas brancas, olhos rubi e manto carmesim sombreado.',
         perk: 'Rouba vida no murro e corre mais rápido de noite. Sofre leve dano ao sol.',
         maxHp: 110,
         punchDmg: 16,
@@ -654,7 +654,7 @@
       fera: {
         id: 'fera',
         name: 'Fera',
-        visualNote: 'Orelhas de fera no topo, cauda espessa e garras nos punhos.',
+        visualNote: 'Orelhas bestiais, cauda volumosa e garras afiadas nos punhos.',
         perk: '+45% dano no murro, pulo alto e empurrão forte.',
         maxHp: 125,
         punchDmg: 22,
@@ -665,7 +665,7 @@
       demonio: {
         id: 'demonio',
         name: 'Demônio',
-        visualNote: 'Chifres recurvos, cauda pontuda e marcas infernais.',
+        visualNote: 'Chifres recurvos, cauda com ponta de lança e marcas carmesim.',
         perk: 'Muita vida e dano pesado; fica mais forte com pouca vida.',
         maxHp: 135,
         punchDmg: 19,
@@ -676,7 +676,7 @@
       elfo: {
         id: 'elfo',
         name: 'Elfo',
-        visualNote: 'Orelhas élficas longas e pontudas com tiara dourada.',
+        visualNote: 'Orelhas élficas longas e finas com tiara de ouro.',
         perk: 'Muito ágil, maior alcance no murro e 25% de crítico.',
         maxHp: 100,
         punchDmg: 15,
@@ -687,9 +687,8 @@
       }
     };
 
-    const STORAGE_KEY = 'realm_pixel_rpg_v03';
+    const STORAGE_KEY = 'realm_pixel_rpg_v04';
 
-    // ================= ESTADO DO JOGO =================
     const state = {
       screen: 'creator',
       player: {
@@ -775,10 +774,11 @@
       return state.timeHours >= 19 || state.timeHours < 5.5;
     }
 
-    // ================= SPRITE EM PIXEL ART DETALHADO (COM CONTORNO E SOMBRA) =================
-    function drawPixelCharacter(targetCtx, footX, footY, opts = {}) {
+    // ================= SPRITE EM GRADE DE PIXELS ALTA (44x48) =================
+    // Grade lógica de 44x48 pixels com contorno escuro, luz, sombra e detalhes anatômicos/roupas
+    function drawRichPixelCharacter(targetCtx, footX, footY, opts = {}) {
       const {
-        pixelSize = 3,
+        scale = 2,
         dir = 1,
         classId = 'humano',
         appearance = state.player.appearance,
@@ -787,220 +787,282 @@
         isMoving = false
       } = opts;
 
-      const P = pixelSize;
-      const outline = '#120e16';
+      const S = scale;
+      const GRID_W = 44;
+      const GRID_H = 48;
 
-      const baseSkin = classId === 'vampiro' ? '#dfd4e8' : appearance.skin;
-      const skinLight = shadeHex(baseSkin, 1.14);
-      const skinDark = shadeHex(baseSkin, 0.74);
+      // Buffer offscreen em resolução exata de pixel art (44x48)
+      if (!drawRichPixelCharacter._buf) {
+        drawRichPixelCharacter._buf = document.createElement('canvas');
+        drawRichPixelCharacter._buf.width = GRID_W;
+        drawRichPixelCharacter._buf.height = GRID_H;
+      }
+      const buf = drawRichPixelCharacter._buf;
+      const bctx = buf.getContext('2d');
+      bctx.clearRect(0, 0, GRID_W, GRID_H);
 
-      const hairBase = appearance.hair;
-      const hairLight = shadeHex(hairBase, 1.24);
-      const hairDark = shadeHex(hairBase, 0.68);
+      const out = '#120d16';
+      const skin = classId === 'vampiro' ? '#e3d8ed' : appearance.skin;
+      const skinHi = shade(skin, 1.16);
+      const skinMid = shade(skin, 0.9);
+      const skinSh = shade(skin, 0.72);
+      const skinDeep = shade(skin, 0.56);
 
-      const eyeColor = classId === 'vampiro' ? '#ef4444' : appearance.eye;
-      const eyeLight = shadeHex(eyeColor, 1.35);
+      const hair = appearance.hair;
+      const hairHi = shade(hair, 1.28);
+      const hairSh = shade(hair, 0.72);
+      const hairDeep = shade(hair, 0.52);
 
-      const shirtBase = appearance.shirtColor;
-      const shirtLight = shadeHex(shirtBase, 1.2);
-      const shirtDark = shadeHex(shirtBase, 0.7);
+      const eye = classId === 'vampiro' ? '#ef4444' : appearance.eye;
+      const eyeHi = shade(eye, 1.45);
+      const eyeSh = shade(eye, 0.65);
 
-      const pantsBase = appearance.pantsColor;
-      const pantsLight = shadeHex(pantsBase, 1.18);
-      const pantsDark = shadeHex(pantsBase, 0.7);
+      const shirt = appearance.shirtColor;
+      const shirtHi = shade(shirt, 1.24);
+      const shirtSh = shade(shirt, 0.72);
+      const shirtDeep = shade(shirt, 0.52);
 
-      function px(x, y, w = 1, h = 1, color) {
-        targetCtx.fillStyle = color;
-        targetCtx.fillRect(
-          Math.round(x * P),
-          Math.round(y * P),
-          Math.max(1, Math.round(w * P)),
-          Math.max(1, Math.round(h * P))
-        );
+      const pants = appearance.pantsColor;
+      const pantsHi = shade(pants, 1.22);
+      const pantsSh = shade(pants, 0.72);
+      const pantsDeep = shade(pants, 0.54);
+
+      function p(x, y, col) {
+        const ix = Math.round(x);
+        const iy = Math.round(y);
+        if (ix < 0 || iy < 0 || ix >= GRID_W || iy >= GRID_H) return;
+        bctx.fillStyle = col;
+        bctx.fillRect(ix, iy, 1, 1);
       }
 
+      function rect(x, y, w, h, col) {
+        for (let dy = 0; dy < h; dy++) {
+          for (let dx = 0; dx < w; dx++) {
+            p(x + dx, y + dy, col);
+          }
+        }
+      }
+
+      function outlineRect(x, y, w, h, fillCol, hiCol = null, shCol = null) {
+        rect(x - 1, y - 1, w + 2, h + 2, out);
+        rect(x, y, w, h, fillCol);
+        if (hiCol) {
+          rect(x, y, w, 1, hiCol);
+          rect(x + w - 1, y, 1, h, hiCol);
+        }
+        if (shCol) {
+          rect(x, y, 1, h, shCol);
+          rect(x, y + h - 1, w, 1, shCol);
+        }
+      }
+
+      const step = isMoving ? Math.sin(walkTime * 13) : 0;
+      const bob = isMoving ? Math.abs(Math.round(step * 1.5)) : 0;
+      const legSwing = isMoving ? Math.round(step * 4) : 0;
+      const punchReach = punchAnim > 0 ? Math.round(Math.sin(punchAnim * Math.PI) * 9) : 0;
+
+      // Sombra oval pixelada no chão (y = 45..47)
+      rect(14, 45, 16, 2, 'rgba(0,0,0,0.45)');
+      rect(16, 44, 12, 1, 'rgba(0,0,0,0.35)');
+
+      // ===== 1. TRAÇOS DE RAÇA ATRÁS DO CORPO (CAPA / CAUDA) =====
+      if (classId === 'vampiro') {
+        outlineRect(8, 15 + bob, 8, 22, '#4c0519', '#881337', '#230712');
+        rect(9, 17 + bob, 2, 18, '#9f1239');
+      } else if (classId === 'fera') {
+        // Cauda de fera com ponta clara
+        rect(6, 28 + bob, 7, 3, out);
+        rect(5, 25 + bob, 4, 4, out);
+        rect(7, 29 + bob, 5, 1, hair);
+        rect(6, 26 + bob, 3, 2, hairHi);
+      } else if (classId === 'demonio') {
+        // Cauda demoníaca com ponta em flecha
+        rect(6, 29 + bob, 7, 2, out);
+        rect(4, 27 + bob, 4, 5, out);
+        rect(7, 30 + bob, 5, 1, '#991b1b');
+        rect(5, 28 + bob, 2, 3, '#ef4444');
+      }
+
+      // ===== 2. PERNA TRASEIRA E BOTA =====
+      const bx = 16 - legSwing;
+      outlineRect(bx, 31, 5, 11, pantsSh, pants, pantsDeep);
+      if (appearance.pantsType === 'cargo') rect(bx, 34, 4, 3, pantsDeep);
+      if (appearance.pantsType === 'royal') rect(bx + 3, 31, 1, 10, '#eab308');
+      // Bota traseira
+      outlineRect(bx - 1, 41, 6, 3, '#27272a', '#52525b', '#09090b');
+
+      // ===== 3. PERNA DIANTEIRA E BOTA =====
+      const fx = 22 + legSwing;
+      outlineRect(fx, 31, 6, 11, pants, pantsHi, pantsSh);
+      if (appearance.pantsType === 'cargo') {
+        rect(fx + 1, 34, 4, 3, pantsSh);
+        p(fx + 2, 35, pantsHi);
+      } else if (appearance.pantsType === 'ripped') {
+        rect(fx + 2, 34, 2, 2, skinMid);
+        rect(fx + 1, 38, 2, 1, skinSh);
+      } else if (appearance.pantsType === 'shinobi') {
+        rect(fx, 38, 6, 2, '#e2e8f0');
+      } else if (appearance.pantsType === 'royal') {
+        rect(fx + 4, 31, 1, 10, '#fbbf24');
+      }
+      // Bota dianteira
+      outlineRect(fx, 41, 7, 3, '#3f3f46', '#71717a', '#18181b');
+      p(fx + 5, 42, '#a1a1aa');
+
+      // ===== 4. CINTO =====
+      outlineRect(16, 29 + bob, 12, 3, '#27272a', '#52525b', '#111827');
+      rect(24, 29 + bob, 3, 3, appearance.pantsType === 'royal' ? '#f59e0b' : '#cbd5e1');
+
+      // ===== 5. TRONCO (PEITORAL/ABDÔMEN SEM BLUSA OU ROUPAS DETALHADAS) =====
+      const ty = 17 + bob;
+      outlineRect(16, ty, 12, 12, skinMid, skinHi, skinSh);
+
+      if (appearance.shirtType === 'none') {
+        // Sem blusa: peitoral definido, linha central e abdômen sombreado
+        rect(17, ty + 1, 10, 10, skinMid);
+        rect(24, ty + 1, 3, 10, skinHi);     // luz frontal/direita
+        rect(17, ty + 1, 2, 10, skinSh);      // sombra traseira/esquerda
+
+        // Peitoral
+        rect(22, ty + 3, 4, 1, skinHi);
+        rect(22, ty + 4, 4, 1, skinSh);
+        p(21, ty + 4, skinDeep);
+
+        // Abdômen (gominhos sutis)
+        rect(22, ty + 6, 3, 1, skinSh);
+        rect(22, ty + 8, 3, 1, skinSh);
+        p(24, ty + 6, skinHi);
+        p(24, ty + 8, skinHi);
+
+        if (classId === 'demonio') {
+          rect(19, ty + 2, 2, 6, '#dc2626');
+          rect(22, ty + 4, 1, 4, '#991b1b');
+        }
+      } else {
+        // Com blusa/roupa sombreada
+        rect(17, ty + 1, 10, 10, shirt);
+        rect(24, ty + 1, 3, 10, shirtHi);
+        rect(17, ty + 1, 2, 10, shirtSh);
+
+        if (appearance.shirtType === 'tunic') {
+          rect(22, ty + 1, 2, 10, shirtHi);
+          rect(20, ty + 1, 4, 2, shirtDeep);
+        } else if (appearance.shirtType === 'vest') {
+          rect(22, ty + 1, 5, 10, skinMid);
+          rect(25, ty + 1, 2, 10, skinHi);
+          rect(22, ty + 4, 4, 1, skinSh);
+        } else if (appearance.shirtType === 'armor') {
+          rect(17, ty + 1, 10, 10, '#64748b');
+          rect(23, ty + 1, 4, 10, '#cbd5e1');
+          rect(19, ty + 3, 6, 2, '#f8fafc');
+          rect(19, ty + 6, 6, 1, '#334155');
+        } else if (appearance.shirtType === 'kimono') {
+          rect(22, ty + 1, 2, 10, '#f8fafc');
+          rect(17, ty + 9, 10, 2, '#18181b');
+        } else if (appearance.shirtType === 'cloak') {
+          outlineRect(14, ty - 1, 15, 13, shirtDeep, shirt, '#1e1b4b');
+          rect(24, ty, 4, 11, shirtHi);
+        }
+      }
+
+      // ===== 6. CABEÇA, CABELO COM MECHAS E OLHO DETALHADO =====
+      const hy = 5 + bob;
+      outlineRect(16, hy, 12, 12, skinMid, skinHi, skinSh);
+
+      // Bochecha e queixo com luz/sombra
+      rect(24, hy + 5, 3, 5, skinHi);
+      rect(17, hy + 8, 4, 3, skinSh);
+      p(25, hy + 8, skinMid); // maçã do rosto
+
+      // Boca / Presa
+      if (classId === 'vampiro') {
+        rect(25, hy + 9, 2, 1, '#991b1b');
+        p(26, hy + 10, '#ffffff');
+      } else {
+        rect(25, hy + 9, 2, 1, skinDeep);
+      }
+
+      // Orelha (elfo tem orelha longa e pontuda)
+      if (classId === 'elfo') {
+        rect(11, hy + 5, 5, 2, out);
+        rect(9, hy + 4, 3, 2, out);
+        rect(10, hy + 5, 5, 1, skinHi);
+        p(9, hy + 4, skinHi);
+      } else {
+        rect(17, hy + 5, 2, 3, skinSh);
+        p(18, hy + 6, skinDeep);
+      }
+
+      // Olho detalhado com brilho e sombra
+      rect(23, hy + 5, 4, 3, out);
+      rect(24, hy + 6, 2, 2, eye);
+      p(25, hy + 6, eyeHi);
+      p(24, hy + 7, eyeSh);
+      // Sobrancelha
+      rect(23, hy + 4, 4, 1, hairDeep);
+
+      // Cabelo castanho em camadas (topo, mecha frontal, nuca)
+      outlineRect(15, hy - 2, 14, 5, hair, hairHi, hairSh);
+      // Nuca / cabelo atrás
+      outlineRect(13, hy + 1, 4, 9, hairSh, hair, hairDeep);
+      // Mechas frontais sobre a testa
+      rect(23, hy + 2, 5, 3, hair);
+      rect(24, hy + 2, 3, 1, hairHi);
+      rect(26, hy + 3, 2, 2, hairSh);
+      // Brilho no topo do cabelo
+      rect(18, hy - 1, 6, 1, hairHi);
+      p(20, hy, hairHi);
+
+      // Adornos de raça na cabeça
+      if (classId === 'fera') {
+        outlineRect(16, hy - 6, 3, 4, hair, hairHi, hairDeep);
+        outlineRect(22, hy - 6, 3, 4, hair, hairHi, hairDeep);
+      } else if (classId === 'demonio') {
+        rect(17, hy - 6, 2, 4, out);
+        rect(16, hy - 8, 2, 3, out);
+        rect(17, hy - 7, 1, 5, '#dc2626');
+        rect(23, hy - 6, 2, 4, out);
+        rect(24, hy - 8, 2, 3, out);
+        rect(24, hy - 7, 1, 5, '#ef4444');
+      } else if (classId === 'elfo') {
+        rect(17, hy + 2, 10, 1, '#f59e0b');
+        p(25, hy + 2, '#fef08a');
+      }
+
+      // ===== 7. BRAÇO E PUNHO (MURRO) =====
+      const armCol = (appearance.shirtType !== 'none' && appearance.shirtType !== 'vest') ? shirt : skin;
+      const armHi = (appearance.shirtType !== 'none' && appearance.shirtType !== 'vest') ? shirtHi : skinHi;
+      const armSh = (appearance.shirtType !== 'none' && appearance.shirtType !== 'vest') ? shirtSh : skinSh;
+
+      const ax = 20 + Math.round(punchReach * 0.45);
+      const ay = ty + 2;
+      outlineRect(ax, ay, 5, 5, armCol, armHi, armSh);
+
+      // Punho cerrado avançando no murro
+      const fistX = 25 + punchReach;
+      const fistY = ay + 2;
+      outlineRect(fistX, fistY, 5, 4, skinMid, skinHi, skinSh);
+      rect(fistX + 1, fistY, 3, 1, skinHi);
+      rect(fistX + 1, fistY + 3, 3, 1, skinDeep);
+
+      if (classId === 'fera') {
+        rect(fistX + 5, fistY, 2, 1, '#f8fafc');
+        rect(fistX + 5, fistY + 2, 2, 1, '#e2e8f0');
+      }
+
+      // Copia o buffer 44x48 para o canvas alvo escalado por S
       targetCtx.save();
       targetCtx.imageSmoothingEnabled = false;
       targetCtx.translate(Math.round(footX), Math.round(footY));
       targetCtx.scale(dir, 1);
-
-      // Sombra no chão
-      px(-8, -1, 16, 2, 'rgba(0,0,0,0.45)');
-
-      const swing = isMoving ? Math.round(Math.sin(walkTime * 12) * 3) : 0;
-      const bob = isMoving ? Math.abs(Math.round(Math.sin(walkTime * 12))) : 0;
-
-      // ===== 1. COSTAS / CAUDA / CAPA (COM CONTORNO) =====
-      if (classId === 'vampiro') {
-        px(-9, -25 + bob, 6, 21, outline);
-        px(-8, -24 + bob, 4, 19, '#230712');
-        px(-8, -24 + bob, 2, 19, '#4c0519');
-      } else if (classId === 'fera') {
-        px(-11, -16 + bob, 7, 5, outline);
-        px(-10, -15 + bob, 5, 3, hairBase);
-        px(-12, -18 + bob, 4, 4, outline);
-        px(-11, -17 + bob, 2, 2, hairLight);
-      } else if (classId === 'demonio') {
-        px(-10, -14 + bob, 6, 4, outline);
-        px(-9, -13 + bob, 4, 2, '#7f1d1d');
-        px(-13, -18 + bob, 5, 5, outline);
-        px(-12, -17 + bob, 3, 3, '#dc2626');
-      }
-
-      // ===== 2. PERNAS E CALÇA (CONTORNO + SOMBRA) =====
-      // Perna traseira
-      const backLegX = -4 - swing;
-      px(backLegX - 1, -13, 5, 11, outline);
-      px(backLegX, -12, 3, 8, pantsDark);
-      px(backLegX, -3, 4, 2, '#18181b');
-
-      // Perna dianteira
-      const frontLegX = 0 + swing;
-      px(frontLegX - 1, -13, 5, 11, outline);
-      px(frontLegX, -12, 3, 8, pantsBase);
-      px(frontLegX + 2, -12, 1, 8, pantsLight);
-      px(frontLegX, -3, 5, 2, '#27272a');
-      px(frontLegX + 1, -3, 2, 1, '#52525b');
-
-      // Estilo da calça
-      if (appearance.pantsType === 'cargo') {
-        px(frontLegX, -9, 3, 3, pantsDark);
-        px(frontLegX + 1, -8, 1, 1, pantsLight);
-      } else if (appearance.pantsType === 'ripped') {
-        px(frontLegX + 1, -8, 2, 2, baseSkin);
-        px(frontLegX, -5, 1, 1, baseSkin);
-      } else if (appearance.pantsType === 'shinobi') {
-        px(frontLegX, -6, 3, 2, '#e2e8f0');
-      } else if (appearance.pantsType === 'royal') {
-        px(frontLegX + 1, -12, 1, 9, '#fbbf24');
-      }
-
-      // Cinto
-      px(-5, -14, 10, 3, outline);
-      px(-4, -13, 8, 2, '#27272a');
-      px(1, -13, 2, 2, appearance.pantsType === 'royal' ? '#f59e0b' : '#94a3b8');
-
-      // ===== 3. TRONCO (SEM BLUSA OU BLUSA DETALHADA) =====
-      const ty = -24 + bob;
-      px(-5, ty - 1, 10, 11, outline);
-
-      if (appearance.shirtType === 'none') {
-        // Tronco sem blusa (só calça): pele sombreada, peitoral e abdômen em pixel art
-        px(-4, ty, 8, 9, baseSkin);
-        px(2, ty, 2, 9, skinLight);     // luz lateral
-        px(-4, ty, 1, 9, skinDark);      // sombra atrás
-        px(0, ty + 3, 3, 1, skinDark);   // linha do peitoral
-        px(1, ty + 2, 2, 1, skinLight);  // brilho do peitoral
-        px(1, ty + 5, 2, 1, skinDark);   // abdômen
-        px(1, ty + 7, 2, 1, skinDark);   // abdômen inferior
-
-        if (classId === 'demonio') {
-          px(-2, ty + 1, 2, 5, '#dc2626');
-          px(1, ty + 2, 1, 4, '#991b1b');
-        }
-      } else {
-        px(-4, ty, 8, 9, shirtBase);
-        px(2, ty, 2, 9, shirtLight);
-        px(-4, ty, 1, 9, shirtDark);
-
-        if (appearance.shirtType === 'vest') {
-          px(1, ty, 3, 9, baseSkin);
-          px(2, ty + 3, 2, 1, skinDark);
-        } else if (appearance.shirtType === 'armor') {
-          px(-4, ty, 8, 9, '#64748b');
-          px(1, ty, 3, 9, '#cbd5e1');
-          px(-1, ty + 2, 4, 2, '#f8fafc');
-        } else if (appearance.shirtType === 'kimono') {
-          px(1, ty, 2, 9, '#f8fafc');
-          px(-4, ty + 7, 8, 2, '#18181b');
-        } else if (appearance.shirtType === 'cloak') {
-          px(-6, ty - 1, 12, 11, outline);
-          px(-5, ty, 10, 9, shirtDark);
-          px(2, ty, 3, 9, shirtBase);
-        }
-      }
-
-      // ===== 4. CABEÇA, CABELO CASTANHO E OLHOS AZUIS =====
-      const hy = -35 + bob;
-      // Contorno da cabeça
-      px(-5, hy - 1, 11, 11, outline);
-      // Rosto base e sombra
-      px(-4, hy, 9, 9, baseSkin);
-      px(2, hy + 2, 3, 6, skinLight);
-      px(-4, hy + 5, 3, 4, skinDark);
-
-      // Orelha (elfo tem orelha pontuda longa)
-      if (classId === 'elfo') {
-        px(-9, hy + 2, 5, 4, outline);
-        px(-8, hy + 3, 4, 2, baseSkin);
-        px(-10, hy + 2, 2, 2, skinLight);
-      } else {
-        px(-4, hy + 4, 2, 3, skinDark);
-      }
-
-      // Cabelo castanho com luz e sombra
-      px(-6, hy - 3, 12, 5, outline);
-      px(-5, hy - 2, 10, 3, hairBase);
-      px(-3, hy - 2, 6, 1, hairLight);
-      px(-6, hy + 1, 3, 7, outline);
-      px(-5, hy + 1, 2, 6, hairDark);
-      // Franja sobre a testa
-      px(2, hy + 1, 3, 2, hairBase);
-      px(3, hy + 1, 2, 1, hairLight);
-
-      // Detalhes de raça na cabeça
-      if (classId === 'fera') {
-        px(-4, hy - 7, 3, 5, outline);
-        px(-3, hy - 6, 1, 3, hairLight);
-        px(1, hy - 7, 3, 5, outline);
-        px(2, hy - 6, 1, 3, hairLight);
-      } else if (classId === 'demonio') {
-        px(-2, hy - 7, 3, 5, outline);
-        px(-1, hy - 6, 1, 3, '#334155');
-        px(0, hy - 9, 3, 4, outline);
-        px(1, hy - 8, 1, 2, '#ef4444');
-      } else if (classId === 'elfo') {
-        px(-4, hy + 1, 9, 1, '#fbbf24');
-        px(1, hy, 1, 1, '#fef08a');
-      }
-
-      // Olho azul (ou vermelho em vampiro) com brilho
-      px(2, hy + 4, 3, 3, outline);
-      px(2, hy + 4, 2, 2, eyeColor);
-      px(3, hy + 4, 1, 1, eyeLight);
-
-      // Boca / Presa vampírica
-      if (classId === 'vampiro') {
-        px(4, hy + 7, 2, 2, '#ffffff');
-      }
-
-      // ===== 5. BRAÇO E PUNHO (MURRO) =====
-      const pOff = punchAnim > 0 ? Math.round(Math.sin(punchAnim * Math.PI) * 8) : 0;
-      const armCol = (appearance.shirtType !== 'none' && appearance.shirtType !== 'vest')
-        ? shirtBase
-        : baseSkin;
-      const armDark = (appearance.shirtType !== 'none' && appearance.shirtType !== 'vest')
-        ? shirtDark
-        : skinDark;
-
-      const ay = ty + 1;
-      // Braço
-      px(-1 + Math.round(pOff * 0.35), ay - 1, 5, 5, outline);
-      px(0 + Math.round(pOff * 0.35), ay, 3, 3, armCol);
-      px(0 + Math.round(pOff * 0.35), ay + 2, 3, 1, armDark);
-
-      // Punho cerrado
-      const fx = 2 + pOff;
-      const fy = ay + 2;
-      px(fx - 1, fy - 1, 6, 5, outline);
-      px(fx, fy, 4, 3, baseSkin);
-      px(fx + 1, fy, 2, 1, skinLight);
-
-      if (classId === 'fera') {
-        px(fx + 4, fy, 2, 1, '#f8fafc');
-        px(fx + 4, fy + 2, 2, 1, '#e2e8f0');
-      }
-
+      targetCtx.drawImage(
+        buf,
+        0, 0, GRID_W, GRID_H,
+        -Math.round((GRID_W * S) / 2),
+        -(GRID_H - 2) * S,
+        GRID_W * S,
+        GRID_H * S
+      );
       targetCtx.restore();
     }
 
@@ -1009,22 +1071,27 @@
       const h = previewCanvas.height;
       pctx.imageSmoothingEnabled = false;
 
-      // Fundo em pixel art no preview
-      pctx.fillStyle = '#1b2b48';
+      // Cenário em pixel art no preview
+      pctx.fillStyle = '#192946';
       pctx.fillRect(0, 0, w, h);
-      pctx.fillStyle = '#253c63';
-      pctx.fillRect(0, 20, w, 90);
-      pctx.fillStyle = '#2d5a27';
-      pctx.fillRect(0, 144, w, 12);
+      pctx.fillStyle = '#233961';
+      pctx.fillRect(0, 24, w, 100);
+      pctx.fillStyle = '#334155';
+      pctx.fillRect(26, 92, 26, 58);
+      pctx.fillRect(132, 82, 34, 68);
+      pctx.fillStyle = '#1f5e28';
+      pctx.fillRect(0, 150, w, 12);
+      pctx.fillStyle = '#4ade80';
+      pctx.fillRect(0, 150, w, 3);
       pctx.fillStyle = '#5c3a21';
-      pctx.fillRect(0, 156, w, 40);
+      pctx.fillRect(0, 162, w, 42);
 
       const cls = CLASSES[state.player.classId];
       previewClassTag.textContent = `${cls.name} • Murro ${cls.punchDmg}`;
       previewRaceDesc.textContent = cls.visualNote;
 
-      drawPixelCharacter(pctx, 88, 144, {
-        pixelSize: 4,
+      drawRichPixelCharacter(pctx, 92, 152, {
+        scale: 3,
         dir: 1,
         classId: state.player.classId,
         appearance: state.player.appearance,
@@ -1495,17 +1562,14 @@
 
       ctx.imageSmoothingEnabled = false;
 
-      // Céu em faixas de pixel art
       ctx.fillStyle = night ? '#070b18' : '#2f72d4';
       ctx.fillRect(0, 0, w, h * 0.45);
       ctx.fillStyle = night ? '#0d1429' : '#4a8fe7';
       ctx.fillRect(0, h * 0.45, w, h * 0.35);
 
-      // Sol / Lua
       ctx.fillStyle = night ? '#e2e8f0' : '#fde047';
       ctx.fillRect(w - 108, 68, 32, 32);
 
-      // Montanhas com sombra pixelada
       for (let i = -2; i < 8; i++) {
         const mx = Math.round(i * 280 - (p.x * 0.14) % 280);
         const my = Math.round(h * 0.72);
@@ -1521,18 +1585,15 @@
       const camY = Math.round(h * 0.72 - p.y);
       ctx.translate(camX, camY);
 
-      // Solo detalhado em blocos de 24px
       const viewLeft = Math.floor((p.x - w) / 24) * 24;
       const viewRight = Math.ceil((p.x + w) / 24) * 24;
       for (let gx = viewLeft; gx <= viewRight; gx += 24) {
         const hash = Math.abs(Math.sin(gx * 19.37)) % 1;
-        // Grama com luz e sombra
         ctx.fillStyle = night ? '#14532d' : '#16a34a';
         ctx.fillRect(gx, state.groundY, 24, 12);
         ctx.fillStyle = night ? '#166534' : '#4ade80';
         ctx.fillRect(gx + 4, state.groundY, 12, 4);
 
-        // Terra sombreada
         ctx.fillStyle = night ? '#271710' : '#5c3a21';
         ctx.fillRect(gx, state.groundY + 12, 24, 320);
         ctx.fillStyle = night ? '#1b0f0a' : '#432814';
@@ -1540,7 +1601,6 @@
         ctx.fillRect(gx + (hash > 0.5 ? 12 : 4), state.groundY + 44, 8, 8);
       }
 
-      // Plataformas de madeira com contorno
       for (const plat of state.platforms) {
         ctx.fillStyle = '#120e16';
         ctx.fillRect(plat.x - 2, plat.y - 2, plat.w + 4, 16);
@@ -1550,13 +1610,11 @@
         ctx.fillRect(plat.x, plat.y, plat.w, 4);
       }
 
-      // Vilas com casinhas detalhadas
       for (const v of state.villages) {
         const vx = v.x - v.width / 2;
         ctx.fillStyle = 'rgba(251, 191, 36, 0.06)';
         ctx.fillRect(vx, -160, v.width, 160);
 
-        // Casa
         ctx.fillStyle = '#120e16';
         ctx.fillRect(v.x - 54, -78, 108, 78);
         ctx.fillStyle = '#7c2d12';
@@ -1564,7 +1622,6 @@
         ctx.fillStyle = '#9a3412';
         ctx.fillRect(v.x - 20, -76, 72, 76);
 
-        // Telhado
         ctx.fillStyle = '#120e16';
         ctx.fillRect(v.x - 62, -118, 124, 42);
         ctx.fillStyle = '#991b1b';
@@ -1574,13 +1631,11 @@
         ctx.fillStyle = '#dc2626';
         ctx.fillRect(v.x - 22, -116, 44, 6);
 
-        // Porta e janela
         ctx.fillStyle = '#451a03';
         ctx.fillRect(v.x - 14, -44, 24, 44);
         ctx.fillStyle = '#fde047';
         ctx.fillRect(v.x + 22, -52, 18, 18);
 
-        // Poste de luz
         ctx.fillStyle = '#334155';
         ctx.fillRect(v.x - 95, -66, 6, 66);
         ctx.fillStyle = '#f97316';
@@ -1594,7 +1649,6 @@
         ctx.fillText(`🏕️ ${v.name} (Zona Segura)`, v.x, -134);
       }
 
-      // Árvores e rochas em pixel art com contorno e sombra
       for (const r of state.resources) {
         if (r.respawnTimer > 0) continue;
         const sx = r.shake > 0 ? (Math.random() > 0.5 ? 3 : -3) : 0;
@@ -1606,7 +1660,6 @@
           ctx.fillStyle = '#7c4d2b';
           ctx.fillRect(r.x - 2 + sx, state.groundY - 64, 6, 64);
 
-          // Copa sombreada
           ctx.fillStyle = '#120e16';
           ctx.fillRect(r.x - 34 + sx, state.groundY - 128, 68, 66);
           ctx.fillStyle = night ? '#14532d' : '#15803d';
@@ -1627,7 +1680,6 @@
         }
       }
 
-      // Monstros Noturnos com contorno
       for (const e of state.enemies) {
         ctx.fillStyle = '#120e16';
         ctx.fillRect(e.x - e.w / 2 - 2, e.y - e.h - 2, e.w + 4, e.h + 4);
@@ -1643,9 +1695,8 @@
         ctx.fillRect(e.x - e.w / 2, e.y - e.h - 10, e.w * Math.max(0, e.hp / e.maxHp), 4);
       }
 
-      // Jogador em Pixel Art
-      drawPixelCharacter(ctx, p.x, p.y, {
-        pixelSize: 3,
+      drawRichPixelCharacter(ctx, p.x, p.y, {
+        scale: 2,
         dir: p.dir,
         classId: p.classId,
         appearance: p.appearance,
