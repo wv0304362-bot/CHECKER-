@@ -1,344 +1,1708 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>𝐵𝐴𝑁 𝐶𝐻𝐸𝐶𝐾𝐸𝑅 𝑍𝑅𝑋</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Realm of Classes — v0.1</title>
   <style>
+    :root {
+      --bg: #0c0d12;
+      --panel: #151722;
+      --panel-2: #1d2030;
+      --border: #2c3148;
+      --text: #f3f4f8;
+      --muted: #9aa1b8;
+      --accent: #e11d48;
+      --gold: #f59e0b;
+      --ok: #10b981;
+    }
+
     * {
       box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    html, body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: #ffffff;
-      color: #111b21;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-      padding: 16px 24px;
-    }
-
-    .top-bar {
       width: 100%;
-      max-width: 420px;
-      display: flex;
-      justify-content: flex-end;
-      padding: 8px 0 20px 0;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
 
-    .dots-menu {
-      font-size: 22px;
-      color: #54656f;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 380px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    h1 {
-      font-size: 22px;
-      font-weight: 500;
-      color: #111b21;
-      margin-bottom: 14px;
-    }
-
-    .subtitle {
-      font-size: 13.5px;
-      color: #54656f;
-      line-height: 1.45;
-      margin-bottom: 28px;
-    }
-
-    .subtitle a {
-      color: #008069;
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .country-box {
-      width: 100%;
-      max-width: 280px;
-      border-bottom: 1.5px solid #00a884;
-      padding: 8px 4px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      position: relative;
-    }
-
-    .country-title {
-      width: 100%;
-      text-align: center;
-      font-size: 16px;
-      color: #111b21;
-      font-weight: 500;
-    }
-
-    .dropdown-arrow {
-      color: #00a884;
-      font-size: 12px;
-      position: absolute;
-      right: 6px;
-    }
-
-    .phone-row {
-      width: 100%;
-      max-width: 280px;
-      display: flex;
-      gap: 12px;
-      margin-bottom: 36px;
-    }
-
-    .ddi-box {
-      width: 68px;
-      border-bottom: 1.5px solid #00a884;
-      display: flex;
-      align-items: center;
-      padding: 6px 4px;
-      font-size: 16px;
-      color: #111b21;
-    }
-
-    .ddi-box span {
-      color: #54656f;
-      margin-right: 4px;
-    }
-
-    .ddi-input {
-      width: 100%;
-      border: none;
-      outline: none;
-      font-size: 16px;
-      color: #111b21;
-      background: transparent;
-    }
-
-    .number-box {
-      flex: 1;
-      border-bottom: 2px solid #00a884;
-      padding: 6px 4px;
-    }
-
-    .number-input {
-      width: 100%;
-      border: none;
-      outline: none;
-      font-size: 16px;
-      color: #111b21;
-      background: transparent;
-    }
-
-    .number-input::placeholder {
-      color: #8696a0;
-    }
-
-    .btn-checker {
-      width: 100%;
-      padding: 13px;
-      border-radius: 24px;
-      border: none;
-      font-size: 15px;
-      font-weight: 600;
-      background-color: #e9edef;
-      color: #8696a0;
-      cursor: not-allowed;
-      transition: all 0.2s ease;
-    }
-
-    .btn-checker.active {
-      background-color: #00a884;
-      color: #ffffff;
-      cursor: pointer;
-    }
-
-    .btn-checker.active:hover {
-      background-color: #008f6f;
-    }
-
-    .divider {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      margin: 28px 0 18px 0;
-      color: #8696a0;
-      font-size: 13px;
-    }
-
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background-color: #e9edef;
-    }
-
-    .divider span {
-      padding: 0 14px;
-    }
-
-    .meta-info {
-      font-size: 13.5px;
-      color: #54656f;
-      line-height: 1.4;
-      margin-bottom: 18px;
-    }
-
-    .profile-card {
-      width: 100%;
-      border: 1px solid #e9edef;
-      border-radius: 14px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-      text-align: left;
-    }
-
-    .profile-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background-color: #111b21;
-      color: #00a884;
+    /* ================= TELA DE CRIAÇÃO DE PERSONAGEM ================= */
+    #creatorScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: bold;
-      font-size: 15px;
-      flex-shrink: 0;
+      background: radial-gradient(circle at top, #1b1629 0%, #0b0c11 70%);
+      padding: 16px;
+      overflow-y: auto;
     }
 
-    .profile-texts .small-label {
-      font-size: 12px;
-      color: #54656f;
-      margin-bottom: 2px;
+    .creator-card {
+      width: 100%;
+      max-width: 860px;
+      background: rgba(21, 23, 34, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
     }
 
-    .profile-texts .handle {
-      font-size: 13px;
-      font-weight: 600;
-      color: #111b21;
+    .creator-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
     }
 
-    .arrow-right {
-      color: #54656f;
-      font-size: 18px;
-      font-weight: bold;
+    .creator-header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
     }
 
-    .status-box {
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(225, 29, 72, 0.16);
+      border: 1px solid rgba(225, 29, 72, 0.45);
+      color: #fda4af;
+    }
+
+    .creator-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .creator-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    #previewCanvas {
+      width: 160px;
+      height: 160px;
+      border-radius: 12px;
+      background: #0f121b;
+      border: 1px solid var(--border);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .swatches-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel-2);
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    input[type="color"] {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .class-btn {
+      text-align: left;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .class-btn:hover {
+      border-color: #64748b;
+      transform: translateY(-1px);
+    }
+
+    .class-btn.active {
+      border-color: var(--accent);
+      background: rgba(225, 29, 72, 0.14);
+      box-shadow: 0 0 0 1px rgba(225, 29, 72, 0.4);
+    }
+
+    .class-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .class-perk {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .creator-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
       margin-top: 16px;
-      font-size: 13px;
-      color: #008069;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: #fb7185;
+      color: #fff;
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      font-size: 0.8rem;
+      padding: 7px 12px;
+    }
+
+    /* ================= TELA DO JOGO ================= */
+    #gameScreen {
+      position: fixed;
+      inset: 0;
       display: none;
+    }
+
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hud-top {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      pointer-events: none;
+      flex-wrap: wrap;
+    }
+
+    .hud-card {
+      background: rgba(18, 20, 31, 0.84);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      pointer-events: auto;
+    }
+
+    .stat-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      margin-bottom: 5px;
+    }
+
+    .stat-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar {
+      width: 140px;
+      height: 10px;
+      background: #0b0d14;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .bar-fill {
+      height: 100%;
+      transition: width 0.12s linear;
+    }
+
+    .hp-fill { background: linear-gradient(90deg, #dc2626, #f43f5e); }
+    .st-fill { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+    .xp-fill { background: linear-gradient(90deg, #d97706, #fbbf24); }
+
+    .hud-right {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(24, 27, 42, 0.9);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ================= INVENTÁRIO ================= */
+    #inventoryModal {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 16px;
+    }
+
+    .inv-box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .inv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .inv-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .inv-slot {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.78rem;
+    }
+
+    .inv-qty {
+      align-self: flex-end;
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 0.85rem;
+    }
+
+    /* ================= CONTROLES TOUCH ================= */
+    #joyZone {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      z-index: 12;
+      display: none;
+      touch-action: none;
+    }
+
+    #joyKnob {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 48px;
+      height: 48px;
+      margin-left: -24px;
+      margin-top: -24px;
+      border-radius: 50%;
+      background: rgba(225, 29, 72, 0.65);
+      border: 2px solid #fda4af;
+      pointer-events: none;
+    }
+
+    #touchActions {
+      position: fixed;
+      right: 18px;
+      bottom: 22px;
+      z-index: 12;
+      display: none;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .punch-btn {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: rgba(225, 29, 72, 0.85);
+      border: 2px solid #fecdd3;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.35);
+    }
+
+    @media (pointer: coarse), (max-width: 820px) {
+      #joyZone, #touchActions {
+        display: flex;
+      }
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 18, 28, 0.92);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
     }
   </style>
 </head>
 <body>
 
-  <div class="top-bar">
-    <div class="dots-menu">⋮</div>
-  </div>
-
-  <div class="container">
-    <h1>𝐶𝐻𝐸𝐶𝐾 𝐵𝑌 𝐿𝑂𝑇𝑈𝑍𝐼𝑁</h1>
-
-    <p class="subtitle">
-      Insira o número com DDD para verificar o status no WhatsApp via Umnico Checker.<br>
-      <a href="https://umnico.com/tools/whatsapp-checker/" target="_blank">Abrir ferramenta direta</a>
-    </p>
-
-    <div class="country-box">
-      <div class="country-title">𝐵𝐴𝑁 𝐶𝐻𝐸𝐶𝐾𝐸𝑅 𝑍𝑅𝑋</div>
-      <span class="dropdown-arrow">▼</span>
-    </div>
-
-    <div class="phone-row">
-      <div class="ddi-box">
-        <span>+</span>
-        <input type="tel" id="ddi" class="ddi-input" value="55" maxlength="4">
+  <!-- ================= TELA DE CRIAÇÃO ================= -->
+  <div id="creatorScreen">
+    <div class="creator-card">
+      <div class="creator-header">
+        <div>
+          <h1>REALM OF CLASSES <span style="color:#fda4af;font-weight:500;">• v0.1</span></h1>
+          <div style="font-size:0.8rem;color:var(--muted);">Mundo Aberto Top-Down • A classe escolhida é definitiva neste personagem</div>
+        </div>
+        <span class="badge">ARMA INICIAL: MURRO</span>
       </div>
-      <div class="number-box">
-        <input type="tel" id="phone" class="number-input" placeholder="Número de telefone" maxlength="15">
-      </div>
-    </div>
 
-    <button id="checkBtn" class="btn-checker" disabled>𝐶𝐻𝐸𝐾𝐸𝑅</button>
-    <div id="statusMsg" class="status-box">Número copiado! Redirecionando para o Umnico Checker...</div>
+      <div class="creator-grid">
+        <div class="preview-box">
+          <canvas id="previewCanvas" width="160" height="160"></canvas>
+          <div id="previewClassTag" style="font-weight:700;font-size:0.9rem;color:#fda4af;">Vampiro</div>
+          <div style="font-size:0.74rem;color:var(--muted);text-align:center;">
+            Personalize seu visual e escolha sua classe única.
+          </div>
+        </div>
 
-    <div class="divider"><span>ou</span></div>
+        <div>
+          <div class="field-group">
+            <label for="charName">Nome do Personagem</label>
+            <input id="charName" type="text" maxlength="18" value="Andarilho" placeholder="Digite seu nome..." />
+          </div>
 
-    <p class="meta-info">
-      Use a verificação rápida para consultar o status da conta e economize tempo.
-    </p>
+          <div class="field-group">
+            <label>Aparência</label>
+            <div class="swatches-row">
+              <div class="swatch-item">
+                <span>Pele</span>
+                <input id="colSkin" type="color" value="#e8b89a" />
+              </div>
+              <div class="swatch-item">
+                <span>Cabelo</span>
+                <input id="colHair" type="color" value="#1e1b2e" />
+              </div>
+              <div class="swatch-item">
+                <span>Roupa</span>
+                <input id="colOutfit" type="color" value="#7f1d1d" />
+              </div>
+              <div class="swatch-item">
+                <span>Olhos/Aura</span>
+                <input id="colEye" type="color" value="#fb7185" />
+              </div>
+            </div>
+          </div>
 
-    <div class="profile-card">
-      <div class="profile-left">
-        <div class="avatar">ZRX</div>
-        <div class="profile-texts">
-          <div class="small-label">Desenvolvido por</div>
-          <div class="handle">༺𝐿𝑂𝑇𝑈𝑋༻†༺ZRX༻</div>
+          <div class="field-group">
+            <label>Escolha Sua Classe Única (não pode trocar depois)</label>
+            <div id="classesGrid" class="classes-grid"></div>
+          </div>
         </div>
       </div>
-      <div class="arrow-right">›</div>
+
+      <div class="creator-actions">
+        <button id="resetSaveBtn" class="btn btn-danger-ghost" type="button">Apagar Save Local</button>
+        <button id="startGameBtn" class="btn btn-primary" type="button">Confirmar Classe e Entrar no Mundo</button>
+      </div>
     </div>
   </div>
 
-  <script>
-    const ddiInput = document.getElementById('ddi');
-    const phoneInput = document.getElementById('phone');
-    const checkBtn = document.getElementById('checkBtn');
-    const statusMsg = document.getElementById('statusMsg');
+  <!-- ================= TELA DO JOGO ================= -->
+  <div id="gameScreen">
+    <canvas id="gameCanvas"></canvas>
 
-    function validateInput() {
-      const cleanPhone = phoneInput.value.replace(/\D/g, '');
-      if (cleanPhone.length >= 8) {
-        checkBtn.disabled = false;
-        checkBtn.classList.add('active');
+    <div class="hud-top">
+      <div class="hud-card">
+        <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:6px;font-size:0.84rem;">
+          <strong id="hudName">Andarilho</strong>
+          <span id="hudClass" style="color:#fda4af;">Vampiro • Nv.1</span>
+        </div>
+        <div class="stat-line">
+          <span style="width:42px;color:#fda4af;">VIDA</span>
+          <div class="bar"><div id="hpBar" class="bar-fill hp-fill" style="width:100%;"></div></div>
+          <span id="hpText">100/100</span>
+        </div>
+        <div class="stat-line">
+          <span style="width:42px;color:#7dd3fc;">VIGOR</span>
+          <div class="bar"><div id="stBar" class="bar-fill st-fill" style="width:100%;"></div></div>
+          <span id="stText">100</span>
+        </div>
+        <div class="stat-line">
+          <span style="width:42px;color:#fcd34d;">XP</span>
+          <div class="bar"><div id="xpBar" class="bar-fill xp-fill" style="width:0%;"></div></div>
+          <span id="xpText">0/50</span>
+        </div>
+      </div>
+
+      <div class="hud-card hud-right">
+        <span id="clockLabel" style="font-size:0.82rem;font-weight:700;">☀️ Dia • 08:00</span>
+        <button id="skipTimeBtn" class="mini-btn" type="button">Avançar 4h</button>
+        <button id="invBtn" class="mini-btn" type="button">🎒 Inventário [I]</button>
+        <button id="menuBtn" class="mini-btn" type="button">Personagem</button>
+      </div>
+    </div>
+
+    <div id="joyZone"><div id="joyKnob"></div></div>
+    <div id="touchActions">
+      <button id="punchTouchBtn" class="punch-btn" type="button">MURRO</button>
+    </div>
+  </div>
+
+  <!-- ================= INVENTÁRIO ================= -->
+  <div id="inventoryModal">
+    <div class="inv-box">
+      <div class="inv-header">
+        <strong>Inventário e Equipamento Atual</strong>
+        <button id="closeInvBtn" class="mini-btn" type="button">Fechar</button>
+      </div>
+      <div style="font-size:0.82rem;color:var(--muted);">
+        Arma equipada: <strong style="color:#fff;">Punhos (Murro Básico)</strong> — Outras armas serão desbloqueadas nas próximas versões via missões e chefões.
+      </div>
+      <div id="invGrid" class="inv-grid"></div>
+      <div style="font-size:0.78rem;color:var(--muted);">
+        Dica: Colete <strong>Madeira</strong> e <strong>Pedra</strong> nos nós do mapa ou derrote <strong>Monstros Noturnos</strong> para juntar <strong>Essência Sombria</strong> e <strong>Osso</strong>.
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    // ================= DADOS DAS CLASSES =================
+    const CLASSES = {
+      vampiro: {
+        id: 'vampiro',
+        name: 'Vampiro',
+        perk: 'Rouba vida no murro (+25% à noite) e corre mais rápido de noite. Sofre leve queimadura ao sol.',
+        maxHp: 110,
+        punchDmg: 16,
+        speed: 175,
+        lifesteal: 0.14,
+        nightSpeedBonus: 42,
+        sunBurn: 2.2
+      },
+      humano: {
+        id: 'humano',
+        name: 'Humano',
+        perk: 'Versátil e resistente: +20% de XP ganho e vigor se recupera mais rápido.',
+        maxHp: 115,
+        punchDmg: 15,
+        speed: 170,
+        xpMult: 1.2,
+        staminaRegen: 28
+      },
+      fera: {
+        id: 'fera',
+        name: 'Fera',
+        perk: 'Mestre do murro: +45% de dano nos punhos, ótimo empurrão e alta velocidade base.',
+        maxHp: 125,
+        punchDmg: 22,
+        speed: 192,
+        knockbackMult: 1.45
+      },
+      demonio: {
+        id: 'demonio',
+        name: 'Demônio',
+        perk: 'Sangue infernal: muita vida e dano pesado, ganhando força extra quando está com pouca vida.',
+        maxHp: 135,
+        punchDmg: 19,
+        speed: 168,
+        lowHpBonus: 0.45
+      },
+      elfo: {
+        id: 'elfo',
+        name: 'Elfo',
+        perk: 'Ágil e preciso: velocidade elevada, alcance maior no murro e chance de golpe crítico.',
+        maxHp: 100,
+        punchDmg: 15,
+        speed: 198,
+        reachBonus: 14,
+        critChance: 0.25
+      }
+    };
+
+    const STORAGE_KEY = 'realm_of_classes_v01_save';
+
+    // ================= ESTADO DO JOGO =================
+    const state = {
+      screen: 'creator', // 'creator' | 'game'
+      player: {
+        name: 'Andarilho',
+        classId: 'vampiro',
+        lockedClass: false,
+        appearance: {
+          skin: '#e8b89a',
+          hair: '#1e1b2e',
+          outfit: '#7f1d1d',
+          eye: '#fb7185'
+        },
+        x: 0,
+        y: 0,
+        vx: 0,
+        vy: 0,
+        facingX: 1,
+        facingY: 0,
+        hp: 110,
+        maxHp: 110,
+        stamina: 100,
+        maxStamina: 100,
+        level: 1,
+        xp: 0,
+        xpToNext: 50,
+        punchCooldown: 0,
+        punchAnim: 0,
+        invulnTimer: 0,
+        inventory: {
+          madeira: 0,
+          pedra: 0,
+          essencia: 0,
+          osso: 0
+        }
+      },
+      timeHours: 8.0, // 0 a 24 (noite entre 19h e 5.5h)
+      enemies: [],
+      resources: [],
+      particles: [],
+      floatingTexts: [],
+      villages: [],
+      spawnTimer: 0,
+      saveTimer: 0
+    };
+
+    // ================= ELEMENTOS DOM =================
+    const creatorScreen = document.getElementById('creatorScreen');
+    const gameScreen = document.getElementById('gameScreen');
+    const previewCanvas = document.getElementById('previewCanvas');
+    const previewCtx = previewCanvas.getContext('2d');
+    const gameCanvas = document.getElementById('gameCanvas');
+    const ctx = gameCanvas.getContext('2d');
+    const classesGrid = document.getElementById('classesGrid');
+    const previewClassTag = document.getElementById('previewClassTag');
+    const charNameInput = document.getElementById('charName');
+    const colSkin = document.getElementById('colSkin');
+    const colHair = document.getElementById('colHair');
+    const colOutfit = document.getElementById('colOutfit');
+    const colEye = document.getElementById('colEye');
+    const startGameBtn = document.getElementById('startGameBtn');
+    const resetSaveBtn = document.getElementById('resetSaveBtn');
+    const inventoryModal = document.getElementById('inventoryModal');
+    const invGrid = document.getElementById('invGrid');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function isNight() {
+      return state.timeHours >= 19 || state.timeHours < 5.5;
+    }
+
+    // ================= DESENHO DO PERSONAGEM =================
+    function drawCharacterSprite(targetCtx, cx, cy, opts = {}) {
+      const {
+        scale = 1,
+        skin = '#e8b89a',
+        hair = '#1e1b2e',
+        outfit = '#7f1d1d',
+        eye = '#fb7185',
+        classId = 'humano',
+        facingX = 1,
+        facingY = 0,
+        punchAnim = 0,
+        walkPhase = 0
+      } = opts;
+
+      targetCtx.save();
+      targetCtx.translate(cx, cy);
+      targetCtx.scale(scale, scale);
+
+      // Aura sutil por classe
+      targetCtx.beginPath();
+      targetCtx.arc(0, 2, 22, 0, Math.PI * 2);
+      targetCtx.fillStyle = eye + '22';
+      targetCtx.fill();
+
+      // Sombra no chão
+      targetCtx.beginPath();
+      targetCtx.ellipse(0, 16, 15, 7, 0, 0, Math.PI * 2);
+      targetCtx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+      targetCtx.fill();
+
+      const bob = Math.sin(walkPhase) * 2.2;
+
+      // Corpo / Túnica
+      targetCtx.fillStyle = outfit;
+      targetCtx.beginPath();
+      targetCtx.roundRect(-11, -3 + bob, 22, 18, 6);
+      targetCtx.fill();
+      targetCtx.strokeStyle = 'rgba(0,0,0,0.45)';
+      targetCtx.lineWidth = 2;
+      targetCtx.stroke();
+
+      // Detalhe visual de classe
+      if (classId === 'vampiro') {
+        targetCtx.fillStyle = '#2a0812';
+        targetCtx.beginPath();
+        targetCtx.moveTo(-12, -2 + bob);
+        targetCtx.lineTo(12, -2 + bob);
+        targetCtx.lineTo(16, 15 + bob);
+        targetCtx.lineTo(-16, 15 + bob);
+        targetCtx.closePath();
+        targetCtx.fill();
+      } else if (classId === 'elfo') {
+        targetCtx.fillStyle = '#15803d';
+        targetCtx.fillRect(-10, 6 + bob, 20, 4);
+      } else if (classId === 'demonio') {
+        targetCtx.fillStyle = '#450a0a';
+        targetCtx.beginPath();
+        targetCtx.arc(0, 5 + bob, 5, 0, Math.PI * 2);
+        targetCtx.fill();
+      }
+
+      // Cabeça
+      targetCtx.fillStyle = skin;
+      targetCtx.beginPath();
+      targetCtx.arc(0, -12 + bob, 11, 0, Math.PI * 2);
+      targetCtx.fill();
+      targetCtx.strokeStyle = 'rgba(0,0,0,0.45)';
+      targetCtx.lineWidth = 2;
+      targetCtx.stroke();
+
+      // Orelhas pontudas para Elfo
+      if (classId === 'elfo') {
+        targetCtx.fillStyle = skin;
+        targetCtx.beginPath();
+        targetCtx.moveTo(-10, -13 + bob);
+        targetCtx.lineTo(-18, -16 + bob);
+        targetCtx.lineTo(-10, -9 + bob);
+        targetCtx.moveTo(10, -13 + bob);
+        targetCtx.lineTo(18, -16 + bob);
+        targetCtx.lineTo(10, -9 + bob);
+        targetCtx.fill();
+      }
+
+      // Chifres para Demônio
+      if (classId === 'demonio') {
+        targetCtx.fillStyle = '#1f2937';
+        targetCtx.beginPath();
+        targetCtx.moveTo(-7, -20 + bob);
+        targetCtx.lineTo(-12, -29 + bob);
+        targetCtx.lineTo(-3, -22 + bob);
+        targetCtx.moveTo(7, -20 + bob);
+        targetCtx.lineTo(12, -29 + bob);
+        targetCtx.lineTo(3, -22 + bob);
+        targetCtx.fill();
+      }
+
+      // Cabelo
+      targetCtx.fillStyle = hair;
+      targetCtx.beginPath();
+      targetCtx.arc(0, -14 + bob, 11.5, Math.PI * 0.95, Math.PI * 2.05);
+      targetCtx.fill();
+
+      // Direção do olhar e Punhos (Murro)
+      const angle = Math.atan2(facingY, facingX);
+      const lookX = Math.cos(angle) * 4;
+      const lookY = Math.sin(angle) * 3;
+
+      targetCtx.fillStyle = eye;
+      targetCtx.beginPath();
+      targetCtx.arc(-3.5 + lookX, -11 + bob + lookY, 2.2, 0, Math.PI * 2);
+      targetCtx.arc(3.5 + lookX, -11 + bob + lookY, 2.2, 0, Math.PI * 2);
+      targetCtx.fill();
+
+      // Mãos / Murro
+      const punchExtend = punchAnim > 0 ? Math.sin(punchAnim * Math.PI) * 18 : 0;
+      const fistDist = 13 + punchExtend;
+      const perpX = -Math.sin(angle);
+      const perpY = Math.cos(angle);
+
+      const leftX = Math.cos(angle) * fistDist + perpX * 8;
+      const leftY = Math.sin(angle) * fistDist + perpY * 8 + bob * 0.5;
+      const rightX = Math.cos(angle) * fistDist - perpX * 8;
+      const rightY = Math.sin(angle) * fistDist - perpY * 8 + bob * 0.5;
+
+      targetCtx.fillStyle = skin;
+      [ [leftX, leftY], [rightX, rightY] ].forEach(([fx, fy]) => {
+        targetCtx.beginPath();
+        targetCtx.arc(fx, fy, 5.2, 0, Math.PI * 2);
+        targetCtx.fill();
+        targetCtx.strokeStyle = 'rgba(0,0,0,0.5)';
+        targetCtx.lineWidth = 1.6;
+        targetCtx.stroke();
+      });
+
+      targetCtx.restore();
+    }
+
+    function renderPreview() {
+      previewCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+      const cls = CLASSES[state.player.classId];
+      previewClassTag.textContent = `${cls.name} • Murro Base ${cls.punchDmg}`;
+      drawCharacterSprite(previewCtx, 80, 86, {
+        scale: 2.1,
+        skin: state.player.appearance.skin,
+        hair: state.player.appearance.hair,
+        outfit: state.player.appearance.outfit,
+        eye: state.player.appearance.eye,
+        classId: state.player.classId,
+        facingX: 0.7,
+        facingY: 0.7,
+        walkPhase: performance.now() * 0.004
+      });
+    }
+
+    // ================= UI DE CLASSES =================
+    function buildClassCards() {
+      classesGrid.innerHTML = '';
+      Object.values(CLASSES).forEach((cls) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'class-btn' + (state.player.classId === cls.id ? ' active' : '');
+        btn.disabled = state.player.lockedClass && state.player.classId !== cls.id;
+        if (btn.disabled) btn.style.opacity = '0.4';
+
+        btn.innerHTML = `
+          <div class="class-name">${cls.name}</div>
+          <div class="class-perk">${cls.perk}</div>
+        `;
+        btn.onclick = () => {
+          if (state.player.lockedClass) {
+            showToast('Sua classe já foi escolhida e é definitiva!');
+            return;
+          }
+          state.player.classId = cls.id;
+          buildClassCards();
+          renderPreview();
+        };
+        classesGrid.appendChild(btn);
+      });
+    }
+
+    // ================= GERAÇÃO DO MUNDO =================
+    function initWorld() {
+      state.villages = [
+        { x: 0, y: 0, radius: 190, name: 'Vila do Amanhecer' },
+        { x: 1350, y: -950, radius: 175, name: 'Vila das Cinzas' },
+        { x: -1450, y: 1100, radius: 175, name: 'Vila da Bruma' }
+      ];
+
+      state.resources = [];
+      for (let i = 0; i < 160; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 220 + Math.random() * 2400;
+        const x = Math.cos(angle) * dist;
+        const y = Math.sin(angle) * dist;
+        const type = Math.random() < 0.58 ? 'tree' : 'rock';
+        state.resources.push({
+          id: i,
+          type,
+          x,
+          y,
+          hp: type === 'tree' ? 30 : 40,
+          respawnTimer: 0
+        });
+      }
+
+      state.enemies = [];
+      state.particles = [];
+      state.floatingTexts = [];
+    }
+
+    function applyClassStats(resetFull = false) {
+      const cls = CLASSES[state.player.classId];
+      const levelBonusHp = (state.player.level - 1) * 12;
+      state.player.maxHp = cls.maxHp + levelBonusHp;
+      if (resetFull) {
+        state.player.hp = state.player.maxHp;
+        state.player.stamina = state.player.maxStamina;
       } else {
-        checkBtn.disabled = true;
-        checkBtn.classList.remove('active');
+        state.player.hp = Math.min(state.player.hp, state.player.maxHp);
       }
     }
 
-    phoneInput.addEventListener('input', validateInput);
+    function saveGame() {
+      try {
+        const payload = {
+          player: state.player,
+          timeHours: state.timeHours
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+    }
 
-    checkBtn.addEventListener('click', () => {
-      const cleanDdi = ddiInput.value.replace(/\D/g, '');
-      const cleanPhone = phoneInput.value.replace(/\D/g, '');
-      const fullNumber = `+${cleanDdi}${cleanPhone}`;
+    function loadGame() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        if (data.player && CLASSES[data.player.classId]) {
+          state.player = {
+            ...state.player,
+            ...data.player,
+            appearance: { ...state.player.appearance, ...(data.player.appearance || {}) },
+            inventory: { ...state.player.inventory, ...(data.player.inventory || {}) }
+          };
+          state.timeHours = typeof data.timeHours === 'number' ? data.timeHours : 8;
+          applyClassStats(false);
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
 
-      // Copia o número formatado automaticamente para facilitar colar no site
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(fullNumber).catch(() => {});
+    // ================= COMBATE (MURRO) & ENTIDADES =================
+    function doPunch() {
+      const p = state.player;
+      if (p.punchCooldown > 0 || p.stamina < 8) return;
+
+      const cls = CLASSES[p.classId];
+      p.stamina = Math.max(0, p.stamina - 8);
+      p.punchCooldown = 0.28;
+      p.punchAnim = 1.0;
+
+      const reach = 44 + (cls.reachBonus || 0);
+      const hitX = p.x + p.facingX * reach;
+      const hitY = p.y + p.facingY * reach;
+
+      // Efeito visual do murro
+      for (let i = 0; i < 6; i++) {
+        const a = Math.atan2(p.facingY, p.facingX) + (Math.random() - 0.5) * 0.8;
+        const spd = 60 + Math.random() * 90;
+        state.particles.push({
+          x: hitX,
+          y: hitY,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd,
+          life: 0.22,
+          maxLife: 0.22,
+          color: p.appearance.eye
+        });
       }
 
-      statusMsg.style.display = 'block';
+      // Dano base + bônus de nível e classe
+      let dmg = cls.punchDmg + (p.level - 1) * 3;
+      if (p.classId === 'fera') dmg *= 1.45;
+      if (p.classId === 'demonio' && p.hp < p.maxHp * 0.4) dmg *= (1 + cls.lowHpBonus);
+      if (p.classId === 'vampiro' && isNight()) dmg *= 1.15;
 
-      setTimeout(() => {
-        window.open('https://umnico.com/tools/whatsapp-checker/', '_blank');
-      }, 600);
+      const isCrit = cls.critChance && Math.random() < cls.critChance;
+      if (isCrit) dmg *= 1.65;
+      dmg = Math.round(dmg);
+
+      let hitSomething = false;
+
+      // Acertar monstros
+      for (let i = state.enemies.length - 1; i >= 0; i--) {
+        const e = state.enemies[i];
+        const dist = Math.hypot(e.x - hitX, e.y - hitY);
+        if (dist <= e.radius + 26) {
+          hitSomething = true;
+          e.hp -= dmg;
+          e.hitFlash = 0.14;
+
+          const kb = (190) * (cls.knockbackMult || 1);
+          const len = Math.hypot(e.x - p.x, e.y - p.y) || 1;
+          e.vx = ((e.x - p.x) / len) * kb;
+          e.vy = ((e.y - p.y) / len) * kb;
+
+          state.floatingTexts.push({
+            x: e.x,
+            y: e.y - 16,
+            text: isCrit ? `CRIT -${dmg}!` : `-${dmg}`,
+            color: isCrit ? '#fbbf24' : '#fda4af',
+            life: 0.65
+          });
+
+          // Roubo de vida do Vampiro
+          if (cls.lifesteal) {
+            const mult = isNight() ? cls.lifesteal * 1.4 : cls.lifesteal;
+            const heal = Math.max(1, Math.round(dmg * mult));
+            p.hp = Math.min(p.maxHp, p.hp + heal);
+          }
+
+          if (e.hp <= 0) {
+            gainXp(e.xpReward);
+            if (Math.random() < 0.7) {
+              p.inventory.essencia += 1;
+              state.floatingTexts.push({
+                x: e.x,
+                y: e.y - 30,
+                text: '+1 Essência Sombria',
+                color: '#c084fc',
+                life: 0.85
+              });
+            }
+            if (Math.random() < 0.55) {
+              p.inventory.osso += 1;
+            }
+            state.enemies.splice(i, 1);
+          }
+        }
+      }
+
+      // Acertar recursos (árvores / pedras)
+      for (const r of state.resources) {
+        if (r.respawnTimer > 0) continue;
+        const dist = Math.hypot(r.x - hitX, r.y - hitY);
+        if (dist <= 34) {
+          hitSomething = true;
+          r.hp -= Math.max(6, Math.round(dmg * 0.7));
+          r.shake = 0.15;
+          state.floatingTexts.push({
+            x: r.x,
+            y: r.y - 14,
+            text: r.type === 'tree' ? 'Toc!' : 'Clang!',
+            color: '#e2e8f0',
+            life: 0.5
+          });
+
+          if (r.hp <= 0) {
+            r.respawnTimer = 28;
+            if (r.type === 'tree') {
+              p.inventory.madeira += 2;
+              state.floatingTexts.push({ x: r.x, y: r.y - 26, text: '+2 Madeira', color: '#86efac', life: 0.8 });
+            } else {
+              p.inventory.pedra += 2;
+              state.floatingTexts.push({ x: r.x, y: r.y - 26, text: '+2 Pedra', color: '#cbd5e1', life: 0.8 });
+            }
+            gainXp(8);
+          }
+        }
+      }
+
+      if (!hitSomething) {
+        p.stamina = Math.max(0, p.stamina + 3); // leve perdão quando erra no ar
+      }
+    }
+
+    function gainXp(amount) {
+      const p = state.player;
+      const cls = CLASSES[p.classId];
+      p.xp += Math.round(amount * (cls.xpMult || 1));
+      while (p.xp >= p.xpToNext) {
+        p.xp -= p.xpToNext;
+        p.level += 1;
+        p.xpToNext = Math.round(p.xpToNext * 1.35);
+        applyClassStats(true);
+        showToast(`Subiu para o Nível ${p.level}! Vida restaurada.`);
+      }
+    }
+
+    function spawnNightMonster() {
+      const p = state.player;
+      if (state.enemies.length >= 18) return;
+
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 360 + Math.random() * 240;
+      const x = p.x + Math.cos(angle) * dist;
+      const y = p.y + Math.sin(angle) * dist;
+
+      // Não nasce dentro de vila segura
+      for (const v of state.villages) {
+        if (Math.hypot(x - v.x, y - v.y) < v.radius + 40) return;
+      }
+
+      const isBrute = Math.random() < 0.28;
+      state.enemies.push({
+        x,
+        y,
+        vx: 0,
+        vy: 0,
+        radius: isBrute ? 18 : 13,
+        hp: isBrute ? 55 + p.level * 8 : 28 + p.level * 5,
+        maxHp: isBrute ? 55 + p.level * 8 : 28 + p.level * 5,
+        speed: isBrute ? 88 : 118,
+        dmg: isBrute ? 14 + p.level * 2 : 8 + p.level * 2,
+        xpReward: isBrute ? 26 : 14,
+        color: isBrute ? '#991b1b' : '#4c1d95',
+        hitFlash: 0,
+        attackCooldown: 0
+      });
+    }
+
+    // ================= LOOP PRINCIPAL =================
+    const keys = {};
+    window.addEventListener('keydown', (e) => {
+      const k = e.key.toLowerCase();
+      keys[k] = true;
+      if (state.screen === 'game') {
+        if (k === ' ') {
+          e.preventDefault();
+          doPunch();
+        } else if (k === 'i') {
+          toggleInventory();
+        }
+      }
     });
-  </script>
+    window.addEventListener('keyup', (e) => {
+      keys[e.key.toLowerCase()] = false;
+    });
 
+    gameCanvas.addEventListener('mousedown', (e) => {
+      if (state.screen !== 'game' || e.button !== 0) return;
+      const rect = gameCanvas.getBoundingClientRect();
+      const dx = (e.clientX - rect.left) - gameCanvas.width / 2;
+      const dy = (e.clientY - rect.top) - gameCanvas.height / 2;
+      if (Math.hypot(dx, dy) > 4) {
+        const len = Math.hypot(dx, dy);
+        state.player.facingX = dx / len;
+        state.player.facingY = dy / len;
+      }
+      doPunch();
+    });
+
+    // Joystick touch
+    const joyZone = document.getElementById('joyZone');
+    const joyKnob = document.getElementById('joyKnob');
+    let joyActive = false;
+    let joyVector = { x: 0, y: 0 };
+
+    function updateJoystick(clientX, clientY) {
+      const rect = joyZone.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const maxR = 40;
+      let dx = clientX - cx;
+      let dy = clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxR) {
+        dx = (dx / dist) * maxR;
+        dy = (dy / dist) * maxR;
+      }
+      joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+      joyVector.x = dx / maxR;
+      joyVector.y = dy / maxR;
+    }
+
+    joyZone.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      joyActive = true;
+      const t = e.changedTouches[0];
+      updateJoystick(t.clientX, t.clientY);
+    }, { passive: false });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!joyActive) return;
+      const t = e.changedTouches[0];
+      updateJoystick(t.clientX, t.clientY);
+    }, { passive: false });
+
+    window.addEventListener('touchend', () => {
+      if (!joyActive) return;
+      joyActive = false;
+      joyVector = { x: 0, y: 0 };
+      joyKnob.style.transform = 'translate(0px, 0px)';
+    });
+
+    document.getElementById('punchTouchBtn').addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      doPunch();
+    }, { passive: false });
+
+    function updateGame(dt) {
+      const p = state.player;
+      const cls = CLASSES[p.classId];
+
+      // Ciclo Dia/Noite (1 hora de jogo a cada ~12s reais)
+      const wasNight = isNight();
+      state.timeHours = (state.timeHours + dt / 12) % 24;
+      const nowNight = isNight();
+
+      if (!wasNight && nowNight) {
+        showToast('A noite caiu! Monstros sombrios surgem nas sombras...');
+      } else if (wasNight && !nowNight) {
+        showToast('O dia amanheceu. Monstros noturnos recuam com a luz.');
+        state.enemies = [];
+      }
+
+      // Movimento
+      let mx = joyVector.x;
+      let my = joyVector.y;
+      if (keys['w'] || keys['arrowup']) my -= 1;
+      if (keys['s'] || keys['arrowdown']) my += 1;
+      if (keys['a'] || keys['arrowleft']) mx -= 1;
+      if (keys['d'] || keys['arrowright']) mx += 1;
+
+      const mag = Math.hypot(mx, my);
+      if (mag > 0.08) {
+        const nx = mx / Math.max(1, mag);
+        const ny = my / Math.max(1, mag);
+        if (mag > 0.25) {
+          p.facingX = nx;
+          p.facingY = ny;
+        }
+        let spd = cls.speed + (p.level - 1) * 2.5;
+        if (p.classId === 'vampiro' && nowNight) spd += cls.nightSpeedBonus;
+        p.vx = nx * spd;
+        p.vy = ny * spd;
+        p.walkPhase = (p.walkPhase || 0) + dt * 11;
+      } else {
+        p.vx *= 0.72;
+        p.vy *= 0.72;
+      }
+
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+
+      // Cooldowns e regeneração
+      if (p.punchCooldown > 0) p.punchCooldown = Math.max(0, p.punchCooldown - dt);
+      if (p.punchAnim > 0) p.punchAnim = Math.max(0, p.punchAnim - dt * 4.5);
+      if (p.invulnTimer > 0) p.invulnTimer = Math.max(0, p.invulnTimer - dt);
+
+      const regen = cls.staminaRegen || 20;
+      p.stamina = Math.min(p.maxStamina, p.stamina + regen * dt);
+
+      // Checa se está em vila segura
+      let inSafeVillage = false;
+      for (const v of state.villages) {
+        if (Math.hypot(p.x - v.x, p.y - v.y) <= v.radius) {
+          inSafeVillage = true;
+          break;
+        }
+      }
+
+      if (inSafeVillage) {
+        p.hp = Math.min(p.maxHp, p.hp + 7 * dt);
+      } else if (p.classId === 'vampiro' && !nowNight && cls.sunBurn) {
+        // Leve queimadura solar no Vampiro fora de vila durante o dia
+        p.hp = Math.max(15, p.hp - cls.sunBurn * dt);
+      }
+
+      // Recursos (respawn)
+      for (const r of state.resources) {
+        if (r.shake > 0) r.shake = Math.max(0, r.shake - dt);
+        if (r.respawnTimer > 0) {
+          r.respawnTimer = Math.max(0, r.respawnTimer - dt);
+          if (r.respawnTimer === 0) r.hp = r.type === 'tree' ? 30 : 40;
+        }
+      }
+
+      // Spawn noturno de monstros
+      if (nowNight) {
+        state.spawnTimer -= dt;
+        if (state.spawnTimer <= 0) {
+          spawnNightMonster();
+          state.spawnTimer = 2.6;
+        }
+      }
+
+      // Atualizar monstros
+      for (let i = state.enemies.length - 1; i >= 0; i--) {
+        const e = state.enemies[i];
+        if (e.hitFlash > 0) e.hitFlash = Math.max(0, e.hitFlash - dt);
+        if (e.attackCooldown > 0) e.attackCooldown = Math.max(0, e.attackCooldown - dt);
+
+        // Monstros não entram no núcleo da vila
+        let blockedByVillage = false;
+        for (const v of state.villages) {
+          if (Math.hypot(e.x - v.x, e.y - v.y) < v.radius) {
+            blockedByVillage = true;
+            break;
+          }
+        }
+
+        const dx = p.x - e.x;
+        const dy = p.y - e.y;
+        const dist = Math.hypot(dx, dy) || 1;
+
+        if (!blockedByVillage && dist < 520) {
+          e.vx += (dx / dist) * e.speed * dt * 4;
+          e.vy += (dy / dist) * e.speed * dt * 4;
+        }
+
+        e.x += e.vx * dt;
+        e.y += e.vy * dt;
+        e.vx *= 0.84;
+        e.vy *= 0.84;
+
+        // Dano no jogador
+        if (dist < e.radius + 16 && e.attackCooldown <= 0 && p.invulnTimer <= 0 && !inSafeVillage) {
+          p.hp -= e.dmg;
+          p.invulnTimer = 0.55;
+          e.attackCooldown = 1.0;
+          state.floatingTexts.push({
+            x: p.x,
+            y: p.y - 22,
+            text: `-${e.dmg}`,
+            color: '#ef4444',
+            life: 0.65
+          });
+
+          if (p.hp <= 0) {
+            p.hp = p.maxHp;
+            p.x = 0;
+            p.y = 0;
+            state.enemies = [];
+            showToast('Você caiu! Despertou na Vila do Amanhecer.');
+          }
+        }
+      }
+
+      // Partículas e textos flutuantes
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const pt = state.particles[i];
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        pt.life -= dt;
+        if (pt.life <= 0) state.particles.splice(i, 1);
+      }
+
+      for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+        const ft = state.floatingTexts[i];
+        ft.y -= 28 * dt;
+        ft.life -= dt;
+        if (ft.life <= 0) state.floatingTexts.splice(i, 1);
+      }
+
+      // Auto-save periódico
+      state.saveTimer += dt;
+      if (state.saveTimer >= 6) {
+        state.saveTimer = 0;
+        saveGame();
+      }
+
+      updateHud();
+    }
+
+    function updateHud() {
+      const p = state.player;
+      const cls = CLASSES[p.classId];
+      document.getElementById('hudName').textContent = p.name;
+      document.getElementById('hudClass').textContent = `${cls.name} • Nv.${p.level}`;
+
+      const hpPct = Math.max(0, Math.min(100, (p.hp / p.maxHp) * 100));
+      document.getElementById('hpBar').style.width = hpPct + '%';
+      document.getElementById('hpText').textContent = `${Math.ceil(p.hp)}/${p.maxHp}`;
+
+      const stPct = Math.max(0, Math.min(100, (p.stamina / p.maxStamina) * 100));
+      document.getElementById('stBar').style.width = stPct + '%';
+      document.getElementById('stText').textContent = `${Math.round(p.stamina)}`;
+
+      const xpPct = Math.max(0, Math.min(100, (p.xp / p.xpToNext) * 100));
+      document.getElementById('xpBar').style.width = xpPct + '%';
+      document.getElementById('xpText').textContent = `${p.xp}/${p.xpToNext}`;
+
+      const hh = String(Math.floor(state.timeHours)).padStart(2, '0');
+      const mm = String(Math.floor((state.timeHours % 1) * 60)).padStart(2, '0');
+      const night = isNight();
+      document.getElementById('clockLabel').textContent =
+        `${night ? '🌙 Noite' : '☀️ Dia'} • ${hh}:${mm}`;
+    }
+
+    function renderGame() {
+      const w = gameCanvas.width = window.innerWidth;
+      const h = gameCanvas.height = window.innerHeight;
+      const p = state.player;
+
+      ctx.fillStyle = '#18241b';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.save();
+      const camX = w / 2 - p.x;
+      const camY = h / 2 - p.y;
+      ctx.translate(camX, camY);
+
+      // Grade de grama / solo procedural sutil
+      const tile = 64;
+      const startX = Math.floor((p.x - w / 2) / tile) * tile;
+      const endX = Math.ceil((p.x + w / 2) / tile) * tile;
+      const startY = Math.floor((p.y - h / 2) / tile) * tile;
+      const endY = Math.ceil((p.y + h / 2) / tile) * tile;
+
+      for (let gx = startX; gx <= endX; gx += tile) {
+        for (let gy = startY; gy <= endY; gy += tile) {
+          const hash = Math.abs(Math.sin(gx * 12.9898 + gy * 78.233)) % 1;
+          ctx.fillStyle = hash > 0.5 ? '#1c2b20' : '#17231a';
+          ctx.fillRect(gx, gy, tile, tile);
+        }
+      }
+
+      // Vilas seguras
+      for (const v of state.villages) {
+        ctx.beginPath();
+        ctx.arc(v.x, v.y, v.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(180, 145, 95, 0.22)';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+        ctx.stroke();
+
+        // Fogueira / Tocha central da vila
+        ctx.beginPath();
+        ctx.arc(v.x, v.y, 10, 0, Math.PI * 2);
+        ctx.fillStyle = '#f97316';
+        ctx.fill();
+
+        ctx.fillStyle = '#fef3c7';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`🏕️ ${v.name} (Zona Segura)`, v.x, v.y - v.radius + 20);
+      }
+
+      // Recursos (árvores e pedras)
+      for (const r of state.resources) {
+        if (r.respawnTimer > 0) continue;
+        if (Math.abs(r.x - p.x) > w * 0.65 || Math.abs(r.y - p.y) > h * 0.65) continue;
+
+        const sx = r.shake > 0 ? (Math.random() - 0.5) * 6 : 0;
+        if (r.type === 'tree') {
+          ctx.fillStyle = '#5c3a21';
+          ctx.fillRect(r.x - 4 + sx, r.y, 8, 14);
+          ctx.beginPath();
+          ctx.arc(r.x + sx, r.y - 6, 16, 0, Math.PI * 2);
+          ctx.fillStyle = '#15803d';
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(r.x + sx, r.y, 13, 0, Math.PI * 2);
+          ctx.fillStyle = '#64748b';
+          ctx.fill();
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+      }
+
+      // Monstros
+      for (const e of state.enemies) {
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.radius, 0, Math.PI * 2);
+        ctx.fillStyle = e.hitFlash > 0 ? '#ffffff' : e.color;
+        ctx.fill();
+        ctx.strokeStyle = '#fb7185';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Olhos do monstro
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.arc(e.x - 4, e.y - 2, 2.5, 0, Math.PI * 2);
+        ctx.arc(e.x + 4, e.y - 2, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Mini barra de vida
+        const bw = e.radius * 2;
+        ctx.fillStyle = 'rgba(0,0,0,0.6)';
+        ctx.fillRect(e.x - bw / 2, e.y - e.radius - 10, bw, 4);
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(e.x - bw / 2, e.y - e.radius - 10, bw * Math.max(0, e.hp / e.maxHp), 4);
+      }
+
+      // Jogador
+      drawCharacterSprite(ctx, p.x, p.y, {
+        scale: 1,
+        skin: p.appearance.skin,
+        hair: p.appearance.hair,
+        outfit: p.appearance.outfit,
+        eye: p.appearance.eye,
+        classId: p.classId,
+        facingX: p.facingX,
+        facingY: p.facingY,
+        punchAnim: p.punchAnim,
+        walkPhase: p.walkPhase || 0
+      });
+
+      // Partículas
+      for (const pt of state.particles) {
+        ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Textos flutuantes
+      ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'center';
+      for (const ft of state.floatingTexts) {
+        ctx.globalAlpha = Math.min(1, ft.life * 1.6);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+      }
+      ctx.globalAlpha = 1;
+
+      ctx.restore();
+
+      // Iluminação noturna com lanterna/aura ao redor do jogador e das vilas
+      if (isNight()) {
+        const darkness = document.createElement('canvas');
+        darkness.width = w;
+        darkness.height = h;
+        const dctx = darkness.getContext('2d');
+        dctx.fillStyle = 'rgba(6, 8, 18, 0.78)';
+        dctx.fillRect(0, 0, w, h);
+
+        dctx.globalCompositeOperation = 'destination-out';
+
+        // Luz ao redor do jogador
+        const gPlayer = dctx.createRadialGradient(w / 2, h / 2, 35, w / 2, h / 2, 195);
+        gPlayer.addColorStop(0, 'rgba(0,0,0,1)');
+        gPlayer.addColorStop(1, 'rgba(0,0,0,0)');
+        dctx.fillStyle = gPlayer;
+        dctx.beginPath();
+        dctx.arc(w / 2, h / 2, 195, 0, Math.PI * 2);
+        dctx.fill();
+
+        // Luz nas vilas
+        for (const v of state.villages) {
+          const vx = v.x + camX;
+          const vy = v.y + camY;
+          const gVil = dctx.createRadialGradient(vx, vy, 40, vx, vy, v.radius + 80);
+          gVil.addColorStop(0, 'rgba(0,0,0,1)');
+          gVil.addColorStop(1, 'rgba(0,0,0,0)');
+          dctx.fillStyle = gVil;
+          dctx.beginPath();
+          dctx.arc(vx, vy, v.radius + 80, 0, Math.PI * 2);
+          dctx.fill();
+        }
+
+        ctx.drawImage(darkness, 0, 0);
+      }
+    }
+
+    // ================= INVENTÁRIO & BOTÕES =================
+    function toggleInventory(forceState) {
+      const open = typeof forceState === 'boolean'
+        ? forceState
+        : inventoryModal.style.display !== 'flex';
+      inventoryModal.style.display = open ? 'flex' : 'none';
+      if (open) {
+        const inv = state.player.inventory;
+        const entries = [
+          { label: '🪵 Madeira', qty: inv.madeira },
+          { label: '🪨 Pedra', qty: inv.pedra },
+          { label: '🔮 Essência Sombria', qty: inv.essencia },
+          { label: '🦴 Osso', qty: inv.osso }
+        ];
+        invGrid.innerHTML = entries.map((item) => `
+          <div class="inv-slot">
+            <span>${item.label}</span>
+            <span class="inv-qty">x${item.qty}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function openCreator() {
+      state.screen = 'creator';
+      creatorScreen.style.display = 'flex';
+      gameScreen.style.display = 'none';
+      charNameInput.value = state.player.name;
+      colSkin.value = state.player.appearance.skin;
+      colHair.value = state.player.appearance.hair;
+      colOutfit.value = state.player.appearance.outfit;
+      colEye.value = state.player.appearance.eye;
+      buildClassCards();
+      renderPreview();
+    }
+
+    function enterGame() {
+      const p = state.player;
+      p.name = (charNameInput.value || 'Andarilho').trim().slice(0, 18);
+      p.appearance.skin = colSkin.value;
+      p.appearance.hair = colHair.value;
+      p.appearance.outfit = colOutfit.value;
+      p.appearance.eye = colEye.value;
+
+      if (!p.lockedClass) {
+        p.lockedClass = true;
+        applyClassStats(true);
+      } else {
+        applyClassStats(false);
+      }
+
+      saveGame();
+      state.screen = 'game';
+      creatorScreen.style.display = 'none';
+      gameScreen.style.display = 'block';
+      updateHud();
+      showToast(`Bem-vindo, ${p.name} (${CLASSES[p.classId].name})!`);
+    }
+
+    [colSkin, colHair, colOutfit, colEye].forEach((inp) => {
+      inp.addEventListener('input', () => {
+        state.player.appearance.skin = colSkin.value;
+        state.player.appearance.hair = colHair.value;
+        state.player.appearance.outfit = colOutfit.value;
+        state.player.appearance.eye = colEye.value;
+        renderPreview();
+      });
+    });
+
+    startGameBtn.addEventListener('click', enterGame);
+    resetSaveBtn.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state.player.lockedClass = false;
+      state.player.level = 1;
+      state.player.xp = 0;
+      state.player.xpToNext = 50;
+      state.player.inventory = { madeira: 0, pedra: 0, essencia: 0, osso: 0 };
+      state.player.x = 0;
+      state.player.y = 0;
+      applyClassStats(true);
+      buildClassCards();
+      renderPreview();
+      showToast('Save apagado. Você pode escolher uma nova classe.');
+    });
+
+    document.getElementById('skipTimeBtn').addEventListener('click', () => {
+      state.timeHours = (state.timeHours + 4) % 24;
+      updateHud();
+      showToast(isNight() ? 'Avançou para a noite!' : 'Avançou para o dia!');
+    });
+
+    document.getElementById('invBtn').addEventListener('click', () => toggleInventory());
+    document.getElementById('closeInvBtn').addEventListener('click', () => toggleInventory(false));
+    document.getElementById('menuBtn').addEventListener('click', openCreator);
+
+    // ================= INICIALIZAÇÃO =================
+    initWorld();
+    loadGame();
+    buildClassCards();
+    renderPreview();
+
+    let lastTime = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (state.screen === 'creator') {
+        renderPreview();
+      } else if (state.screen === 'game' && inventoryModal.style.display !== 'flex') {
+        updateGame(dt);
+        renderGame();
+      }
+
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
 </body>
 </html>
