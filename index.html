@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Realm of Classes — Pixel RPG v0.5 (100x150)</title>
+  <title>Realm of Classes — Pixel RPG v0.6 (1000x2000)</title>
   <style>
     :root {
       --bg: #0a0b10;
@@ -460,8 +460,8 @@
     <div class="creator-card">
       <div class="creator-header">
         <div>
-          <h1>REALM OF CLASSES <span style="color:#fda4af;">• 100×150 PIXEL ART</span></h1>
-          <div style="font-size:0.75rem;color:var(--muted);">2D Lateral • Grade de 100×150 pixels, sombreamento multi-camadas e raças únicas</div>
+          <h1>REALM OF CLASSES <span style="color:#fda4af;">• 1000×2000 PIXEL ART</span></h1>
+          <div style="font-size:0.75rem;color:var(--muted);">2D Lateral • Matriz de 1000×2000 pixels, sombreamento por camadas e raças únicas</div>
         </div>
         <span class="badge">ARMA INICIAL: MURRO</span>
       </div>
@@ -471,7 +471,7 @@
           <canvas id="previewCanvas" width="184" height="224"></canvas>
           <div id="previewClassTag" style="font-weight:bold;font-size:0.86rem;color:#fda4af;">Humano</div>
           <div id="previewRaceDesc" style="font-size:0.72rem;color:var(--muted);text-align:center;">
-            Sprite de alta resolução em 100×150 pixels.
+            Sprite em grade de 1000×2000 pixels.
           </div>
         </div>
 
@@ -629,7 +629,7 @@
       humano: {
         id: 'humano',
         name: 'Humano',
-        visualNote: 'Grade 100×150 com cabelo em camadas, olhos sombreados e músculos definidos.',
+        visualNote: 'Grade 1000×2000 com cabelo em camadas, olhos sombreados e músculos definidos.',
         perk: '+20% XP ganho e recuperação rápida de vigor.',
         maxHp: 115,
         punchDmg: 15,
@@ -687,7 +687,7 @@
       }
     };
 
-    const STORAGE_KEY = 'realm_pixel_rpg_v05_100x150';
+    const STORAGE_KEY = 'realm_pixel_rpg_v06_1000x2000';
 
     const state = {
       screen: 'creator',
@@ -774,10 +774,10 @@
       return state.timeHours >= 19 || state.timeHours < 5.5;
     }
 
-    // ================= SPRITE EM GRADE DE 100x150 PIXELS =================
+    // ================= SPRITE EM GRADE DE 1000x2000 PIXELS =================
     function drawRichPixelCharacter(targetCtx, footX, footY, opts = {}) {
       const {
-        scale = 1,
+        scale = 0.08,
         dir = 1,
         classId = 'humano',
         appearance = state.player.appearance,
@@ -787,8 +787,8 @@
       } = opts;
 
       const S = scale;
-      const GRID_W = 100;
-      const GRID_H = 150;
+      const GRID_W = 1000;
+      const GRID_H = 2000;
 
       if (!drawRichPixelCharacter._buf) {
         drawRichPixelCharacter._buf = document.createElement('canvas');
@@ -825,182 +825,172 @@
       const pantsSh = shade(pants, 0.72);
       const pantsDeep = shade(pants, 0.52);
 
-      function p(x, y, col) {
-        const ix = Math.round(x);
-        const iy = Math.round(y);
-        if (ix < 0 || iy < 0 || ix >= GRID_W || iy >= GRID_H) return;
-        bctx.fillStyle = col;
-        bctx.fillRect(ix, iy, 1, 1);
-      }
-
       function rect(x, y, w, h, col) {
-        for (let dy = 0; dy < h; dy++) {
-          for (let dx = 0; dx < w; dx++) {
-            p(x + dx, y + dy, col);
-          }
-        }
+        bctx.fillStyle = col;
+        bctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
       }
 
       function outlineRect(x, y, w, h, fillCol, hiCol = null, shCol = null) {
-        rect(x - 1, y - 1, w + 2, h + 2, out);
+        const b = 12;
+        rect(x - b, y - b, w + b * 2, h + b * 2, out);
         rect(x, y, w, h, fillCol);
         if (hiCol) {
-          rect(x, y, w, 2, hiCol);
-          rect(x + w - 2, y, 2, h, hiCol);
+          rect(x, y, w, b * 2, hiCol);
+          rect(x + w - b * 2, y, b * 2, h, hiCol);
         }
         if (shCol) {
-          rect(x, y, 2, h, shCol);
-          rect(x, y + h - 2, w, 2, shCol);
+          rect(x, y, b * 2, h, shCol);
+          rect(x, y + h - b * 2, w, b * 2, shCol);
         }
       }
 
       const step = isMoving ? Math.sin(walkTime * 13) : 0;
-      const bob = isMoving ? Math.abs(Math.round(step * 3)) : 0;
-      const legSwing = isMoving ? Math.round(step * 10) : 0;
-      const punchReach = punchAnim > 0 ? Math.round(Math.sin(punchAnim * Math.PI) * 20) : 0;
+      const bob = isMoving ? Math.abs(Math.round(step * 40)) : 0;
+      const legSwing = isMoving ? Math.round(step * 140) : 0;
+      const punchReach = punchAnim > 0 ? Math.round(Math.sin(punchAnim * Math.PI) * 260) : 0;
 
-      // Sombra no chão (base em y = 142..147)
-      rect(34, 144, 32, 3, 'rgba(0,0,0,0.45)');
-      rect(38, 142, 24, 2, 'rgba(0,0,0,0.32)');
+      // Sombra no chão (base em y = 1890..1960)
+      rect(340, 1910, 320, 45, 'rgba(0,0,0,0.45)');
+      rect(380, 1885, 240, 25, 'rgba(0,0,0,0.32)');
 
       // ===== 1. TRAÇOS DE RAÇA ATRÁS DO CORPO =====
       if (classId === 'vampiro') {
-        outlineRect(22, 48 + bob, 18, 66, '#4c0519', '#9f1239', '#230712');
-        rect(24, 52 + bob, 4, 56, '#be123c');
+        outlineRect(220, 640 + bob, 180, 880, '#4c0519', '#9f1239', '#230712');
+        rect(240, 690 + bob, 45, 760, '#be123c');
       } else if (classId === 'fera') {
-        outlineRect(16, 86 + bob, 18, 6, hair, hairHi, hairDeep);
-        outlineRect(12, 78 + bob, 8, 9, hairHi, hairHi, hairSh);
+        outlineRect(160, 1140 + bob, 180, 80, hair, hairHi, hairDeep);
+        outlineRect(110, 1030 + bob, 95, 120, hairHi, hairHi, hairSh);
       } else if (classId === 'demonio') {
-        outlineRect(16, 90 + bob, 18, 5, '#991b1b', '#ef4444', '#450a0a');
-        outlineRect(10, 84 + bob, 8, 12, '#dc2626', '#fca5a5', '#7f1d1d');
+        outlineRect(160, 1200 + bob, 180, 70, '#991b1b', '#ef4444', '#450a0a');
+        outlineRect(95, 1110 + bob, 90, 160, '#dc2626', '#fca5a5', '#7f1d1d');
       }
 
       // ===== 2. PERNA TRASEIRA E BOTA =====
-      const bx = 42 - legSwing;
-      outlineRect(bx, 96, 11, 34, pantsSh, pants, pantsDeep);
-      if (appearance.pantsType === 'cargo') rect(bx + 1, 106, 8, 8, pantsDeep);
-      if (appearance.pantsType === 'royal') rect(bx + 8, 96, 2, 32, '#eab308');
-      outlineRect(bx - 2, 130, 14, 11, '#27272a', '#52525b', '#09090b');
+      const bx = 420 - legSwing;
+      outlineRect(bx, 1280, 110, 450, pantsSh, pants, pantsDeep);
+      if (appearance.pantsType === 'cargo') rect(bx + 15, 1410, 80, 110, pantsDeep);
+      if (appearance.pantsType === 'royal') rect(bx + 80, 1280, 20, 430, '#eab308');
+      outlineRect(bx - 20, 1730, 140, 145, '#27272a', '#52525b', '#09090b');
 
       // ===== 3. PERNA DIANTEIRA E BOTA =====
-      const fx = 52 + legSwing;
-      outlineRect(fx, 96, 12, 34, pants, pantsHi, pantsSh);
+      const fx = 520 + legSwing;
+      outlineRect(fx, 1280, 120, 450, pants, pantsHi, pantsSh);
       if (appearance.pantsType === 'cargo') {
-        outlineRect(fx + 2, 106, 8, 8, pantsSh, pantsHi, pantsDeep);
+        outlineRect(fx + 20, 1410, 80, 110, pantsSh, pantsHi, pantsDeep);
       } else if (appearance.pantsType === 'ripped') {
-        rect(fx + 4, 105, 5, 6, skinMid);
-        rect(fx + 2, 118, 5, 4, skinSh);
+        rect(fx + 40, 1395, 50, 80, skinMid);
+        rect(fx + 20, 1570, 50, 55, skinSh);
       } else if (appearance.pantsType === 'shinobi') {
-        rect(fx, 120, 12, 5, '#e2e8f0');
+        rect(fx, 1600, 120, 70, '#e2e8f0');
       } else if (appearance.pantsType === 'royal') {
-        rect(fx + 9, 96, 2, 32, '#fbbf24');
+        rect(fx + 90, 1280, 20, 430, '#fbbf24');
       }
-      outlineRect(fx, 130, 15, 11, '#3f3f46', '#71717a', '#18181b');
-      rect(fx + 10, 132, 3, 2, '#cbd5e1');
+      outlineRect(fx, 1730, 150, 145, '#3f3f46', '#71717a', '#18181b');
+      rect(fx + 100, 1755, 30, 25, '#cbd5e1');
 
       // ===== 4. CINTO =====
-      outlineRect(41, 90 + bob, 24, 7, '#27272a', '#52525b', '#111827');
-      outlineRect(57, 90 + bob, 6, 7, appearance.pantsType === 'royal' ? '#f59e0b' : '#cbd5e1', '#ffffff', '#64748b');
+      outlineRect(410, 1200 + bob, 240, 95, '#27272a', '#52525b', '#111827');
+      outlineRect(570, 1200 + bob, 60, 95, appearance.pantsType === 'royal' ? '#f59e0b' : '#cbd5e1', '#ffffff', '#64748b');
 
       // ===== 5. TRONCO (PEITORAL/ABDÔMEN SEM BLUSA OU ROUPAS) =====
-      const ty = 52 + bob;
-      outlineRect(41, ty, 24, 38, skinMid, skinHi, skinSh);
+      const ty = 690 + bob;
+      outlineRect(410, ty, 240, 510, skinMid, skinHi, skinSh);
 
       if (appearance.shirtType === 'none') {
-        rect(43, ty + 2, 20, 34, skinMid);
-        rect(58, ty + 2, 5, 34, skinHi);
-        rect(43, ty + 2, 4, 34, skinSh);
+        rect(430, ty + 25, 200, 460, skinMid);
+        rect(580, ty + 25, 50, 460, skinHi);
+        rect(430, ty + 25, 40, 460, skinSh);
 
         // Peitoral sombreado
-        rect(54, ty + 9, 8, 2, skinHi);
-        rect(54, ty + 11, 8, 2, skinSh);
-        rect(52, ty + 11, 2, 2, skinDeep);
+        rect(540, ty + 120, 80, 28, skinHi);
+        rect(540, ty + 148, 80, 28, skinSh);
+        rect(520, ty + 148, 20, 28, skinDeep);
 
         // Abdômen detalhado
-        rect(54, ty + 18, 6, 2, skinSh);
-        rect(54, ty + 24, 6, 2, skinSh);
-        rect(54, ty + 30, 6, 2, skinSh);
-        rect(58, ty + 18, 2, 2, skinHi);
-        rect(58, ty + 24, 2, 2, skinHi);
+        rect(540, ty + 240, 60, 28, skinSh);
+        rect(540, ty + 320, 60, 28, skinSh);
+        rect(540, ty + 400, 60, 28, skinSh);
+        rect(580, ty + 240, 20, 28, skinHi);
+        rect(580, ty + 320, 20, 28, skinHi);
 
         if (classId === 'demonio') {
-          rect(47, ty + 6, 4, 20, '#dc2626');
-          rect(53, ty + 12, 3, 14, '#991b1b');
+          rect(470, ty + 80, 40, 270, '#dc2626');
+          rect(530, ty + 160, 30, 190, '#991b1b');
         }
       } else {
-        rect(43, ty + 2, 20, 34, shirt);
-        rect(58, ty + 2, 5, 34, shirtHi);
-        rect(43, ty + 2, 4, 34, shirtSh);
+        rect(430, ty + 25, 200, 460, shirt);
+        rect(580, ty + 25, 50, 460, shirtHi);
+        rect(430, ty + 25, 40, 460, shirtSh);
 
         if (appearance.shirtType === 'tunic') {
-          rect(54, ty + 2, 4, 34, shirtHi);
-          rect(49, ty + 2, 8, 6, shirtDeep);
+          rect(540, ty + 25, 40, 460, shirtHi);
+          rect(490, ty + 25, 80, 80, shirtDeep);
         } else if (appearance.shirtType === 'vest') {
-          rect(54, ty + 2, 9, 34, skinMid);
-          rect(59, ty + 2, 4, 34, skinHi);
-          rect(54, ty + 12, 8, 2, skinSh);
+          rect(540, ty + 25, 90, 460, skinMid);
+          rect(590, ty + 25, 40, 460, skinHi);
+          rect(540, ty + 160, 80, 28, skinSh);
         } else if (appearance.shirtType === 'armor') {
-          rect(43, ty + 2, 20, 34, '#64748b');
-          rect(56, ty + 2, 7, 34, '#cbd5e1');
-          rect(47, ty + 8, 12, 6, '#f8fafc');
-          rect(47, ty + 18, 12, 3, '#334155');
+          rect(430, ty + 25, 200, 460, '#64748b');
+          rect(560, ty + 25, 70, 460, '#cbd5e1');
+          rect(470, ty + 105, 120, 80, '#f8fafc');
+          rect(470, ty + 240, 120, 40, '#334155');
         } else if (appearance.shirtType === 'kimono') {
-          rect(54, ty + 2, 4, 34, '#f8fafc');
-          rect(43, ty + 28, 20, 8, '#18181b');
+          rect(540, ty + 25, 40, 460, '#f8fafc');
+          rect(430, ty + 375, 200, 110, '#18181b');
         } else if (appearance.shirtType === 'cloak') {
-          outlineRect(36, ty - 2, 30, 42, shirtDeep, shirt, '#1e1b4b');
-          rect(58, ty, 7, 38, shirtHi);
+          outlineRect(360, ty - 25, 300, 560, shirtDeep, shirt, '#1e1b4b');
+          rect(580, ty, 70, 510, shirtHi);
         }
       }
 
-      // ===== 6. CABEÇA, CABELO COM MECHAS E OLHO DETALHADO (100x150) =====
-      const hy = 16 + bob;
-      outlineRect(41, hy, 24, 34, skinMid, skinHi, skinSh);
+      // ===== 6. CABEÇA, CABELO COM MECHAS E OLHO DETALHADO (1000x2000) =====
+      const hy = 210 + bob;
+      outlineRect(410, hy, 240, 455, skinMid, skinHi, skinSh);
 
       // Luz e sombra no rosto
-      rect(58, hy + 12, 5, 16, skinHi);
-      rect(43, hy + 22, 8, 10, skinSh);
-      rect(59, hy + 22, 3, 3, skinMid);
+      rect(580, hy + 160, 50, 215, skinHi);
+      rect(430, hy + 295, 80, 135, skinSh);
+      rect(590, hy + 295, 30, 40, skinMid);
 
       // Boca / Presa
       if (classId === 'vampiro') {
-        rect(58, hy + 26, 5, 2, '#991b1b');
-        rect(60, hy + 28, 2, 3, '#ffffff');
+        rect(580, hy + 345, 50, 28, '#991b1b');
+        rect(600, hy + 373, 20, 40, '#ffffff');
       } else {
-        rect(58, hy + 26, 5, 2, skinDeep);
+        rect(580, hy + 345, 50, 28, skinDeep);
       }
 
       // Orelha (elfo tem orelha longa e pontuda)
       if (classId === 'elfo') {
-        outlineRect(27, hy + 14, 13, 5, skinMid, skinHi, skinSh);
-        outlineRect(22, hy + 12, 6, 4, skinHi, skinHi, skinSh);
+        outlineRect(270, hy + 185, 130, 68, skinMid, skinHi, skinSh);
+        outlineRect(220, hy + 160, 60, 55, skinHi, skinHi, skinSh);
       } else {
-        outlineRect(43, hy + 15, 4, 8, skinSh, skinMid, skinDeep);
+        outlineRect(430, hy + 200, 40, 110, skinSh, skinMid, skinDeep);
       }
 
       // Olho detalhado com brilho e sombra
-      outlineRect(55, hy + 14, 8, 7, eye, eyeHi, eyeSh);
-      rect(58, hy + 15, 2, 2, '#ffffff');
+      outlineRect(550, hy + 185, 80, 95, eye, eyeHi, eyeSh);
+      rect(580, hy + 200, 20, 28, '#ffffff');
       // Sobrancelha
-      rect(55, hy + 11, 8, 2, hairDeep);
+      rect(550, hy + 145, 80, 28, hairDeep);
 
       // Cabelo em camadas (topo, mecha frontal, nuca)
-      outlineRect(39, hy - 6, 28, 12, hair, hairHi, hairSh);
-      outlineRect(34, hy + 2, 8, 26, hairSh, hair, hairDeep);
+      outlineRect(390, hy - 80, 280, 160, hair, hairHi, hairSh);
+      outlineRect(340, hy + 25, 80, 345, hairSh, hair, hairDeep);
       // Mechas sobre a testa
-      outlineRect(55, hy + 5, 11, 8, hair, hairHi, hairSh);
-      rect(45, hy - 4, 14, 3, hairHi);
+      outlineRect(550, hy + 68, 110, 105, hair, hairHi, hairSh);
+      rect(450, hy - 55, 140, 40, hairHi);
 
       // Adornos de raça na cabeça
       if (classId === 'fera') {
-        outlineRect(42, hy - 16, 7, 10, hair, hairHi, hairDeep);
-        outlineRect(55, hy - 16, 7, 10, hair, hairHi, hairDeep);
+        outlineRect(420, hy - 215, 70, 135, hair, hairHi, hairDeep);
+        outlineRect(550, hy - 215, 70, 135, hair, hairHi, hairDeep);
       } else if (classId === 'demonio') {
-        outlineRect(43, hy - 18, 5, 12, '#dc2626', '#fca5a5', '#7f1d1d');
-        outlineRect(57, hy - 18, 5, 12, '#ef4444', '#fca5a5', '#991b1b');
+        outlineRect(430, hy - 240, 50, 160, '#dc2626', '#fca5a5', '#7f1d1d');
+        outlineRect(570, hy - 240, 50, 160, '#ef4444', '#fca5a5', '#991b1b');
       } else if (classId === 'elfo') {
-        rect(43, hy + 5, 21, 3, '#f59e0b');
-        rect(59, hy + 5, 3, 2, '#fef08a');
+        rect(430, hy + 68, 210, 40, '#f59e0b');
+        rect(590, hy + 68, 30, 28, '#fef08a');
       }
 
       // ===== 7. BRAÇO E PUNHO (MURRO) =====
@@ -1008,23 +998,23 @@
       const armHi = (appearance.shirtType !== 'none' && appearance.shirtType !== 'vest') ? shirtHi : skinHi;
       const armSh = (appearance.shirtType !== 'none' && appearance.shirtType !== 'vest') ? shirtSh : skinSh;
 
-      const ax = 49 + Math.round(punchReach * 0.45);
-      const ay = ty + 6;
-      outlineRect(ax, ay, 11, 14, armCol, armHi, armSh);
+      const ax = 490 + Math.round(punchReach * 0.45);
+      const ay = ty + 80;
+      outlineRect(ax, ay, 110, 185, armCol, armHi, armSh);
 
       // Punho cerrado avançando no murro
-      const fistX = 59 + punchReach;
-      const fistY = ay + 6;
-      outlineRect(fistX, fistY, 11, 10, skinMid, skinHi, skinSh);
-      rect(fistX + 2, fistY + 2, 7, 2, skinHi);
-      rect(fistX + 2, fistY + 7, 7, 2, skinDeep);
+      const fistX = 590 + punchReach;
+      const fistY = ay + 80;
+      outlineRect(fistX, fistY, 110, 135, skinMid, skinHi, skinSh);
+      rect(fistX + 20, fistY + 25, 70, 28, skinHi);
+      rect(fistX + 20, fistY + 95, 70, 28, skinDeep);
 
       if (classId === 'fera') {
-        rect(fistX + 11, fistY + 1, 5, 2, '#f8fafc');
-        rect(fistX + 11, fistY + 6, 5, 2, '#e2e8f0');
+        rect(fistX + 110, fistY + 15, 50, 28, '#f8fafc');
+        rect(fistX + 110, fistY + 80, 50, 28, '#e2e8f0');
       }
 
-      // Desenha o buffer 100x150 no canvas alvo
+      // Desenha o buffer 1000x2000 no canvas alvo
       targetCtx.save();
       targetCtx.imageSmoothingEnabled = false;
       targetCtx.translate(Math.round(footX), Math.round(footY));
@@ -1033,7 +1023,7 @@
         buf,
         0, 0, GRID_W, GRID_H,
         -Math.round((GRID_W * S) / 2),
-        -(GRID_H - 4) * S,
+        -(GRID_H - 55) * S,
         GRID_W * S,
         GRID_H * S
       );
@@ -1060,11 +1050,11 @@
       pctx.fillRect(0, 186, w, 38);
 
       const cls = CLASSES[state.player.classId];
-      previewClassTag.textContent = `${cls.name} • 100×150px`;
+      previewClassTag.textContent = `${cls.name} • 1000×2000px`;
       previewRaceDesc.textContent = cls.visualNote;
 
       drawRichPixelCharacter(pctx, 92, 176, {
-        scale: 1.2,
+        scale: 0.095,
         dir: 1,
         classId: state.player.classId,
         appearance: state.player.appearance,
@@ -1669,7 +1659,7 @@
       }
 
       drawRichPixelCharacter(ctx, p.x, p.y, {
-        scale: 1,
+        scale: 0.08,
         dir: p.dir,
         classId: p.classId,
         appearance: p.appearance,
