@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Realm of Classes — Pixel RPG v0.6 (1000x2000)</title>
+  <title>Realm of Classes — Top-Down RPG (1000x2000)</title>
   <style>
     :root {
       --bg: #0a0b10;
@@ -369,14 +369,16 @@
       color: var(--gold);
     }
 
-    /* ================= CONTROLES TOUCH ================= */
+    /* ================= CONTROLES TOUCH (VISÃO DE CIMA) ================= */
     .touch-dpad {
       position: fixed;
       left: 14px;
       bottom: 16px;
       z-index: 12;
       display: none;
-      gap: 10px;
+      grid-template-columns: repeat(3, 54px);
+      grid-template-rows: repeat(3, 54px);
+      gap: 4px;
     }
 
     .touch-actions {
@@ -390,13 +392,13 @@
     }
 
     .pad-btn {
-      width: 62px;
-      height: 62px;
+      width: 54px;
+      height: 54px;
       background: rgba(24, 28, 44, 0.88);
       border: 2px solid #64748b;
       color: #fff;
       font-weight: bold;
-      font-size: 1.1rem;
+      font-size: 1rem;
       font-family: inherit;
     }
 
@@ -405,37 +407,33 @@
       border-color: #fda4af;
     }
 
+    .pad-empty {
+      pointer-events: none;
+    }
+
     .action-btn {
-      width: 68px;
-      height: 68px;
-      background: rgba(225, 29, 72, 0.88);
+      width: 72px;
+      height: 72px;
+      background: rgba(225, 29, 72, 0.9);
       border: 2px solid #fecdd3;
       color: #fff;
       font-weight: bold;
-      font-size: 0.8rem;
-      font-family: inherit;
-    }
-
-    .jump-btn {
-      width: 62px;
-      height: 62px;
-      background: rgba(14, 116, 144, 0.88);
-      border: 2px solid #67e8f9;
-      color: #fff;
-      font-weight: bold;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-family: inherit;
     }
 
     @media (pointer: coarse), (max-width: 860px) {
       .touch-dpad, .touch-actions {
+        display: grid;
+      }
+      .touch-actions {
         display: flex;
       }
     }
 
     #toast {
       position: fixed;
-      bottom: 96px;
+      bottom: 185px;
       left: 50%;
       transform: translateX(-50%);
       background: #111420;
@@ -460,8 +458,8 @@
     <div class="creator-card">
       <div class="creator-header">
         <div>
-          <h1>REALM OF CLASSES <span style="color:#fda4af;">• 1000×2000 PIXEL ART</span></h1>
-          <div style="font-size:0.75rem;color:var(--muted);">2D Lateral • Matriz de 1000×2000 pixels, sombreamento por camadas e raças únicas</div>
+          <h1>REALM OF CLASSES <span style="color:#fda4af;">• TOP-DOWN 1000×2000</span></h1>
+          <div style="font-size:0.75rem;color:var(--muted);">Visão de Cima • Matriz do personagem em 1000×2000 pixels e raças únicas</div>
         </div>
         <span class="badge">ARMA INICIAL: MURRO</span>
       </div>
@@ -581,11 +579,18 @@
     </div>
 
     <div class="touch-dpad">
+      <div class="pad-empty"></div>
+      <button id="btnUp" class="pad-btn" type="button">▲</button>
+      <div class="pad-empty"></div>
       <button id="btnLeft" class="pad-btn" type="button">◀</button>
+      <div class="pad-empty"></div>
       <button id="btnRight" class="pad-btn" type="button">▶</button>
+      <div class="pad-empty"></div>
+      <button id="btnDown" class="pad-btn" type="button">▼</button>
+      <div class="pad-empty"></div>
     </div>
+
     <div class="touch-actions">
-      <button id="btnJump" class="jump-btn" type="button">PULAR</button>
       <button id="btnPunch" class="action-btn" type="button">MURRO</button>
     </div>
   </div>
@@ -634,7 +639,6 @@
         maxHp: 115,
         punchDmg: 15,
         speed: 195,
-        jumpForce: 430,
         xpMult: 1.2,
         staminaRegen: 28
       },
@@ -646,7 +650,6 @@
         maxHp: 110,
         punchDmg: 16,
         speed: 205,
-        jumpForce: 455,
         lifesteal: 0.16,
         nightSpeedBonus: 48,
         sunBurn: 2.0
@@ -655,11 +658,10 @@
         id: 'fera',
         name: 'Fera',
         visualNote: 'Orelhas bestiais, cauda volumosa e garras afiadas nos punhos.',
-        perk: '+45% dano no murro, pulo alto e empurrão forte.',
+        perk: '+45% dano no murro, agilidade e empurrão forte.',
         maxHp: 125,
         punchDmg: 22,
-        speed: 220,
-        jumpForce: 485,
+        speed: 222,
         knockbackMult: 1.5
       },
       demonio: {
@@ -670,7 +672,6 @@
         maxHp: 135,
         punchDmg: 19,
         speed: 192,
-        jumpForce: 440,
         lowHpBonus: 0.45
       },
       elfo: {
@@ -681,13 +682,12 @@
         maxHp: 100,
         punchDmg: 15,
         speed: 230,
-        jumpForce: 470,
         reachBonus: 14,
         critChance: 0.25
       }
     };
 
-    const STORAGE_KEY = 'realm_pixel_rpg_v06_1000x2000';
+    const STORAGE_KEY = 'realm_topdown_rpg_1000x2000';
 
     const state = {
       screen: 'creator',
@@ -709,7 +709,6 @@
         vx: 0,
         vy: 0,
         dir: 1,
-        onGround: false,
         hp: 115,
         maxHp: 115,
         stamina: 100,
@@ -729,8 +728,6 @@
         }
       },
       timeHours: 8.0,
-      groundY: 0,
-      platforms: [],
       villages: [],
       resources: [],
       enemies: [],
@@ -777,7 +774,7 @@
     // ================= SPRITE EM GRADE DE 1000x2000 PIXELS =================
     function drawRichPixelCharacter(targetCtx, footX, footY, opts = {}) {
       const {
-        scale = 0.08,
+        scale = 0.068,
         dir = 1,
         classId = 'humano',
         appearance = state.player.appearance,
@@ -850,8 +847,8 @@
       const punchReach = punchAnim > 0 ? Math.round(Math.sin(punchAnim * Math.PI) * 260) : 0;
 
       // Sombra no chão (base em y = 1890..1960)
-      rect(340, 1910, 320, 45, 'rgba(0,0,0,0.45)');
-      rect(380, 1885, 240, 25, 'rgba(0,0,0,0.32)');
+      rect(320, 1905, 360, 55, 'rgba(0,0,0,0.48)');
+      rect(370, 1882, 260, 25, 'rgba(0,0,0,0.32)');
 
       // ===== 1. TRAÇOS DE RAÇA ATRÁS DO CORPO =====
       if (classId === 'vampiro') {
@@ -901,12 +898,10 @@
         rect(580, ty + 25, 50, 460, skinHi);
         rect(430, ty + 25, 40, 460, skinSh);
 
-        // Peitoral sombreado
         rect(540, ty + 120, 80, 28, skinHi);
         rect(540, ty + 148, 80, 28, skinSh);
         rect(520, ty + 148, 20, 28, skinDeep);
 
-        // Abdômen detalhado
         rect(540, ty + 240, 60, 28, skinSh);
         rect(540, ty + 320, 60, 28, skinSh);
         rect(540, ty + 400, 60, 28, skinSh);
@@ -947,12 +942,10 @@
       const hy = 210 + bob;
       outlineRect(410, hy, 240, 455, skinMid, skinHi, skinSh);
 
-      // Luz e sombra no rosto
       rect(580, hy + 160, 50, 215, skinHi);
       rect(430, hy + 295, 80, 135, skinSh);
       rect(590, hy + 295, 30, 40, skinMid);
 
-      // Boca / Presa
       if (classId === 'vampiro') {
         rect(580, hy + 345, 50, 28, '#991b1b');
         rect(600, hy + 373, 20, 40, '#ffffff');
@@ -960,7 +953,6 @@
         rect(580, hy + 345, 50, 28, skinDeep);
       }
 
-      // Orelha (elfo tem orelha longa e pontuda)
       if (classId === 'elfo') {
         outlineRect(270, hy + 185, 130, 68, skinMid, skinHi, skinSh);
         outlineRect(220, hy + 160, 60, 55, skinHi, skinHi, skinSh);
@@ -968,20 +960,15 @@
         outlineRect(430, hy + 200, 40, 110, skinSh, skinMid, skinDeep);
       }
 
-      // Olho detalhado com brilho e sombra
       outlineRect(550, hy + 185, 80, 95, eye, eyeHi, eyeSh);
       rect(580, hy + 200, 20, 28, '#ffffff');
-      // Sobrancelha
       rect(550, hy + 145, 80, 28, hairDeep);
 
-      // Cabelo em camadas (topo, mecha frontal, nuca)
       outlineRect(390, hy - 80, 280, 160, hair, hairHi, hairSh);
       outlineRect(340, hy + 25, 80, 345, hairSh, hair, hairDeep);
-      // Mechas sobre a testa
       outlineRect(550, hy + 68, 110, 105, hair, hairHi, hairSh);
       rect(450, hy - 55, 140, 40, hairHi);
 
-      // Adornos de raça na cabeça
       if (classId === 'fera') {
         outlineRect(420, hy - 215, 70, 135, hair, hairHi, hairDeep);
         outlineRect(550, hy - 215, 70, 135, hair, hairHi, hairDeep);
@@ -1002,7 +989,6 @@
       const ay = ty + 80;
       outlineRect(ax, ay, 110, 185, armCol, armHi, armSh);
 
-      // Punho cerrado avançando no murro
       const fistX = 590 + punchReach;
       const fistY = ay + 80;
       outlineRect(fistX, fistY, 110, 135, skinMid, skinHi, skinSh);
@@ -1014,7 +1000,6 @@
         rect(fistX + 110, fistY + 80, 50, 28, '#e2e8f0');
       }
 
-      // Desenha o buffer 1000x2000 no canvas alvo
       targetCtx.save();
       targetCtx.imageSmoothingEnabled = false;
       targetCtx.translate(Math.round(footX), Math.round(footY));
@@ -1035,26 +1020,23 @@
       const h = previewCanvas.height;
       pctx.imageSmoothingEnabled = false;
 
-      pctx.fillStyle = '#192946';
+      pctx.fillStyle = '#1d4d2b';
       pctx.fillRect(0, 0, w, h);
-      pctx.fillStyle = '#233961';
-      pctx.fillRect(0, 24, w, 120);
-      pctx.fillStyle = '#334155';
-      pctx.fillRect(16, 112, 26, 68);
-      pctx.fillRect(142, 102, 34, 78);
-      pctx.fillStyle = '#1f5e28';
-      pctx.fillRect(0, 174, w, 12);
-      pctx.fillStyle = '#4ade80';
-      pctx.fillRect(0, 174, w, 3);
-      pctx.fillStyle = '#5c3a21';
-      pctx.fillRect(0, 186, w, 38);
+      pctx.fillStyle = '#256137';
+      for (let y = 0; y < h; y += 24) {
+        for (let x = 0; x < w; x += 24) {
+          if (((x + y) / 24) % 2 === 0) pctx.fillRect(x, y, 24, 24);
+        }
+      }
+      pctx.fillStyle = '#785a3c';
+      pctx.fillRect(0, 152, w, 24);
 
       const cls = CLASSES[state.player.classId];
       previewClassTag.textContent = `${cls.name} • 1000×2000px`;
       previewRaceDesc.textContent = cls.visualNote;
 
-      drawRichPixelCharacter(pctx, 92, 176, {
-        scale: 0.095,
+      drawRichPixelCharacter(pctx, 92, 174, {
+        scale: 0.092,
         dir: 1,
         classId: state.player.classId,
         appearance: state.player.appearance,
@@ -1090,36 +1072,31 @@
       });
     }
 
-    // ================= MUNDO 2D DE LADO =================
+    // ================= MUNDO TOP-DOWN (VISÃO DE CIMA) =================
     function initWorld() {
-      state.groundY = 0;
-
       state.villages = [
-        { x: 0, width: 380, name: 'Vila Inicial' },
-        { x: 1850, width: 360, name: 'Vila da Fronteira' },
-        { x: -1850, width: 360, name: 'Vila das Sombras' }
-      ];
-
-      state.platforms = [
-        { x: 320, y: -85, w: 140 },
-        { x: 520, y: -155, w: 150 },
-        { x: -420, y: -90, w: 150 },
-        { x: 1100, y: -95, w: 170 },
-        { x: -1150, y: -100, w: 170 }
+        { x: 0, y: 0, radius: 230, name: 'Vila Inicial' },
+        { x: 1650, y: -450, radius: 220, name: 'Vila da Fronteira' },
+        { x: -1650, y: 520, radius: 220, name: 'Vila das Sombras' }
       ];
 
       state.resources = [];
-      for (let i = -3200; i <= 3200; i += 160) {
-        if (Math.abs(i) < 180) continue;
-        if (Math.random() < 0.72) {
-          const type = Math.random() < 0.65 ? 'tree' : 'rock';
-          state.resources.push({
-            x: i + (Math.random() - 0.5) * 50,
-            type,
-            hp: type === 'tree' ? 30 : 40,
-            respawnTimer: 0,
-            shake: 0
-          });
+      for (let gx = -2600; gx <= 2600; gx += 170) {
+        for (let gy = -2200; gy <= 2200; gy += 170) {
+          const nearVillage = state.villages.some(v => Math.hypot(gx - v.x, gy - v.y) < v.radius + 70);
+          if (nearVillage) continue;
+          const h = Math.abs(Math.sin(gx * 12.9898 + gy * 78.233) * 43758.5453) % 1;
+          if (h < 0.45) {
+            const type = h < 0.29 ? 'tree' : 'rock';
+            state.resources.push({
+              x: gx + (h - 0.22) * 80,
+              y: gy + ((h * 17) % 1 - 0.5) * 80,
+              type,
+              hp: type === 'tree' ? 30 : 40,
+              respawnTimer: 0,
+              shake: 0
+            });
+          }
         }
       }
 
@@ -1168,14 +1145,15 @@
       return false;
     }
 
-    // ================= CONTROLES & COMBATE =================
-    const input = { left: false, right: false };
+    // ================= CONTROLES & COMBATE TOP-DOWN =================
+    const input = { left: false, right: false, up: false, down: false };
 
     window.addEventListener('keydown', (e) => {
       const k = e.key.toLowerCase();
       if (k === 'a' || k === 'arrowleft') input.left = true;
       if (k === 'd' || k === 'arrowright') input.right = true;
-      if (k === 'w' || k === 'arrowup') doJump();
+      if (k === 'w' || k === 'arrowup') input.up = true;
+      if (k === 's' || k === 'arrowdown') input.down = true;
       if (state.screen === 'game') {
         if (k === ' ') {
           e.preventDefault();
@@ -1190,6 +1168,8 @@
       const k = e.key.toLowerCase();
       if (k === 'a' || k === 'arrowleft') input.left = false;
       if (k === 'd' || k === 'arrowright') input.right = false;
+      if (k === 'w' || k === 'arrowup') input.up = false;
+      if (k === 's' || k === 'arrowdown') input.down = false;
     });
 
     function bindHoldButton(id, prop) {
@@ -1202,18 +1182,11 @@
     }
     bindHoldButton('btnLeft', 'left');
     bindHoldButton('btnRight', 'right');
+    bindHoldButton('btnUp', 'up');
+    bindHoldButton('btnDown', 'down');
 
-    document.getElementById('btnJump').addEventListener('touchstart', (e) => { e.preventDefault(); doJump(); }, { passive: false });
-    document.getElementById('btnJump').addEventListener('click', doJump);
     document.getElementById('btnPunch').addEventListener('touchstart', (e) => { e.preventDefault(); doPunch(); }, { passive: false });
     document.getElementById('btnPunch').addEventListener('click', doPunch);
-
-    function doJump() {
-      const p = state.player;
-      if (!p.onGround) return;
-      p.vy = -CLASSES[p.classId].jumpForce;
-      p.onGround = false;
-    }
 
     function doPunch() {
       const p = state.player;
@@ -1226,14 +1199,14 @@
 
       const reach = 52 + (cls.reachBonus || 0);
       const hitX = p.x + p.dir * reach;
-      const hitY = p.y - 65;
+      const hitY = p.y - 24;
 
       for (let i = 0; i < 6; i++) {
         state.particles.push({
           x: hitX,
           y: hitY,
           vx: p.dir * (60 + Math.random() * 110),
-          vy: (Math.random() - 0.5) * 140,
+          vy: (Math.random() - 0.5) * 110,
           life: 0.22,
           color: p.appearance.eye
         });
@@ -1250,15 +1223,16 @@
 
       for (let i = state.enemies.length - 1; i >= 0; i--) {
         const e = state.enemies[i];
-        if (Math.abs(e.x - hitX) <= e.w / 2 + 30 && Math.abs((e.y - e.h / 2) - hitY) <= 55) {
+        if (Math.hypot(e.x - hitX, e.y - hitY) <= 56) {
           e.hp -= dmg;
           e.hitFlash = 0.14;
-          e.vx = p.dir * 220 * (cls.knockbackMult || 1);
-          e.vy = -140;
+          const angle = Math.atan2(e.y - p.y, e.x - p.x);
+          e.vx = Math.cos(angle) * 230 * (cls.knockbackMult || 1);
+          e.vy = Math.sin(angle) * 230 * (cls.knockbackMult || 1);
 
           state.floatingTexts.push({
             x: e.x,
-            y: e.y - e.h - 10,
+            y: e.y - 52,
             text: isCrit ? `CRIT -${dmg}` : `-${dmg}`,
             color: isCrit ? '#fbbf24' : '#fda4af',
             life: 0.65
@@ -1273,7 +1247,7 @@
             gainXp(e.xpReward);
             if (Math.random() < 0.75) {
               p.inventory.essencia += 1;
-              state.floatingTexts.push({ x: e.x, y: e.y - e.h - 24, text: '+1 Essência', color: '#c084fc', life: 0.8 });
+              state.floatingTexts.push({ x: e.x, y: e.y - 66, text: '+1 Essência', color: '#c084fc', life: 0.8 });
             }
             if (Math.random() < 0.6) p.inventory.osso += 1;
             state.enemies.splice(i, 1);
@@ -1283,12 +1257,12 @@
 
       for (const r of state.resources) {
         if (r.respawnTimer > 0) continue;
-        if (Math.abs(r.x - hitX) <= 38 && Math.abs(p.y - state.groundY) < 40) {
+        if (Math.hypot(r.x - hitX, r.y - p.y) <= 52) {
           r.hp -= Math.max(6, Math.round(dmg * 0.7));
           r.shake = 0.16;
           state.floatingTexts.push({
             x: r.x,
-            y: state.groundY - 56,
+            y: r.y - 44,
             text: r.type === 'tree' ? 'TOC!' : 'CLANG!',
             color: '#f8fafc',
             life: 0.45
@@ -1297,10 +1271,10 @@
             r.respawnTimer = 25;
             if (r.type === 'tree') {
               p.inventory.madeira += 2;
-              state.floatingTexts.push({ x: r.x, y: state.groundY - 72, text: '+2 Madeira', color: '#86efac', life: 0.8 });
+              state.floatingTexts.push({ x: r.x, y: r.y - 58, text: '+2 Madeira', color: '#86efac', life: 0.8 });
             } else {
               p.inventory.pedra += 2;
-              state.floatingTexts.push({ x: r.x, y: state.groundY - 72, text: '+2 Pedra', color: '#cbd5e1', life: 0.8 });
+              state.floatingTexts.push({ x: r.x, y: r.y - 58, text: '+2 Pedra', color: '#cbd5e1', life: 0.8 });
             }
             gainXp(8);
           }
@@ -1324,21 +1298,22 @@
     function spawnNightMonster() {
       const p = state.player;
       if (state.enemies.length >= 14) return;
-      const side = Math.random() < 0.5 ? -1 : 1;
-      const x = p.x + side * (360 + Math.random() * 240);
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 360 + Math.random() * 220;
+      const x = p.x + Math.cos(ang) * dist;
+      const y = p.y + Math.sin(ang) * dist;
 
       for (const v of state.villages) {
-        if (Math.abs(x - v.x) < v.width / 2 + 40) return;
+        if (Math.hypot(x - v.x, y - v.y) < v.radius + 45) return;
       }
 
       const isBrute = Math.random() < 0.3;
       state.enemies.push({
         x,
-        y: state.groundY,
+        y,
         vx: 0,
         vy: 0,
-        w: isBrute ? 36 : 26,
-        h: isBrute ? 56 : 42,
+        r: isBrute ? 20 : 15,
         hp: isBrute ? 55 + p.level * 8 : 28 + p.level * 5,
         maxHp: isBrute ? 55 + p.level * 8 : 28 + p.level * 5,
         speed: isBrute ? 95 : 130,
@@ -1358,47 +1333,32 @@
       state.timeHours = (state.timeHours + dt / 12) % 24;
       const nowNight = isNight();
 
-      if (!wasNight && nowNight) showToast('A noite caiu! Monstros surgem nas sombras.');
+      if (!wasNight && nowNight) showToast('A noite caiu! Monstros surgem fora das vilas.');
       if (wasNight && !nowNight) {
         showToast('Amanheceu! Monstros recuaram.');
         state.enemies = [];
       }
 
-      let move = 0;
-      if (input.left) move -= 1;
-      if (input.right) move += 1;
+      let mx = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+      let my = (input.down ? 1 : 0) - (input.up ? 1 : 0);
 
-      if (move !== 0) {
-        p.dir = move;
+      if (mx !== 0 || my !== 0) {
+        const len = Math.hypot(mx, my);
+        mx /= len;
+        my /= len;
+        if (mx !== 0) p.dir = mx > 0 ? 1 : -1;
         let spd = cls.speed + (p.level - 1) * 3;
         if (p.classId === 'vampiro' && nowNight) spd += cls.nightSpeedBonus;
-        p.vx = move * spd;
+        p.vx = mx * spd;
+        p.vy = my * spd;
         p.walkTime += dt;
       } else {
         p.vx *= 0.72;
+        p.vy *= 0.72;
       }
 
-      const prevY = p.y;
-      p.vy += 1150 * dt;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
-      p.onGround = false;
-
-      if (p.vy >= 0) {
-        for (const plat of state.platforms) {
-          if (p.x >= plat.x && p.x <= plat.x + plat.w && prevY <= plat.y && p.y >= plat.y) {
-            p.y = plat.y;
-            p.vy = 0;
-            p.onGround = true;
-          }
-        }
-      }
-
-      if (p.y >= state.groundY) {
-        p.y = state.groundY;
-        p.vy = 0;
-        p.onGround = true;
-      }
 
       if (p.punchCooldown > 0) p.punchCooldown = Math.max(0, p.punchCooldown - dt);
       if (p.punchAnim > 0) p.punchAnim = Math.max(0, p.punchAnim - dt * 4.5);
@@ -1406,14 +1366,7 @@
 
       p.stamina = Math.min(p.maxStamina, p.stamina + (cls.staminaRegen || 20) * dt);
 
-      let inVillage = false;
-      for (const v of state.villages) {
-        if (Math.abs(p.x - v.x) <= v.width / 2) {
-          inVillage = true;
-          break;
-        }
-      }
-
+      const inVillage = state.villages.some(v => Math.hypot(p.x - v.x, p.y - v.y) <= v.radius);
       if (inVillage) {
         p.hp = Math.min(p.maxHp, p.hp + 7 * dt);
       } else if (p.classId === 'vampiro' && !nowNight && cls.sunBurn) {
@@ -1441,30 +1394,26 @@
         if (e.hitFlash > 0) e.hitFlash = Math.max(0, e.hitFlash - dt);
         if (e.attackCooldown > 0) e.attackCooldown = Math.max(0, e.attackCooldown - dt);
 
-        let blocked = false;
-        for (const v of state.villages) {
-          if (Math.abs(e.x - v.x) <= v.width / 2) blocked = true;
-        }
-
+        const blocked = state.villages.some(v => Math.hypot(e.x - v.x, e.y - v.y) <= v.radius);
         const dx = p.x - e.x;
-        if (!blocked && Math.abs(dx) < 550) {
-          e.vx += Math.sign(dx) * e.speed * dt * 5;
+        const dy = p.y - e.y;
+        const dist = Math.hypot(dx, dy);
+
+        if (!blocked && dist < 560 && dist > 1) {
+          e.vx += (dx / dist) * e.speed * dt * 5;
+          e.vy += (dy / dist) * e.speed * dt * 5;
         }
 
-        e.vy += 1150 * dt;
         e.x += e.vx * dt;
         e.y += e.vy * dt;
         e.vx *= 0.82;
-        if (e.y >= state.groundY) {
-          e.y = state.groundY;
-          e.vy = 0;
-        }
+        e.vy *= 0.82;
 
-        if (Math.abs(dx) < e.w / 2 + 16 && Math.abs(p.y - e.y) < 40 && e.attackCooldown <= 0 && p.invulnTimer <= 0 && !inVillage) {
+        if (dist < e.r + 22 && e.attackCooldown <= 0 && p.invulnTimer <= 0 && !inVillage) {
           p.hp -= e.dmg;
           p.invulnTimer = 0.55;
           e.attackCooldown = 1.0;
-          state.floatingTexts.push({ x: p.x, y: p.y - 120, text: `-${e.dmg}`, color: '#ef4444', life: 0.65 });
+          state.floatingTexts.push({ x: p.x, y: p.y - 95, text: `-${e.dmg}`, color: '#ef4444', life: 0.65 });
 
           if (p.hp <= 0) {
             p.hp = p.maxHp;
@@ -1525,148 +1474,128 @@
 
       ctx.imageSmoothingEnabled = false;
 
-      ctx.fillStyle = night ? '#070b18' : '#2f72d4';
-      ctx.fillRect(0, 0, w, h * 0.45);
-      ctx.fillStyle = night ? '#0d1429' : '#4a8fe7';
-      ctx.fillRect(0, h * 0.45, w, h * 0.35);
+      // Chão de grama em tiles top-down
+      ctx.fillStyle = night ? '#0e2918' : '#1b5e2d';
+      ctx.fillRect(0, 0, w, h);
 
-      ctx.fillStyle = night ? '#e2e8f0' : '#fde047';
-      ctx.fillRect(w - 108, 68, 32, 32);
+      const tile = 48;
+      const camX = Math.round(w / 2 - p.x);
+      const camY = Math.round(h / 2 - p.y);
 
-      for (let i = -2; i < 8; i++) {
-        const mx = Math.round(i * 280 - (p.x * 0.14) % 280);
-        const my = Math.round(h * 0.72);
-        ctx.fillStyle = night ? '#0f172a' : '#1d4ed8';
-        ctx.fillRect(mx, my - 80, 190, 140);
-        ctx.fillStyle = night ? '#1e293b' : '#3b82f6';
-        ctx.fillRect(mx + 24, my - 120, 140, 40);
-        ctx.fillRect(mx + 52, my - 144, 84, 24);
+      const startX = Math.floor((p.x - w / 2 - tile) / tile) * tile;
+      const endX = Math.ceil((p.x + w / 2 + tile) / tile) * tile;
+      const startY = Math.floor((p.y - h / 2 - tile) / tile) * tile;
+      const endY = Math.ceil((p.y + h / 2 + tile) / tile) * tile;
+
+      for (let ty = startY; ty <= endY; ty += tile) {
+        for (let tx = startX; tx <= endX; tx += tile) {
+          const hash = Math.abs(Math.sin(tx * 17.3 + ty * 31.7)) % 1;
+          ctx.fillStyle = night ? '#12351f' : '#237539';
+          if (hash > 0.5) ctx.fillRect(tx + camX, ty + camY, tile, tile);
+          if (hash > 0.82) {
+            ctx.fillStyle = night ? '#1e4d2b' : '#4ade80';
+            ctx.fillRect(tx + camX + 12, ty + camY + 14, 6, 6);
+          }
+        }
       }
 
       ctx.save();
-      const camX = Math.round(w / 2 - p.x);
-      const camY = Math.round(h * 0.72 - p.y);
       ctx.translate(camX, camY);
 
-      const viewLeft = Math.floor((p.x - w) / 24) * 24;
-      const viewRight = Math.ceil((p.x + w) / 24) * 24;
-      for (let gx = viewLeft; gx <= viewRight; gx += 24) {
-        const hash = Math.abs(Math.sin(gx * 19.37)) % 1;
-        ctx.fillStyle = night ? '#14532d' : '#16a34a';
-        ctx.fillRect(gx, state.groundY, 24, 12);
-        ctx.fillStyle = night ? '#166534' : '#4ade80';
-        ctx.fillRect(gx + 4, state.groundY, 12, 4);
-
-        ctx.fillStyle = night ? '#271710' : '#5c3a21';
-        ctx.fillRect(gx, state.groundY + 12, 24, 320);
-        ctx.fillStyle = night ? '#1b0f0a' : '#432814';
-        ctx.fillRect(gx + (hash > 0.5 ? 4 : 12), state.groundY + 20, 8, 8);
-        ctx.fillRect(gx + (hash > 0.5 ? 12 : 4), state.groundY + 44, 8, 8);
-      }
-
-      for (const plat of state.platforms) {
-        ctx.fillStyle = '#120e16';
-        ctx.fillRect(plat.x - 2, plat.y - 2, plat.w + 4, 16);
-        ctx.fillStyle = '#78350f';
-        ctx.fillRect(plat.x, plat.y, plat.w, 12);
-        ctx.fillStyle = '#d97706';
-        ctx.fillRect(plat.x, plat.y, plat.w, 4);
-      }
-
+      // Vilas vistas de cima
       for (const v of state.villages) {
-        const vx = v.x - v.width / 2;
-        ctx.fillStyle = 'rgba(251, 191, 36, 0.06)';
-        ctx.fillRect(vx, -160, v.width, 160);
+        ctx.fillStyle = 'rgba(217, 167, 108, 0.28)';
+        ctx.beginPath();
+        ctx.arc(v.x, v.y, v.radius, 0, Math.PI * 2);
+        ctx.fill();
 
-        ctx.fillStyle = '#120e16';
-        ctx.fillRect(v.x - 54, -78, 108, 78);
-        ctx.fillStyle = '#7c2d12';
-        ctx.fillRect(v.x - 52, -76, 104, 76);
-        ctx.fillStyle = '#9a3412';
-        ctx.fillRect(v.x - 20, -76, 72, 76);
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
 
+        // Casa de cima
         ctx.fillStyle = '#120e16';
-        ctx.fillRect(v.x - 62, -118, 124, 42);
+        ctx.fillRect(v.x - 56, v.y - 76, 112, 84);
         ctx.fillStyle = '#991b1b';
-        ctx.fillRect(v.x - 60, -88, 120, 12);
-        ctx.fillRect(v.x - 46, -102, 92, 14);
-        ctx.fillRect(v.x - 28, -116, 56, 14);
+        ctx.fillRect(v.x - 54, v.y - 74, 108, 52);
         ctx.fillStyle = '#dc2626';
-        ctx.fillRect(v.x - 22, -116, 44, 6);
-
-        ctx.fillStyle = '#451a03';
-        ctx.fillRect(v.x - 14, -44, 24, 44);
+        ctx.fillRect(v.x - 46, v.y - 68, 92, 16);
+        ctx.fillStyle = '#7c2d12';
+        ctx.fillRect(v.x - 54, v.y - 22, 108, 28);
         ctx.fillStyle = '#fde047';
-        ctx.fillRect(v.x + 22, -52, 18, 18);
-
-        ctx.fillStyle = '#334155';
-        ctx.fillRect(v.x - 95, -66, 6, 66);
-        ctx.fillStyle = '#f97316';
-        ctx.fillRect(v.x - 99, -76, 14, 12);
-        ctx.fillStyle = '#fef08a';
-        ctx.fillRect(v.x - 96, -74, 8, 6);
+        ctx.fillRect(v.x - 32, v.y - 14, 14, 12);
+        ctx.fillRect(v.x + 18, v.y - 14, 14, 12);
 
         ctx.fillStyle = '#fef3c7';
         ctx.font = 'bold 12px monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(`🏕️ ${v.name} (Zona Segura)`, v.x, -134);
+        ctx.fillText(`🏕️ ${v.name} (Zona Segura)`, v.x, v.y - 88);
       }
+
+      // Entidades ordenadas por Y para sobreposição top-down correta
+      const renderables = [];
 
       for (const r of state.resources) {
         if (r.respawnTimer > 0) continue;
-        const sx = r.shake > 0 ? (Math.random() > 0.5 ? 3 : -3) : 0;
-        if (r.type === 'tree') {
-          ctx.fillStyle = '#120e16';
-          ctx.fillRect(r.x - 10 + sx, state.groundY - 66, 20, 66);
-          ctx.fillStyle = '#5c3a21';
-          ctx.fillRect(r.x - 8 + sx, state.groundY - 64, 16, 64);
-          ctx.fillStyle = '#7c4d2b';
-          ctx.fillRect(r.x - 2 + sx, state.groundY - 64, 6, 64);
-
-          ctx.fillStyle = '#120e16';
-          ctx.fillRect(r.x - 34 + sx, state.groundY - 128, 68, 66);
-          ctx.fillStyle = night ? '#14532d' : '#15803d';
-          ctx.fillRect(r.x - 32 + sx, state.groundY - 108, 64, 44);
-          ctx.fillStyle = night ? '#166534' : '#22c55e';
-          ctx.fillRect(r.x - 24 + sx, state.groundY - 126, 48, 22);
-          ctx.fillStyle = night ? '#22c55e' : '#4ade80';
-          ctx.fillRect(r.x - 16 + sx, state.groundY - 124, 24, 8);
-        } else {
-          ctx.fillStyle = '#120e16';
-          ctx.fillRect(r.x - 20 + sx, state.groundY - 34, 40, 34);
-          ctx.fillStyle = '#475569';
-          ctx.fillRect(r.x - 18 + sx, state.groundY - 26, 36, 26);
-          ctx.fillStyle = '#94a3b8';
-          ctx.fillRect(r.x - 14 + sx, state.groundY - 32, 24, 10);
-          ctx.fillStyle = '#cbd5e1';
-          ctx.fillRect(r.x - 10 + sx, state.groundY - 30, 12, 4);
-        }
+        renderables.push({ sortY: r.y, draw: () => {
+          const sx = r.shake > 0 ? (Math.random() > 0.5 ? 3 : -3) : 0;
+          if (r.type === 'tree') {
+            ctx.fillStyle = 'rgba(0,0,0,0.35)';
+            ctx.fillRect(r.x - 24 + sx, r.y - 6, 48, 16);
+            ctx.fillStyle = '#5c3a21';
+            ctx.fillRect(r.x - 7 + sx, r.y - 18, 14, 22);
+            ctx.fillStyle = '#120e16';
+            ctx.fillRect(r.x - 30 + sx, r.y - 68, 60, 52);
+            ctx.fillStyle = night ? '#14532d' : '#15803d';
+            ctx.fillRect(r.x - 28 + sx, r.y - 66, 56, 48);
+            ctx.fillStyle = night ? '#166534' : '#22c55e';
+            ctx.fillRect(r.x - 22 + sx, r.y - 62, 44, 24);
+          } else {
+            ctx.fillStyle = 'rgba(0,0,0,0.35)';
+            ctx.fillRect(r.x - 18 + sx, r.y - 4, 36, 12);
+            ctx.fillStyle = '#120e16';
+            ctx.fillRect(r.x - 18 + sx, r.y - 26, 36, 26);
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(r.x - 16 + sx, r.y - 24, 32, 22);
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(r.x - 12 + sx, r.y - 22, 20, 10);
+          }
+        }});
       }
 
       for (const e of state.enemies) {
-        ctx.fillStyle = '#120e16';
-        ctx.fillRect(e.x - e.w / 2 - 2, e.y - e.h - 2, e.w + 4, e.h + 4);
-        ctx.fillStyle = e.hitFlash > 0 ? '#ffffff' : e.color;
-        ctx.fillRect(e.x - e.w / 2, e.y - e.h, e.w, e.h);
-        ctx.fillStyle = '#fde047';
-        ctx.fillRect(e.x - 7, e.y - e.h + 10, 4, 4);
-        ctx.fillRect(e.x + 3, e.y - e.h + 10, 4, 4);
+        renderables.push({ sortY: e.y, draw: () => {
+          ctx.fillStyle = 'rgba(0,0,0,0.4)';
+          ctx.fillRect(e.x - e.r, e.y - 4, e.r * 2, 10);
+          ctx.fillStyle = '#120e16';
+          ctx.fillRect(e.x - e.r - 2, e.y - e.r * 2 - 2, e.r * 2 + 4, e.r * 2 + 4);
+          ctx.fillStyle = e.hitFlash > 0 ? '#ffffff' : e.color;
+          ctx.fillRect(e.x - e.r, e.y - e.r * 2, e.r * 2, e.r * 2);
+          ctx.fillStyle = '#fde047';
+          ctx.fillRect(e.x - 6, e.y - e.r * 2 + 8, 4, 4);
+          ctx.fillRect(e.x + 2, e.y - e.r * 2 + 8, 4, 4);
 
-        ctx.fillStyle = '#000';
-        ctx.fillRect(e.x - e.w / 2, e.y - e.h - 10, e.w, 4);
-        ctx.fillStyle = '#ef4444';
-        ctx.fillRect(e.x - e.w / 2, e.y - e.h - 10, e.w * Math.max(0, e.hp / e.maxHp), 4);
+          ctx.fillStyle = '#000';
+          ctx.fillRect(e.x - e.r, e.y - e.r * 2 - 10, e.r * 2, 4);
+          ctx.fillStyle = '#ef4444';
+          ctx.fillRect(e.x - e.r, e.y - e.r * 2 - 10, e.r * 2 * Math.max(0, e.hp / e.maxHp), 4);
+        }});
       }
 
-      drawRichPixelCharacter(ctx, p.x, p.y, {
-        scale: 0.08,
-        dir: p.dir,
-        classId: p.classId,
-        appearance: p.appearance,
-        walkTime: p.walkTime,
-        punchAnim: p.punchAnim,
-        isMoving: Math.abs(p.vx) > 12
-      });
+      renderables.push({ sortY: p.y, draw: () => {
+        drawRichPixelCharacter(ctx, p.x, p.y, {
+          scale: 0.068,
+          dir: p.dir,
+          classId: p.classId,
+          appearance: p.appearance,
+          walkTime: p.walkTime,
+          punchAnim: p.punchAnim,
+          isMoving: Math.hypot(p.vx, p.vy) > 12
+        });
+      }});
+
+      renderables.sort((a, b) => a.sortY - b.sortY);
+      for (const item of renderables) item.draw();
 
       for (const pt of state.particles) {
         ctx.fillStyle = pt.color;
