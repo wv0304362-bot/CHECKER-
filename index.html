@@ -2,211 +2,139 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Reinos de Eldoria — RPG 2D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ETERNA — RPG de Mundo Aberto</title>
 <style>
-:root{--gold:#e8c77b;--gold2:#9e7436;--panel:#171b20;--panel2:#242b30;--line:#64553b;--text:#eee6d3;--muted:#aaa18e;--green:#75bd72;--red:#d85b58}
-*{box-sizing:border-box}body{margin:0;background:#0c1112;color:var(--text);font-family:Georgia,serif;overflow:hidden}
-button,input,select{font:inherit}button{cursor:pointer;color:var(--text);background:linear-gradient(#39413d,#202824);border:1px solid #8b7549;border-radius:7px;padding:9px 13px;box-shadow:inset 0 1px #ffffff18}
-button:hover{filter:brightness(1.2)}button:disabled{opacity:.4;cursor:not-allowed}
-#shell{height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse at top,#27362d,#0c1112 70%)}
-header{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--line);background:#121719}
-.brand{font-weight:bold;letter-spacing:2px;color:var(--gold);font-size:17px}.brand small{display:block;font:9px Arial;color:#9a927f;letter-spacing:3px}
-#topstats{display:flex;gap:14px;font:12px Arial;color:#d8d0bd;align-items:center}
-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:10px;padding:10px}
-#gamewrap{position:relative;min-height:0;border:2px solid #685638;border-radius:9px;overflow:hidden;background:#18251b;box-shadow:0 10px 35px #0009}
-canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
-#hud{position:absolute;left:12px;top:10px;display:flex;flex-direction:column;gap:5px;pointer-events:none}
-.bar{width:170px;height:13px;background:#161819;border:1px solid #82704b;border-radius:4px;overflow:hidden;position:relative}
-.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8e282a,#e65b55)}.bar.mana i{background:linear-gradient(90deg,#254d91,#6ba9e8)}
-.bar span{position:absolute;inset:0;text-align:center;font:9px/12px Arial;text-shadow:1px 1px #000}
-#toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#111d;color:#ffe4a5;padding:8px 14px;border:1px solid #9e804c;border-radius:6px;font:12px Arial;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
-#right{display:flex;flex-direction:column;gap:9px;min-height:0;overflow:auto}
-.panel{background:linear-gradient(145deg,#252c2b,#141a1b);border:1px solid var(--line);border-radius:8px;padding:11px;box-shadow:0 4px 12px #0005}
-.panel h3{margin:0 0 9px;color:var(--gold);font-size:14px;letter-spacing:1px;border-bottom:1px solid #63543a;padding-bottom:6px}
-#profile{display:flex;gap:10px;align-items:center}.portrait{width:48px;height:48px;border:1px solid var(--gold2);background:#28372b;border-radius:6px;display:grid;place-items:center;font-size:26px}
-.statline{display:flex;justify-content:space-between;font:11px Arial;color:#c6bfad;margin:5px 0}
-#weapon{font-size:12px;line-height:1.6;color:#ddd3bf}
-#weapon strong{color:#e8c77b}
-#inventory{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.slot{aspect-ratio:1;background:#101617;border:1px solid #655638;border-radius:5px;display:grid;place-items:center;font-size:21px;position:relative}
-.slot small{position:absolute;bottom:2px;right:4px;font:9px Arial;color:#bcb39f}
-#actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#actions button{font-size:11px;padding:8px 3px}
-#log{height:90px;overflow:auto;font:11px/1.5 Arial;color:#c4bba8}
-footer{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;border-top:1px solid var(--line);background:#111718;font:11px Arial;color:#b9b09e}
-#mobile{display:none;position:absolute;bottom:12px;left:12px;gap:6px;z-index:5}
-#mobile button{width:42px;height:42px;padding:0;background:#101a18d9}
-#attackBtn{position:absolute;bottom:18px;right:18px;width:64px;height:64px;border-radius:50%;background:#5a2827e8;border:2px solid #d7a85c;font-size:12px;z-index:5}
-.overlay{position:fixed;inset:0;background:#070b0bdc;display:grid;place-items:center;z-index:20;padding:14px}
-.modal{width:min(720px,100%);max-height:92dvh;overflow:auto;background:linear-gradient(145deg,#28312e,#111718);border:2px solid #8b7043;border-radius:12px;padding:22px;box-shadow:0 20px 80px #000}
-.modal h1{margin:0;color:#f0d18a;letter-spacing:2px}.sub{color:#b9b09e;font:12px Arial;margin:7px 0 18px}
-.classgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.classcard{border:1px solid #63553e;border-radius:8px;padding:10px 6px;text-align:center;background:#151d1b;cursor:pointer}
-.classcard.selected{outline:2px solid #e8c77b;background:#3a3526}
-.classcard .emoji{font-size:30px;display:block;margin-bottom:5px}.classcard b{font-size:12px}.classcard small{display:block;font:10px Arial;color:#b9b09e;margin-top:5px;line-height:1.3}
-.formrow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.formrow label{font:11px Arial;color:#c8bea9;display:flex;flex-direction:column;gap:5px}
-input{background:#0e1414;color:#fff;border:1px solid #766344;border-radius:5px;padding:9px}
-#start{background:linear-gradient(#9a7138,#62431e);font-weight:bold;padding:12px 20px}
-.hidden{display:none!important}.rarity-common{color:#c6c6c6}.rarity-uncommon{color:#78d17b}.rarity-rare{color:#70aaff}.rarity-epic{color:#ca81ff}.rarity-legendary{color:#ffbf58}.rarity-mythic{color:#ff7777}
-@media(max-width:760px){main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:6px;gap:6px}#right{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:142px;overflow:auto}.panel{padding:7px}#right .panel h3{font-size:11px;margin-bottom:5px}#log{height:55px}#inventory{grid-template-columns:repeat(4,1fr)}header{height:45px}.brand{font-size:13px}#topstats{gap:7px;font-size:10px}footer{height:35px}#mobile{display:flex;flex-direction:column}#mobile .mid{display:flex;gap:6px;margin-left:42px}.classgrid{grid-template-columns:repeat(2,1fr)}.bar{width:130px}}
+:root{--gold:#e9c77a;--panel:#171b20;--panel2:#222a2e;--line:#88704b;--text:#f4e9d2}
+*{box-sizing:border-box}body{margin:0;background:#101513;color:var(--text);font-family:Georgia,serif;overflow:hidden}
+#game{display:block;width:100vw;height:100vh;image-rendering:pixelated;background:#263b2b}
+.hud{position:fixed;inset:0;pointer-events:none}
+.brand{position:absolute;top:14px;left:16px;padding:9px 14px;background:#111a18df;border:1px solid #9d8354;border-radius:5px;box-shadow:0 3px 0 #080b09}
+.brand b{font-size:19px;letter-spacing:4px;color:#f0d18d}.brand small{display:block;color:#b8ad92;font:10px Arial;letter-spacing:2px;margin-top:3px}
+.stats{position:absolute;top:15px;right:16px;width:205px;background:#111a18df;border:1px solid #8b744e;padding:10px;border-radius:5px;font:11px Arial}
+.statline{display:flex;justify-content:space-between;margin-bottom:5px}.bar{height:9px;background:#342d2b;border:1px solid #65533e;margin-bottom:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#a72f35,#e45b4d);width:100%}.mana i{background:linear-gradient(90deg,#315eae,#6bb6ed);width:80%}
+.quest{position:absolute;top:125px;right:16px;width:205px;background:#111a18d9;border:1px solid #786341;padding:10px;border-radius:5px;font:12px Arial}
+.quest strong{color:var(--gold);display:block;margin-bottom:7px;letter-spacing:1px}.quest span{color:#c9c1aa;line-height:1.7}
+.bottom{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:end}
+.slot{width:48px;height:49px;background:#12191be8;border:1px solid #8a7758;border-radius:5px;box-shadow:0 3px 0 #080b09;display:grid;place-items:center;position:relative;font:22px Arial}
+.slot small{position:absolute;bottom:2px;right:4px;font:9px Arial;color:#e7d4a5}.slot.active{border:2px solid #e7c879;box-shadow:0 0 12px #e4b95c66}
+.help{position:absolute;bottom:78px;left:50%;transform:translateX(-50%);font:11px Arial;color:#e9dfc6;background:#101714c9;padding:7px 12px;border:1px solid #6c6248;border-radius:4px;white-space:nowrap}
+.interact{position:absolute;bottom:18px;left:17px;background:#111a18df;border:1px solid #8b744e;padding:9px 12px;border-radius:5px;font:11px Arial;color:#d8c9a7}
+.panel{position:fixed;inset:0;background:#050907bd;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.window{width:min(760px,100%);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#27302c,#141a19);border:2px solid #9d8050;box-shadow:0 0 0 4px #090d0c,0 18px 70px #000;padding:20px;border-radius:7px}
+h1,h2{margin:0 0 10px;color:#f0d18d;letter-spacing:2px}p{color:#c9c1ad;font:13px/1.5 Arial}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}
+.card{background:#202925;border:1px solid #62583f;padding:12px;border-radius:5px;cursor:pointer;text-align:left;color:#eee3cc;min-height:100px}
+.card:hover,.card.selected{border-color:#f0cf7d;background:#30372d;box-shadow:inset 0 0 0 1px #f0cf7d55}
+.card .emoji{font-size:26px;display:block;margin-bottom:7px}.card b{display:block;color:#f1d18b;margin-bottom:4px}.card small{font:11px Arial;color:#c4baa2}
+button{background:linear-gradient(#9b7842,#604728);border:1px solid #e0bd77;color:#fff1d2;padding:10px 18px;font:bold 12px Arial;letter-spacing:1px;border-radius:4px;cursor:pointer;margin-top:14px}
+button.secondary{background:#28312d;border-color:#80704f}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input{background:#101714;color:#fff0d3;border:1px solid #81704d;padding:10px;border-radius:4px}
+#notice{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#121a17ed;border:1px solid #e4c47c;padding:12px 20px;border-radius:5px;display:none;z-index:9;font:13px Arial;box-shadow:0 8px 30px #000}
+@media(max-width:600px){.brand{top:8px;left:8px}.brand b{font-size:14px}.stats{top:8px;right:8px;width:150px;padding:7px}.quest{top:105px;right:8px;width:150px;font-size:10px}.slot{width:39px;height:42px;font-size:18px}.help{bottom:67px;font-size:9px}.interact{display:none}}
 </style>
 </head>
 <body>
-<div id="shell">
-<header><div class="brand">REINOS DE ELDORIA <small>CRÔNICAS DO VÉU</small></div><div id="topstats"><span id="clock">☀ DIA</span><span id="level">NÍVEL 1</span><span id="gold">◈ 25</span></div></header>
-<main>
-<div id="gamewrap">
-<canvas id="game" width="960" height="600"></canvas>
-<div id="hud"><div class="bar"><i id="hpfill"></i><span id="hptext">100 / 100 PV</span></div><div class="bar mana"><i id="mpfill"></i><span id="mptext">40 / 40 PM</span></div></div>
-<div id="toast"></div>
-<div id="mobile"><button data-move="up">▲</button><div class="mid"><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div></div>
-<button id="attackBtn" onclick="attack()">ATACAR</button>
+<canvas id="game"></canvas>
+<div class="hud">
+ <div class="brand"><b>ETERNA</b><small>CRÔNICAS DO VÉU</small></div>
+ <div class="stats"><div class="statline"><b id="playerName">AVENTUREIRO</b><span id="level">Nv. 1</span></div><div class="bar"><i id="hpbar"></i></div><div class="statline"><span>VIDA</span><span id="hptext">100 / 100</span></div><div class="bar mana"><i id="mpbar"></i></div><div class="statline"><span>ENERGIA</span><span id="mptext">80 / 80</span></div><div class="statline"><span>MOEDAS</span><b id="coins">25</b></div></div>
+ <div class="quest"><strong>✦ JORNADA INICIAL</strong><span id="questText">Explore a vila e fale com o Ancião.</span><br><span id="timeText">☀ Dia — 08:00</span></div>
+ <div class="interact">WASD / Setas: mover　 E: interagir　 Espaço: atacar</div>
+ <div class="help">WASD mover · Espaço atacar · E interagir · I inventário · C personagem</div>
+ <div class="bottom"><div class="slot active">⚔<small>1</small></div><div class="slot">🧪<small>2</small></div><div class="slot">🏹<small>3</small></div><div class="slot">✨<small>4</small></div><div class="slot">🛡<small>5</small></div></div>
 </div>
-<aside id="right">
-<section class="panel"><h3>AVENTUREIRO</h3><div id="profile"><div class="portrait" id="face">🧛</div><div><b id="pname">Viajante</b><div id="pclass" style="font:11px Arial;color:#c7b78e">Classe</div><div class="statline"><span>EXP</span><b id="exp">0 / 50</b></div></div></div></section>
-<section class="panel"><h3>EQUIPAMENTO</h3><div id="weapon">Arma: <strong>Espada de Aprendiz</strong><br>Raridade: <span class="rarity-common">Comum</span><br>Dano: 12</div></section>
-<section class="panel"><h3>INVENTÁRIO</h3><div id="inventory"></div></section>
-<section class="panel"><h3>AÇÕES</h3><div id="actions"><button onclick="attack()">⚔ Atacar [Espaço]</button><button onclick="drinkPotion()">🧪 Poção</button><button onclick="openInventory()">🎒 Mochila [I]</button><button onclick="saveGame()">💾 Salvar</button></div></section>
-<section class="panel"><h3>DIÁRIO DE AVENTURA</h3><div id="log">Você chegou à Vila do Carvalho. Explore os arredores e prepare-se para a noite.</div></section>
-</aside>
-</main>
-<footer><span>WASD / SETAS: mover · ESPAÇO: atacar · I: inventário</span><span id="objective">Missão: derrote 5 criaturas</span></footer>
-</div>
-
-<div class="overlay" id="creation">
-<div class="modal">
-<h1>REINOS DE ELDORIA</h1><div class="sub">Crie seu herói. Atenção: a classe escolhida será permanente neste personagem.</div>
-<div class="formrow"><label>Nome do personagem<input id="heroName" maxlength="16" value="Viajante"></label><label>Cor da roupa<select id="outfit"><option value="#4c6d91">Azul real</option><option value="#547b4b">Verde da floresta</option><option value="#7b3d43">Vermelho vinho</option><option value="#5e4a76">Roxo arcano</option><option value="#b18b45">Dourado</option></select></label></div>
-<h3 style="color:#e8c77b">ESCOLHA UMA CLASSE</h3><div class="classgrid" id="classgrid"></div>
-<p class="sub" id="classdesc">Escolha uma classe para conhecer suas características.</p>
-<button id="start" onclick="startGame()" disabled>COMEÇAR A AVENTURA</button>
+<div class="panel" id="creation"><div class="window">
+<h1>CRIE SEU HERÓI</h1><p>Escolha seu nome, aparência e uma única linhagem. Sua classe é permanente nesta jornada.</p>
+<div class="row"><label>Nome do personagem <input id="nameInput" maxlength="16" value="Aventureiro"></label><label>Visual <select id="look"><option value="0">Cavaleiro viajante</option><option value="1">Exploradora arcana</option><option value="2">Caçador da floresta</option><option value="3">Mercenário errante</option></select></label></div>
+<h2 style="margin-top:18px">ESCOLHA SUA CLASSE</h2><div class="grid" id="classes"></div><div class="row"><button id="startBtn">COMEÇAR A JORNADA</button></div>
 </div></div>
-
-<div class="overlay hidden" id="inventoryModal"><div class="modal" style="max-width:520px"><h1>MOCHILA</h1><div class="sub">Itens encontrados durante sua jornada.</div><div id="bagItems" style="display:grid;gap:8px"></div><p class="sub">Dica: derrote monstros para encontrar equipamentos melhores.</p><button onclick="closeInventory()">FECHAR</button></div></div>
+<div class="panel" id="inventory"><div class="window"><h1>MOCHILA & EQUIPAMENTO</h1><p>Equipamentos encontrados durante a exploração. Selecione um item para ver seus detalhes.</p><div class="grid" id="items"></div><button class="secondary" onclick="closePanels()">FECHAR (I)</button></div></div>
+<div class="panel" id="character"><div class="window"><h1>PERSONAGEM</h1><div id="charInfo"></div><button class="secondary" onclick="closePanels()">FECHAR (C)</button></div></div>
+<div id="notice"></div>
 <script>
+(()=> {
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 ctx.imageSmoothingEnabled=false;
+let W=960,H=600,scale=1,camX=0,camY=0,started=false,night=false,minutes=480,coins=25,kills=0;
+const tile=32,worldW=70,worldH=55;
+let player={x:35*tile,y:31*tile,hp:100,mp:80,level:1,name:'Aventureiro',cls:null,look:0,dir:0,attack:0};
+let keys={},enemies=[],drops=[],inventory=[{name:'Espada de Ferro',type:'Arma',rarity:'Comum',icon:'⚔',power:8},{name:'Poção Menor',type:'Consumível',rarity:'Comum',icon:'🧪',power:30},{name:'Arco de Freixo',type:'Arma',rarity:'Incomum',icon:'🏹',power:6}];
 const classes=[
-{name:'Vampiro',icon:'🧛',desc:'Rápido e letal. Recupera vida ao derrotar inimigos.',hp:95,mp:55,damage:15,speed:165,color:'#a83b50'},
-{name:'Humano',icon:'🧑',desc:'Versátil e equilibrado. Começa com mais moedas.',hp:110,mp:45,damage:14,speed:145,color:'#d6b17a'},
-{name:'Fera',icon:'🐺',desc:'Força bruta e resistência. Causa dano corpo a corpo elevado.',hp:145,mp:25,damage:19,speed:135,color:'#8eaa72'},
-{name:'Demônio',icon:'😈',desc:'Poder mágico destrutivo. Maior dano e mana.',hp:85,mp:85,damage:20,speed:140,color:'#b45bce'},
-{name:'Elfo',icon:'🧝',desc:'Ágil e preciso. Mais velocidade e energia arcana.',hp:90,mp:70,damage:13,speed:175,color:'#74b98c'}
+ ['Vampiro','🧛','Sangue, agilidade e recuperação noturna.'],
+ ['Humano','🧑','Versátil, adaptável e habilidoso com equipamentos.'],
+ ['Fera','🐺','Força brutal, sentidos aguçados e transformação.'],
+ ['Demônio','😈','Chamas arcanas e poder destrutivo.'],
+ ['Elfo','🧝','Precisão, natureza e magia ancestral.'],
+ ['Mago','🧙','Domínio de elementos e feitiços.'],
+ ['Guerreiro','⚔️','Defesa elevada e combate corpo a corpo.']
 ];
-let selected=null,started=false,keys={},last=0,dayTime=0,night=false,spawnTimer=0,kills=0,boss=null;
-let player={x:480,y:345,r:12,hp:100,maxHp:100,mp:40,maxMp:40,damage:12,speed:145,level:1,exp:0,gold:25,name:'Viajante',cls:null,color:'#4c6d91',weapon:{name:'Espada de Aprendiz',rarity:'Comum',tier:'common',damage:12,icon:'⚔️'},potions:2};
-let enemies=[],drops=[],particles=[],logLines=[];
-const world={w:1600,h:1100};
-const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function drawTile(x,y,s=32,type='grass'){
- let colors=type==='path'?['#9a875c','#a18d61','#8c7b53']:['#315b37','#38663c','#2d5334','#426c3d'];
- ctx.fillStyle=colors[Math.floor((x*7+y*11)%colors.length)];ctx.fillRect(x,y,s,s);
- ctx.fillStyle='#ffffff0a';ctx.fillRect(x+2,y+2,s-4,2);
- if(type==='grass'&&((x*13+y*19)%7===0)){ctx.fillStyle='#6d8c48';ctx.fillRect(x+8,y+8,3,3);ctx.fillRect(x+21,y+19,2,2)}
+const rarityColors={Comum:'#c6c6c6',Incomum:'#5ed078',Rara:'#58a4ff',Épica:'#c47aff',Lendária:'#ffc04c',Mítica:'#ff6868',Divina:'#f2ddff'};
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;scale=Math.min(W/960,H/600)}
+addEventListener('resize',resize);resize();
+function panel(id){document.getElementById(id).style.display='flex'}
+window.closePanels=()=>document.querySelectorAll('.panel').forEach(x=>x.style.display='none');
+function notice(t){let n=document.getElementById('notice');n.textContent=t;n.style.display='block';clearTimeout(notice.t);notice.t=setTimeout(()=>n.style.display='none',1800)}
+function hash(x,y){let n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)}
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
+function tileDraw(x,y,tx,ty){
+ let h=hash(tx,ty),base=h>.72?'#817d58':h>.35?'#777552':'#706f4c';
+ if(tx<13||tx>57||ty<8||ty>47)base=h>.2?'#315638':'#284b31';
+ rect(x,y,32,32,base);
+ if(base[1]==='7'){rect(x+2,y+3,27,1,'#a09a6d');rect(x+3,y+5,1,22,'#5c5b40');if(h>.5)rect(x+20,y+18,4,2,'#55543d')}
+ else {rect(x+4,y+5,2,2,'#477441');rect(x+22,y+20,3,2,'#1f442b')}
+ if(h>.94){rect(x+7,y+8,3,3,'#c0a15c');rect(x+19,y+23,2,2,'#d3bd76')}
 }
-function tree(x,y){ctx.fillStyle='#382c20';ctx.fillRect(x-5,y+5,11,24);ctx.fillStyle='#183b27';ctx.fillRect(x-18,y-13,36,28);ctx.fillStyle='#2d6038';ctx.fillRect(x-14,y-20,28,28);ctx.fillStyle='#477b42';ctx.fillRect(x-7,y-18,12,8)}
-function house(x,y){ctx.fillStyle='#54402b';ctx.fillRect(x-34,y-5,68,48);ctx.fillStyle='#9b5a32';ctx.fillRect(x-40,y-20,80,25);ctx.fillStyle='#693c29';ctx.beginPath();ctx.moveTo(x-43,y-18);ctx.lineTo(x,y-48);ctx.lineTo(x+43,y-18);ctx.fill();ctx.fillStyle='#30251d';ctx.fillRect(x-8,y+15,16,28);ctx.fillStyle='#b4a06e';ctx.fillRect(x-27,y+5,12,12);ctx.fillRect(x+15,y+5,12,12)}
-function drawWorld(camX,camY){
- for(let y=0;y<canvas.height+40;y+=32)for(let x=0;x<canvas.width+40;x+=32){let wx=Math.floor((x+camX)/32)*32,wy=Math.floor((y+camY)/32)*32;let path=(wx>590&&wx<1010)||(wy>480&&wy<590&&wx>260&&wx<1320);drawTile(x-(camX%32),y-(camY%32),32,path?'path':'grass')}
- // path stones
- ctx.fillStyle='#766849';for(let x=0;x<canvas.width;x+=42){let px=x-(camX%42);ctx.fillRect(px,292-(camY%32),18,8)}
- // village buildings
- [[380,210],[590,180],[1120,210],[1270,410]].forEach(([x,y])=>house(x-camX,y-camY));
- // trees
- for(let x=40;x<world.w;x+=115){tree(x-camX,80-camY);tree(x-camX,850-camY)}
- for(let y=100;y<world.h;y+=130){tree(90-camX,y-camY);tree(1490-camX,y-camY)}
- // village well
- ctx.fillStyle='#9b8a67';ctx.beginPath();ctx.arc(800-camX,520-camY,25,0,7);ctx.fill();ctx.fillStyle='#263d42';ctx.beginPath();ctx.arc(800-camX,520-camY,15,0,7);ctx.fill();
- // torches
- for(let x of [330,1300]){let tx=x-camX,ty=480-camY;ctx.fillStyle='#5b3922';ctx.fillRect(tx-3,ty,6,32);ctx.fillStyle='#ffb62d';ctx.fillRect(tx-4,ty-9,8,12);ctx.fillStyle='#ffdf67';ctx.fillRect(tx-2,ty-7,4,7)}
+function drawTree(x,y){rect(x+9,y+19,15,22,'#68432b');rect(x+2,y+5,30,23,'#1d4c2d');rect(x-3,y+11,25,20,'#28643a');rect(x+13,y,25,26,'#347542');rect(x+5,y+10,6,5,'#5d9850');rect(x+25,y+7,5,4,'#6b9b4d');}
+function drawHouse(x,y,w=120,h=95,roof='#873e32'){rect(x+8,y+30,w-16,h-25,'#a66d3e');rect(x+14,y+36,w-28,h-35,'#d19a56');rect(x,y+22,w,15,roof);rect(x+9,y+3,w-18,25,roof);rect(x+w/2-10,y+h-35,20,35,'#573b2b');rect(x+20,y+48,17,17,'#8bd0cf');rect(x+w-38,y+48,17,17,'#8bd0cf');rect(x+22,y+50,13,13,'#4d8491');rect(x+w-36,y+50,13,13,'#4d8491');}
+function drawWorld(){
+ let sx=Math.floor(camX/tile),sy=Math.floor(camY/tile),ex=sx+Math.ceil(W/scale/tile)+2,ey=sy+Math.ceil(H/scale/tile)+2;
+ for(let y=sy;y<ey;y++)for(let x=sx;x<ex;x++){let px=x*tile-camX,py=y*tile-camY;tileDraw(px,py,x,y)}
+ // paths and central village plaza
+ for(let y=25;y<37;y++)for(let x=25;x<46;x++){let px=x*tile-camX,py=y*tile-camY;rect(px,py,32,32,(x+y)%3?'#9a8b62':'#a5966d');rect(px+2,py+2,27,1,'#c2b184');rect(px+2,py+4,1,24,'#756b50')}
+ // paths crossing village
+ for(let y=0;y<worldH;y++)for(let x=33;x<37;x++){let px=x*tile-camX,py=y*tile-camY;rect(px,py,32,32,'#95865e');rect(px+2,py+2,27,1,'#b5a477')}
+ for(let x=0;x<worldW;x++)for(let y=29;y<32;y++){let px=x*tile-camX,py=y*tile-camY;rect(px,py,32,32,'#95865e')}
+ // village houses
+ [[24,19,120,95],[43,18,125,100],[20,39,130,90],[45,39,125,90],[31,9,145,105]].forEach((a,i)=>drawHouse(a[0]*32-camX,a[1]*32-camY,a[2],a[3],i%2?'#765044':'#8b4034'));
+ // trees and rocks
+ for(let y=4;y<49;y++)for(let x=4;x<65;x++){let h=hash(x*3,y*5);if(h>.965&&!(x>20&&x<49&&y>17&&y<43)){drawTree(x*32-camX,y*32-camY)}}
+ // plaza fountain
+ let fx=35*32-camX,fy=29*32-camY;rect(fx-22,fy-8,44,38,'#786e59');rect(fx-17,fy-13,34,34,'#b7aa82');rect(fx-12,fy-8,24,23,'#4d8c9b');rect(fx-3,fy-17,6,12,'#d5c18a');rect(fx-2,fy-23,4,7,'#f6d16c');
+ // elder npc
+ sprite(31*32-camX,29*32-camY,'elder');
 }
-function drawActor(x,y,kind,color,label,health){
+function sprite(x,y,type){
+ // polished readable 16-bit-style mini character, drawn at native pixel clusters
  ctx.save();ctx.translate(Math.round(x),Math.round(y));
- ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(0,10,13,6,0,0,7);ctx.fill();
- if(kind==='player'){
- ctx.fillStyle='#33251d';ctx.fillRect(-8,3,6,10);ctx.fillRect(3,3,6,10);
- ctx.fillStyle=color;ctx.fillRect(-10,-7,20,15);ctx.fillStyle='#d6b58c';ctx.fillRect(-7,-18,14,12);
- ctx.fillStyle='#33251d';ctx.fillRect(-8,-20,16,5);ctx.fillStyle='#211b1b';ctx.fillRect(-5,-13,2,2);ctx.fillRect(4,-13,2,2);
- ctx.fillStyle='#c4a56e';ctx.fillRect(8,-3,4,17);ctx.fillStyle='#e4d6b4';ctx.fillRect(9,-10,3,12);
- }else{
- ctx.fillStyle=color;ctx.fillRect(-11,-12,22,22);ctx.fillStyle='#24302a';ctx.fillRect(-7,-18,14,8);ctx.fillStyle='#ff514b';ctx.fillRect(-6,-13,3,3);ctx.fillRect(3,-13,3,3);
- }
- if(label){ctx.font='10px Arial';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(label,0,-27)}
- if(health!==undefined){ctx.fillStyle='#321c1c';ctx.fillRect(-13,-23,26,4);ctx.fillStyle='#d34b47';ctx.fillRect(-13,-23,26*clamp(health,0,1),4)}
+ if(type==='elder'){rect(5,18,22,6,'#49372a');rect(8,7,16,16,'#b78d62');rect(7,1,18,10,'#d6c5a4');rect(10,11,3,3,'#30251f');rect(19,11,3,3,'#30251f');rect(10,24,5,9,'#574c3d');rect(19,24,5,9,'#574c3d');rect(6,2,20,4,'#887e68');}
+ else if(type==='enemy'){rect(5,18,23,7,'#47382b');rect(7,8,19,17,'#568b55');rect(9,2,15,13,'#72a66b');rect(10,10,3,3,'#d84b39');rect(20,10,3,3,'#d84b39');rect(3,22,7,10,'#4a5a3b');rect(23,22,7,10,'#4a5a3b');}
+ else {rect(4,23,25,5,'#382d2b');let coat=['#315b91','#704c8b','#46764e','#8b4938'][player.look];rect(8,12,17,14,coat);rect(9,6,15,11,'#e0b58c');rect(8,2,16,8,player.look===1?'#a65a39':'#62442e');rect(10,10,3,2,'#302820');rect(19,10,3,2,'#302820');rect(10,26,5,8,'#554238');rect(19,26,5,8,'#554238');rect(4,14,5,10,'#d9b38b');rect(24,14,5,10,'#d9b38b');if(player.cls==='Vampiro'){rect(8,10,3,2,'#b92e42');rect(19,10,3,2,'#b92e42')}if(player.attack>0){rect(29,13,16,3,'#d7dbe0');rect(31,11,3,7,'#b18b50')}}
  ctx.restore();
 }
-function draw(){
- if(!started){requestAnimationFrame(draw);return}
- const camX=clamp(player.x-canvas.width/2,0,world.w-canvas.width),camY=clamp(player.y-canvas.height/2,0,world.h-canvas.height);
- drawWorld(camX,camY);
- if(night){ctx.fillStyle='#08152c88';ctx.fillRect(0,0,canvas.width,canvas.height);let grd=ctx.createRadialGradient(player.x-camX,player.y-camY,30,player.x-camX,player.y-camY,210);grd.addColorStop(0,'#ffe2a022');grd.addColorStop(1,'#000b');ctx.fillStyle=grd;ctx.fillRect(0,0,canvas.width,canvas.height)}
- // villagers
- drawActor(590-camX,310-camY,'enemy','#b69a72','Mercador');
- drawActor(1110-camX,345-camY,'enemy','#7a9b80','Guarda');
- enemies.forEach(e=>drawActor(e.x-camX,e.y-camY,'enemy',e.color,e.boss?'CHEFÃO':null,e.hp/e.maxHp));
- drops.forEach(d=>{ctx.font='18px serif';ctx.fillText(d.icon,d.x-camX-8,d.y-camY+6);});
- particles.forEach(p=>{ctx.fillStyle=p.color;ctx.fillRect(p.x-camX,p.y-camY,4,4)});
- drawActor(player.x-camX,player.y-camY,'player',player.color,player.name);
- // interaction hint
- ctx.font='11px Arial';ctx.fillStyle='#f5d994';ctx.fillText('VILA DO CARVALHO',canvas.width/2-55,24);
- requestAnimationFrame(draw);
+function drawEnemies(){enemies.forEach(e=>{sprite(e.x-camX,e.y-camY,'enemy');rect(e.x-camX+4,e.y-camY-5,27,3,'#381f20');rect(e.x-camX+4,e.y-camY-5,27*e.hp/e.max,3,'#d64d45')})}
+function render(){
+ ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,W/scale,H/scale);
+ camX=Math.max(0,Math.min(worldW*32-W/scale,player.x-W/scale/2));camY=Math.max(0,Math.min(worldH*32-H/scale,player.y-H/scale/2));
+ drawWorld();drawEnemies();sprite(player.x-camX,player.y-camY,'player');
+ if(night){rect(0,0,W/scale,H/scale,'rgba(8,14,39,.48)');let g=ctx.createRadialGradient((player.x-camX),player.y-camY,45,(player.x-camX),player.y-camY,270);g.addColorStop(0,'rgba(255,218,137,.12)');g.addColorStop(1,'rgba(4,8,24,.35)');ctx.fillStyle=g;ctx.fillRect(0,0,W/scale,H/scale)}
+ requestAnimationFrame(render)
 }
-function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.opacity=1;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.opacity=0,1900)}
-function log(msg){logLines.unshift(msg);logLines=logLines.slice(0,7);document.getElementById('log').innerHTML=logLines.join('<br>')}
-function startGame(){
- if(!selected)return;
- const c=classes[selected];player.name=document.getElementById('heroName').value.trim()||'Viajante';player.cls=c.name;player.color=document.getElementById('outfit').value;player.hp=player.maxHp=c.hp;player.mp=player.maxMp=c.mp;player.damage=c.damage;player.speed=c.speed;player.gold=c.name==='Humano'?40:25;player.weapon.damage=c.damage;player.weapon.name=c.name==='Fera'?'Garras de Caçador':c.name==='Demônio'?'Lâmina Infernal':'Espada de Aprendiz';
- document.getElementById('creation').classList.add('hidden');document.getElementById('pname').textContent=player.name;document.getElementById('pclass').textContent=c.icon+' '+c.name+' · classe permanente';document.getElementById('face').textContent=c.icon;started=true;log('Você escolheu a classe '+c.name+'. Sua jornada começa!');log('Missão recebida: derrote 5 criaturas da mata.');updateUI();last=performance.now();requestAnimationFrame(loop);
-}
-function updateUI(){
- document.getElementById('hpfill').style.width=(player.hp/player.maxHp*100)+'%';document.getElementById('hptext').textContent=Math.ceil(player.hp)+' / '+player.maxHp+' PV';
- document.getElementById('mpfill').style.width=(player.mp/player.maxMp*100)+'%';document.getElementById('mptext').textContent=Math.ceil(player.mp)+' / '+player.maxMp+' PM';
- document.getElementById('level').textContent='NÍVEL '+player.level;document.getElementById('gold').textContent='◈ '+player.gold;document.getElementById('exp').textContent=player.exp+' / '+(player.level*50);
- document.getElementById('clock').textContent=night?'☾ NOITE':'☀ DIA';
- document.getElementById('weapon').innerHTML='Arma: <strong>'+player.weapon.name+'</strong><br>Raridade: <span class="rarity-'+player.weapon.tier+'">'+player.weapon.rarity+'</span><br>Dano: '+player.weapon.damage;
- renderInventory();
-}
-let bag=[{name:'Poção de vida',icon:'🧪',qty:2},{name:'Madeira',icon:'🪵',qty:3},{name:'Moeda antiga',icon:'🪙',qty:1}];
-function renderInventory(){let el=document.getElementById('inventory');el.innerHTML='';for(let i=0;i<8;i++){let item=bag[i];let d=document.createElement('div');d.className='slot';d.innerHTML=item?item.icon+'<small>'+item.qty+'</small>':'<small>—</small>';el.appendChild(d)}}
-function openInventory(){document.getElementById('inventoryModal').classList.remove('hidden');document.getElementById('bagItems').innerHTML=bag.map(i=>'<div class="panel">'+i.icon+' <b>'+i.name+'</b> <span style="float:right">x'+i.qty+'</span></div>').join('')||'Mochila vazia'}
-function closeInventory(){document.getElementById('inventoryModal').classList.add('hidden')}
-function saveGame(){let data={player,bag,kills,dayTime};localStorage.setItem('eldoriaSave',JSON.stringify(data));toast('Jornada salva neste dispositivo!')}
-function drinkPotion(){if(player.hp>=player.maxHp){toast('Sua vida já está cheia.');return}let item=bag.find(i=>i.name==='Poção de vida'&&i.qty>0);if(!item){toast('Você não tem poções.');return}item.qty--;player.hp=Math.min(player.maxHp,player.hp+45);log('Você usou uma poção de vida.');updateUI()}
-function attack(){
- if(!started)return;
- if(player.mp<4){toast('Mana insuficiente!');return}
- player.mp-=4;
- let target=enemies.filter(e=>Math.hypot(e.x-player.x,e.y-player.y)<58).sort((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y))[0];
- particles.push({x:player.x+rand(-12,12),y:player.y-10,color:'#f4d78b',life:.25});
- if(target){let dmg=player.damage+Math.floor(Math.random()*5);target.hp-=dmg;log('Você acertou '+(target.boss?'o Chefão':'uma criatura')+' causando '+dmg+' de dano.');if(target.hp<=0)defeat(target)}
- else toast('Nenhum inimigo ao alcance.');
- updateUI();
-}
-function defeat(e){enemies=enemies.filter(x=>x!==e);kills++;let xp=e.boss?100:12;player.exp+=xp;player.gold+=e.boss?100:5;log('Inimigo derrotado! +'+xp+' EXP e moedas.');if(player.cls==='Vampiro')player.hp=Math.min(player.maxHp,player.hp+8);
- if(Math.random()<.35||e.boss){let weaps=[{name:'Machado de Bétula',icon:'🪓',damage:18,rarity:'Incomum',tier:'uncommon'},{name:'Katana do Vento',icon:'🗡️',damage:24,rarity:'Rara',tier:'rare'},{name:'Foice Espectral',icon:'🔱',damage:31,rarity:'Épica',tier:'epic'},{name:'Lança do Sol Antigo',icon:'⚔️',damage:39,rarity:'Lendária',tier:'legendary'}];let w=e.boss?weaps[3]:weaps[Math.floor(Math.random()*3)];drops.push({x:e.x,y:e.y,icon:w.icon,item:w});log('Um item caiu: '+w.name+'!')}
- if(player.exp>=player.level*50){player.exp-=player.level*50;player.level++;player.maxHp+=12;player.hp=player.maxHp;player.damage+=3;log('SUBIU DE NÍVEL! Você alcançou o nível '+player.level+'.')}
- if(kills>=5&&!boss){document.getElementById('objective').textContent='Missão concluída: A ameaça da mata';log('Missão concluída! Um rugido ecoa na floresta...');spawnBoss()}
- updateUI();
-}
-function spawnBoss(){boss={x:player.x+170,y:player.y-100,hp:180,maxHp:180,color:'#7650a3',boss:true};enemies.push(boss);toast('CHEFÃO: Guardião Corrompido!');log('O Guardião Corrompido apareceu! Prepare-se!')}
-function spawnEnemy(){let a=rand(0,Math.PI*2),dist=rand(180,300);let x=clamp(player.x+Math.cos(a)*dist,40,world.w-40),y=clamp(player.y+Math.sin(a)*dist,40,world.h-40);enemies.push({x,y,hp:night?42:28,maxHp:night?42:28,speed:night?40:28,color:night?'#9b4e58':'#668b50',boss:false})}
-function loop(now){if(!started)return;let dt=Math.min(.04,(now-last)/1000);last=now;
- let dx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),dy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);let len=Math.hypot(dx,dy)||1;
- player.x=clamp(player.x+dx/len*player.speed*dt,30,world.w-30);player.y=clamp(player.y+dy/len*player.speed*dt,30,world.h-30);
- dayTime+=dt;let newNight=(Math.floor(dayTime/45)%2)===1;if(newNight!==night){night=newNight;log(night?'A noite caiu. Monstros mais perigosos estão surgindo!':'O sol nasceu. A floresta está mais tranquila.');toast(night?'A NOITE CHEGOU...':'O DIA NASCEU');updateUI()}
- spawnTimer+=dt;if(spawnTimer>(night?3.5:7)&&enemies.length<8){spawnTimer=0;spawnEnemy()}
- enemies.forEach(e=>{let d=Math.hypot(player.x-e.x,player.y-e.y);if(d>1){e.x+=(player.x-e.x)/d*e.speed*dt;e.y+=(player.y-e.y)/d*e.speed*dt}if(d<23){e.cool=(e.cool||0)-dt;if(e.cool<=0){player.hp-=e.boss?13:night?9:5;e.cool=1.2;if(player.hp<=0){player.hp=player.maxHp;player.x=800;player.y=500;player.gold=Math.max(0,player.gold-10);log('Você foi derrotado e retornou à vila. Perdeu 10 moedas.')}updateUI()}}});
- drops=drops.filter(d=>{if(Math.hypot(player.x-d.x,player.y-d.y)<25){let w=d.item;if(w.damage>player.weapon.damage){player.weapon=w;player.damage=Math.max(player.damage,w.damage);toast('Equipado: '+w.name+' ('+w.rarity+')');log('Nova arma equipada: '+w.name)}else{player.gold+=12;toast('Você encontrou 12 moedas.')}updateUI();return false}return true});
- particles=particles.filter(p=>{p.life-=dt;return p.life>0});
- requestAnimationFrame(loop);
-}
-document.addEventListener('keydown',e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=true;if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault();if(e.key===' ')attack();if(k==='i')openInventory();if(k==='Escape')closeInventory()});
-document.addEventListener('keyup',e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false});
-document.querySelectorAll('[data-move]').forEach(b=>{let k={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'}[b.dataset.move];b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
-document.getElementById('classgrid').innerHTML=classes.map((c,i)=>'<div class="classcard" data-class="'+i+'"><span class="emoji">'+c.icon+'</span><b>'+c.name+'</b><small>PV '+c.hp+' · PM '+c.mp+'</small></div>').join('');
-document.querySelectorAll('.classcard').forEach(el=>el.onclick=()=>{selected=+el.dataset.class;document.querySelectorAll('.classcard').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');let c=classes[selected];document.getElementById('classdesc').textContent=c.desc;document.getElementById('start').disabled=false});
-draw();
+function spawn(){for(let i=0;i<8;i++){let x=(12+Math.random()*45)*32,y=(10+Math.random()*34)*32;enemies.push({x,y,hp:28,max:28,alive:true})}}
+function updateHUD(){document.getElementById('hptext').textContent=player.hp+' / 100';document.getElementById('mptext').textContent=player.mp+' / 80';document.getElementById('hpbar').style.width=player.hp+'%';document.getElementById('mpbar').style.width=(player.mp/80*100)+'%';document.getElementById('coins').textContent=coins;document.getElementById('level').textContent='Nv. '+player.level}
+function attack(){player.attack=8;let target=enemies.find(e=>Math.hypot(e.x-player.x,e.y-player.y)<65);if(target){target.hp-=12;if(target.hp<=0){enemies=enemies.filter(e=>e!==target);kills++;coins+=6;inventory.push({name:'Fragmento de Monstro',type:'Material',rarity:'Incomum',icon:'✦',power:0});notice('Monstro derrotado! +6 moedas');document.getElementById('questText').textContent='Derrote criaturas: '+kills+'/3';if(kills>=3){player.level++;notice('Nível aumentado! Nv. '+player.level)}}else notice('Golpe acertou!')}else notice('Nenhum inimigo ao alcance')}
+function interact(){let d=Math.hypot(player.x-31*32,player.y-29*32);if(d<95){notice('Ancião: “A noite desperta coisas antigas. Prepare sua lâmina!”');document.getElementById('questText').textContent='Primeiro desafio: derrote 3 monstros.'}else notice('Não há ninguém por perto.')}
+function move(){let dx=0,dy=0;if(keys.w||keys.ArrowUp)dy--;if(keys.s||keys.ArrowDown)dy++;if(keys.a||keys.ArrowLeft)dx--;if(keys.d||keys.ArrowRight)dx++;if(dx||dy){let l=Math.hypot(dx,dy);player.x+=dx/l*2.5;player.y+=dy/l*2.5;player.dir=dx?dx:player.dir}}
+addEventListener('keydown',e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=true;if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault();if(e.repeat)return;if(k===' '&&started)attack();if(k==='e'&&started)interact();if(k==='i'&&started)openInventory();if(k==='c'&&started)openCharacter()});
+addEventListener('keyup',e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=false});
+function openInventory(){let el=document.getElementById('items');el.innerHTML='';inventory.forEach(it=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<span class="emoji">${it.icon}</span><b style="color:${rarityColors[it.rarity]}">${it.name}</b><small>${it.type} · ${it.rarity}${it.power?' · Poder '+it.power:''}</small>`;el.appendChild(d)});panel('inventory')}
+function openCharacter(){document.getElementById('charInfo').innerHTML=`<p><b>Nome:</b> ${player.name}<br><b>Classe:</b> ${player.cls}<br><b>Nível:</b> ${player.level}<br><b>Vida:</b> ${player.hp}/100<br><b>Energia:</b> ${player.mp}/80<br><b>Arma:</b> Espada de Ferro</p>`;panel('character')}
+classes.forEach((c,i)=>{let d=document.createElement('button');d.type='button';d.className='card';d.innerHTML=`<span class="emoji">${c[1]}</span><b>${c[0]}</b><small>${c[2]}</small>`;d.onclick=()=>{document.querySelectorAll('#classes .card').forEach(x=>x.classList.remove('selected'));d.classList.add('selected');player.cls=c[0]};document.getElementById('classes').appendChild(d)});
+document.getElementById('startBtn').onclick=()=>{if(!player.cls){notice('Escolha uma classe antes de começar.');return}player.name=document.getElementById('nameInput').value.trim()||'Aventureiro';player.look=+document.getElementById('look').value;document.getElementById('playerName').textContent=player.name.toUpperCase();closePanels();started=true;spawn();notice('Bem-vindo a Eterna, '+player.name+'!')};
+document.getElementById('creation').style.display='flex';
+setInterval(()=>{if(!started)return;minutes+=2;if(minutes>=1440)minutes=0;let hour=Math.floor(minutes/60),min=minutes%60;night=hour>=19||hour<6;document.getElementById('timeText').textContent=(night?'☾ Noite':'☀ Dia')+' — '+String(hour).padStart(2,'0')+':'+String(min).padStart(2,'0');if(night&&enemies.length<12&&Math.random()<.18){enemies.push({x:player.x+(Math.random()-.5)*500,y:player.y+(Math.random()-.5)*400,hp:28,max:28})}},1000);
+setInterval(()=>{if(started){move();if(player.attack>0)player.attack--}},16);
+render();updateHUD();setInterval(updateHUD,300);
+})();
 </script>
-</body>
-  </html>
+</body></html>
