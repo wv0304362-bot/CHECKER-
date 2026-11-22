@@ -1,140 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>ETERNA — RPG de Mundo Aberto</title>
-<style>
-:root{--gold:#e9c77a;--panel:#171b20;--panel2:#222a2e;--line:#88704b;--text:#f4e9d2}
-*{box-sizing:border-box}body{margin:0;background:#101513;color:var(--text);font-family:Georgia,serif;overflow:hidden}
-#game{display:block;width:100vw;height:100vh;image-rendering:pixelated;background:#263b2b}
-.hud{position:fixed;inset:0;pointer-events:none}
-.brand{position:absolute;top:14px;left:16px;padding:9px 14px;background:#111a18df;border:1px solid #9d8354;border-radius:5px;box-shadow:0 3px 0 #080b09}
-.brand b{font-size:19px;letter-spacing:4px;color:#f0d18d}.brand small{display:block;color:#b8ad92;font:10px Arial;letter-spacing:2px;margin-top:3px}
-.stats{position:absolute;top:15px;right:16px;width:205px;background:#111a18df;border:1px solid #8b744e;padding:10px;border-radius:5px;font:11px Arial}
-.statline{display:flex;justify-content:space-between;margin-bottom:5px}.bar{height:9px;background:#342d2b;border:1px solid #65533e;margin-bottom:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#a72f35,#e45b4d);width:100%}.mana i{background:linear-gradient(90deg,#315eae,#6bb6ed);width:80%}
-.quest{position:absolute;top:125px;right:16px;width:205px;background:#111a18d9;border:1px solid #786341;padding:10px;border-radius:5px;font:12px Arial}
-.quest strong{color:var(--gold);display:block;margin-bottom:7px;letter-spacing:1px}.quest span{color:#c9c1aa;line-height:1.7}
-.bottom{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:end}
-.slot{width:48px;height:49px;background:#12191be8;border:1px solid #8a7758;border-radius:5px;box-shadow:0 3px 0 #080b09;display:grid;place-items:center;position:relative;font:22px Arial}
-.slot small{position:absolute;bottom:2px;right:4px;font:9px Arial;color:#e7d4a5}.slot.active{border:2px solid #e7c879;box-shadow:0 0 12px #e4b95c66}
-.help{position:absolute;bottom:78px;left:50%;transform:translateX(-50%);font:11px Arial;color:#e9dfc6;background:#101714c9;padding:7px 12px;border:1px solid #6c6248;border-radius:4px;white-space:nowrap}
-.interact{position:absolute;bottom:18px;left:17px;background:#111a18df;border:1px solid #8b744e;padding:9px 12px;border-radius:5px;font:11px Arial;color:#d8c9a7}
-.panel{position:fixed;inset:0;background:#050907bd;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
-.window{width:min(760px,100%);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#27302c,#141a19);border:2px solid #9d8050;box-shadow:0 0 0 4px #090d0c,0 18px 70px #000;padding:20px;border-radius:7px}
-h1,h2{margin:0 0 10px;color:#f0d18d;letter-spacing:2px}p{color:#c9c1ad;font:13px/1.5 Arial}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}
-.card{background:#202925;border:1px solid #62583f;padding:12px;border-radius:5px;cursor:pointer;text-align:left;color:#eee3cc;min-height:100px}
-.card:hover,.card.selected{border-color:#f0cf7d;background:#30372d;box-shadow:inset 0 0 0 1px #f0cf7d55}
-.card .emoji{font-size:26px;display:block;margin-bottom:7px}.card b{display:block;color:#f1d18b;margin-bottom:4px}.card small{font:11px Arial;color:#c4baa2}
-button{background:linear-gradient(#9b7842,#604728);border:1px solid #e0bd77;color:#fff1d2;padding:10px 18px;font:bold 12px Arial;letter-spacing:1px;border-radius:4px;cursor:pointer;margin-top:14px}
-button.secondary{background:#28312d;border-color:#80704f}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-input{background:#101714;color:#fff0d3;border:1px solid #81704d;padding:10px;border-radius:4px}
-#notice{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#121a17ed;border:1px solid #e4c47c;padding:12px 20px;border-radius:5px;display:none;z-index:9;font:13px Arial;box-shadow:0 8px 30px #000}
-@media(max-width:600px){.brand{top:8px;left:8px}.brand b{font-size:14px}.stats{top:8px;right:8px;width:150px;padding:7px}.quest{top:105px;right:8px;width:150px;font-size:10px}.slot{width:39px;height:42px;font-size:18px}.help{bottom:67px;font-size:9px}.interact{display:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#111a18">
+  <meta name="description" content="ETERNA RPG — um mundo aberto de fantasia em pixel art.">
+  <title>ETERNA RPG — Mundo Aberto</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="game"></canvas>
-<div class="hud">
- <div class="brand"><b>ETERNA</b><small>CRÔNICAS DO VÉU</small></div>
- <div class="stats"><div class="statline"><b id="playerName">AVENTUREIRO</b><span id="level">Nv. 1</span></div><div class="bar"><i id="hpbar"></i></div><div class="statline"><span>VIDA</span><span id="hptext">100 / 100</span></div><div class="bar mana"><i id="mpbar"></i></div><div class="statline"><span>ENERGIA</span><span id="mptext">80 / 80</span></div><div class="statline"><span>MOEDAS</span><b id="coins">25</b></div></div>
- <div class="quest"><strong>✦ JORNADA INICIAL</strong><span id="questText">Explore a vila e fale com o Ancião.</span><br><span id="timeText">☀ Dia — 08:00</span></div>
- <div class="interact">WASD / Setas: mover　 E: interagir　 Espaço: atacar</div>
- <div class="help">WASD mover · Espaço atacar · E interagir · I inventário · C personagem</div>
- <div class="bottom"><div class="slot active">⚔<small>1</small></div><div class="slot">🧪<small>2</small></div><div class="slot">🏹<small>3</small></div><div class="slot">✨<small>4</small></div><div class="slot">🛡<small>5</small></div></div>
-</div>
-<div class="panel" id="creation"><div class="window">
-<h1>CRIE SEU HERÓI</h1><p>Escolha seu nome, aparência e uma única linhagem. Sua classe é permanente nesta jornada.</p>
-<div class="row"><label>Nome do personagem <input id="nameInput" maxlength="16" value="Aventureiro"></label><label>Visual <select id="look"><option value="0">Cavaleiro viajante</option><option value="1">Exploradora arcana</option><option value="2">Caçador da floresta</option><option value="3">Mercenário errante</option></select></label></div>
-<h2 style="margin-top:18px">ESCOLHA SUA CLASSE</h2><div class="grid" id="classes"></div><div class="row"><button id="startBtn">COMEÇAR A JORNADA</button></div>
-</div></div>
-<div class="panel" id="inventory"><div class="window"><h1>MOCHILA & EQUIPAMENTO</h1><p>Equipamentos encontrados durante a exploração. Selecione um item para ver seus detalhes.</p><div class="grid" id="items"></div><button class="secondary" onclick="closePanels()">FECHAR (I)</button></div></div>
-<div class="panel" id="character"><div class="window"><h1>PERSONAGEM</h1><div id="charInfo"></div><button class="secondary" onclick="closePanels()">FECHAR (C)</button></div></div>
-<div id="notice"></div>
-<script>
-(()=> {
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
-ctx.imageSmoothingEnabled=false;
-let W=960,H=600,scale=1,camX=0,camY=0,started=false,night=false,minutes=480,coins=25,kills=0;
-const tile=32,worldW=70,worldH=55;
-let player={x:35*tile,y:31*tile,hp:100,mp:80,level:1,name:'Aventureiro',cls:null,look:0,dir:0,attack:0};
-let keys={},enemies=[],drops=[],inventory=[{name:'Espada de Ferro',type:'Arma',rarity:'Comum',icon:'⚔',power:8},{name:'Poção Menor',type:'Consumível',rarity:'Comum',icon:'🧪',power:30},{name:'Arco de Freixo',type:'Arma',rarity:'Incomum',icon:'🏹',power:6}];
-const classes=[
- ['Vampiro','🧛','Sangue, agilidade e recuperação noturna.'],
- ['Humano','🧑','Versátil, adaptável e habilidoso com equipamentos.'],
- ['Fera','🐺','Força brutal, sentidos aguçados e transformação.'],
- ['Demônio','😈','Chamas arcanas e poder destrutivo.'],
- ['Elfo','🧝','Precisão, natureza e magia ancestral.'],
- ['Mago','🧙','Domínio de elementos e feitiços.'],
- ['Guerreiro','⚔️','Defesa elevada e combate corpo a corpo.']
-];
-const rarityColors={Comum:'#c6c6c6',Incomum:'#5ed078',Rara:'#58a4ff',Épica:'#c47aff',Lendária:'#ffc04c',Mítica:'#ff6868',Divina:'#f2ddff'};
-function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;scale=Math.min(W/960,H/600)}
-addEventListener('resize',resize);resize();
-function panel(id){document.getElementById(id).style.display='flex'}
-window.closePanels=()=>document.querySelectorAll('.panel').forEach(x=>x.style.display='none');
-function notice(t){let n=document.getElementById('notice');n.textContent=t;n.style.display='block';clearTimeout(notice.t);notice.t=setTimeout(()=>n.style.display='none',1800)}
-function hash(x,y){let n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)}
-function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
-function tileDraw(x,y,tx,ty){
- let h=hash(tx,ty),base=h>.72?'#817d58':h>.35?'#777552':'#706f4c';
- if(tx<13||tx>57||ty<8||ty>47)base=h>.2?'#315638':'#284b31';
- rect(x,y,32,32,base);
- if(base[1]==='7'){rect(x+2,y+3,27,1,'#a09a6d');rect(x+3,y+5,1,22,'#5c5b40');if(h>.5)rect(x+20,y+18,4,2,'#55543d')}
- else {rect(x+4,y+5,2,2,'#477441');rect(x+22,y+20,3,2,'#1f442b')}
- if(h>.94){rect(x+7,y+8,3,3,'#c0a15c');rect(x+19,y+23,2,2,'#d3bd76')}
-}
-function drawTree(x,y){rect(x+9,y+19,15,22,'#68432b');rect(x+2,y+5,30,23,'#1d4c2d');rect(x-3,y+11,25,20,'#28643a');rect(x+13,y,25,26,'#347542');rect(x+5,y+10,6,5,'#5d9850');rect(x+25,y+7,5,4,'#6b9b4d');}
-function drawHouse(x,y,w=120,h=95,roof='#873e32'){rect(x+8,y+30,w-16,h-25,'#a66d3e');rect(x+14,y+36,w-28,h-35,'#d19a56');rect(x,y+22,w,15,roof);rect(x+9,y+3,w-18,25,roof);rect(x+w/2-10,y+h-35,20,35,'#573b2b');rect(x+20,y+48,17,17,'#8bd0cf');rect(x+w-38,y+48,17,17,'#8bd0cf');rect(x+22,y+50,13,13,'#4d8491');rect(x+w-36,y+50,13,13,'#4d8491');}
-function drawWorld(){
- let sx=Math.floor(camX/tile),sy=Math.floor(camY/tile),ex=sx+Math.ceil(W/scale/tile)+2,ey=sy+Math.ceil(H/scale/tile)+2;
- for(let y=sy;y<ey;y++)for(let x=sx;x<ex;x++){let px=x*tile-camX,py=y*tile-camY;tileDraw(px,py,x,y)}
- // paths and central village plaza
- for(let y=25;y<37;y++)for(let x=25;x<46;x++){let px=x*tile-camX,py=y*tile-camY;rect(px,py,32,32,(x+y)%3?'#9a8b62':'#a5966d');rect(px+2,py+2,27,1,'#c2b184');rect(px+2,py+4,1,24,'#756b50')}
- // paths crossing village
- for(let y=0;y<worldH;y++)for(let x=33;x<37;x++){let px=x*tile-camX,py=y*tile-camY;rect(px,py,32,32,'#95865e');rect(px+2,py+2,27,1,'#b5a477')}
- for(let x=0;x<worldW;x++)for(let y=29;y<32;y++){let px=x*tile-camX,py=y*tile-camY;rect(px,py,32,32,'#95865e')}
- // village houses
- [[24,19,120,95],[43,18,125,100],[20,39,130,90],[45,39,125,90],[31,9,145,105]].forEach((a,i)=>drawHouse(a[0]*32-camX,a[1]*32-camY,a[2],a[3],i%2?'#765044':'#8b4034'));
- // trees and rocks
- for(let y=4;y<49;y++)for(let x=4;x<65;x++){let h=hash(x*3,y*5);if(h>.965&&!(x>20&&x<49&&y>17&&y<43)){drawTree(x*32-camX,y*32-camY)}}
- // plaza fountain
- let fx=35*32-camX,fy=29*32-camY;rect(fx-22,fy-8,44,38,'#786e59');rect(fx-17,fy-13,34,34,'#b7aa82');rect(fx-12,fy-8,24,23,'#4d8c9b');rect(fx-3,fy-17,6,12,'#d5c18a');rect(fx-2,fy-23,4,7,'#f6d16c');
- // elder npc
- sprite(31*32-camX,29*32-camY,'elder');
-}
-function sprite(x,y,type){
- // polished readable 16-bit-style mini character, drawn at native pixel clusters
- ctx.save();ctx.translate(Math.round(x),Math.round(y));
- if(type==='elder'){rect(5,18,22,6,'#49372a');rect(8,7,16,16,'#b78d62');rect(7,1,18,10,'#d6c5a4');rect(10,11,3,3,'#30251f');rect(19,11,3,3,'#30251f');rect(10,24,5,9,'#574c3d');rect(19,24,5,9,'#574c3d');rect(6,2,20,4,'#887e68');}
- else if(type==='enemy'){rect(5,18,23,7,'#47382b');rect(7,8,19,17,'#568b55');rect(9,2,15,13,'#72a66b');rect(10,10,3,3,'#d84b39');rect(20,10,3,3,'#d84b39');rect(3,22,7,10,'#4a5a3b');rect(23,22,7,10,'#4a5a3b');}
- else {rect(4,23,25,5,'#382d2b');let coat=['#315b91','#704c8b','#46764e','#8b4938'][player.look];rect(8,12,17,14,coat);rect(9,6,15,11,'#e0b58c');rect(8,2,16,8,player.look===1?'#a65a39':'#62442e');rect(10,10,3,2,'#302820');rect(19,10,3,2,'#302820');rect(10,26,5,8,'#554238');rect(19,26,5,8,'#554238');rect(4,14,5,10,'#d9b38b');rect(24,14,5,10,'#d9b38b');if(player.cls==='Vampiro'){rect(8,10,3,2,'#b92e42');rect(19,10,3,2,'#b92e42')}if(player.attack>0){rect(29,13,16,3,'#d7dbe0');rect(31,11,3,7,'#b18b50')}}
- ctx.restore();
-}
-function drawEnemies(){enemies.forEach(e=>{sprite(e.x-camX,e.y-camY,'enemy');rect(e.x-camX+4,e.y-camY-5,27,3,'#381f20');rect(e.x-camX+4,e.y-camY-5,27*e.hp/e.max,3,'#d64d45')})}
-function render(){
- ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,W/scale,H/scale);
- camX=Math.max(0,Math.min(worldW*32-W/scale,player.x-W/scale/2));camY=Math.max(0,Math.min(worldH*32-H/scale,player.y-H/scale/2));
- drawWorld();drawEnemies();sprite(player.x-camX,player.y-camY,'player');
- if(night){rect(0,0,W/scale,H/scale,'rgba(8,14,39,.48)');let g=ctx.createRadialGradient((player.x-camX),player.y-camY,45,(player.x-camX),player.y-camY,270);g.addColorStop(0,'rgba(255,218,137,.12)');g.addColorStop(1,'rgba(4,8,24,.35)');ctx.fillStyle=g;ctx.fillRect(0,0,W/scale,H/scale)}
- requestAnimationFrame(render)
-}
-function spawn(){for(let i=0;i<8;i++){let x=(12+Math.random()*45)*32,y=(10+Math.random()*34)*32;enemies.push({x,y,hp:28,max:28,alive:true})}}
-function updateHUD(){document.getElementById('hptext').textContent=player.hp+' / 100';document.getElementById('mptext').textContent=player.mp+' / 80';document.getElementById('hpbar').style.width=player.hp+'%';document.getElementById('mpbar').style.width=(player.mp/80*100)+'%';document.getElementById('coins').textContent=coins;document.getElementById('level').textContent='Nv. '+player.level}
-function attack(){player.attack=8;let target=enemies.find(e=>Math.hypot(e.x-player.x,e.y-player.y)<65);if(target){target.hp-=12;if(target.hp<=0){enemies=enemies.filter(e=>e!==target);kills++;coins+=6;inventory.push({name:'Fragmento de Monstro',type:'Material',rarity:'Incomum',icon:'✦',power:0});notice('Monstro derrotado! +6 moedas');document.getElementById('questText').textContent='Derrote criaturas: '+kills+'/3';if(kills>=3){player.level++;notice('Nível aumentado! Nv. '+player.level)}}else notice('Golpe acertou!')}else notice('Nenhum inimigo ao alcance')}
-function interact(){let d=Math.hypot(player.x-31*32,player.y-29*32);if(d<95){notice('Ancião: “A noite desperta coisas antigas. Prepare sua lâmina!”');document.getElementById('questText').textContent='Primeiro desafio: derrote 3 monstros.'}else notice('Não há ninguém por perto.')}
-function move(){let dx=0,dy=0;if(keys.w||keys.ArrowUp)dy--;if(keys.s||keys.ArrowDown)dy++;if(keys.a||keys.ArrowLeft)dx--;if(keys.d||keys.ArrowRight)dx++;if(dx||dy){let l=Math.hypot(dx,dy);player.x+=dx/l*2.5;player.y+=dy/l*2.5;player.dir=dx?dx:player.dir}}
-addEventListener('keydown',e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=true;if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault();if(e.repeat)return;if(k===' '&&started)attack();if(k==='e'&&started)interact();if(k==='i'&&started)openInventory();if(k==='c'&&started)openCharacter()});
-addEventListener('keyup',e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=false});
-function openInventory(){let el=document.getElementById('items');el.innerHTML='';inventory.forEach(it=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<span class="emoji">${it.icon}</span><b style="color:${rarityColors[it.rarity]}">${it.name}</b><small>${it.type} · ${it.rarity}${it.power?' · Poder '+it.power:''}</small>`;el.appendChild(d)});panel('inventory')}
-function openCharacter(){document.getElementById('charInfo').innerHTML=`<p><b>Nome:</b> ${player.name}<br><b>Classe:</b> ${player.cls}<br><b>Nível:</b> ${player.level}<br><b>Vida:</b> ${player.hp}/100<br><b>Energia:</b> ${player.mp}/80<br><b>Arma:</b> Espada de Ferro</p>`;panel('character')}
-classes.forEach((c,i)=>{let d=document.createElement('button');d.type='button';d.className='card';d.innerHTML=`<span class="emoji">${c[1]}</span><b>${c[0]}</b><small>${c[2]}</small>`;d.onclick=()=>{document.querySelectorAll('#classes .card').forEach(x=>x.classList.remove('selected'));d.classList.add('selected');player.cls=c[0]};document.getElementById('classes').appendChild(d)});
-document.getElementById('startBtn').onclick=()=>{if(!player.cls){notice('Escolha uma classe antes de começar.');return}player.name=document.getElementById('nameInput').value.trim()||'Aventureiro';player.look=+document.getElementById('look').value;document.getElementById('playerName').textContent=player.name.toUpperCase();closePanels();started=true;spawn();notice('Bem-vindo a Eterna, '+player.name+'!')};
-document.getElementById('creation').style.display='flex';
-setInterval(()=>{if(!started)return;minutes+=2;if(minutes>=1440)minutes=0;let hour=Math.floor(minutes/60),min=minutes%60;night=hour>=19||hour<6;document.getElementById('timeText').textContent=(night?'☾ Noite':'☀ Dia')+' — '+String(hour).padStart(2,'0')+':'+String(min).padStart(2,'0');if(night&&enemies.length<12&&Math.random()<.18){enemies.push({x:player.x+(Math.random()-.5)*500,y:player.y+(Math.random()-.5)*400,hp:28,max:28})}},1000);
-setInterval(()=>{if(started){move();if(player.attack>0)player.attack--}},16);
-render();updateHUD();setInterval(updateHUD,300);
-})();
-</script>
-</body></html>
+  <main id="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><strong>ETERNA</strong><small>CHRONICLES OF THE VEIL</small></div></div>
+      <div class="top-meta"><span class="online-dot"></span><span>AVENTURA OFFLINE</span><span class="separator">|</span><span id="clock-label">DIA 1 · 08:00</span></div>
+      <button id="pause-btn" class="icon-btn" aria-label="Pausar">Ⅱ</button>
+    </header>
+
+    <section id="viewport-wrap">
+      <canvas id="game" width="960" height="600" aria-label="Mundo de ETERNA"></canvas>
+      <div class="hud">
+        <div class="player-card">
+          <div class="avatar" id="hud-avatar">✦</div>
+          <div class="player-info">
+            <div class="player-line"><b id="hud-name">Aventureiro</b><span id="hud-level">NV. 1</span></div>
+            <div class="bar-label">VIDA <span id="hp-text">100 / 100</span></div><div class="bar"><i id="hp-bar"></i></div>
+            <div class="bar-label mana-label">ENERGIA <span id="mp-text">50 / 50</span></div><div class="bar mana"><i id="mp-bar"></i></div>
+          </div>
+        </div>
+        <div class="objective"><small>MISSÃO ATUAL</small><b id="quest-title">Primeiros passos</b><span id="quest-desc">Explore a região e derrote 3 slimes.</span><div class="quest-progress"><i id="quest-bar"></i></div></div>
+        <div class="toast" id="toast"></div>
+      </div>
+      <div class="bottom-hud">
+        <div class="quickbar" id="quickbar">
+          <button class="quick-slot selected" data-slot="0"><span>⚔</span><small>1</small></button>
+          <button class="quick-slot" data-slot="1"><span>🧪</span><small>2</small></button>
+          <button class="quick-slot" data-slot="2"><span>✦</span><small>3</small></button>
+          <button class="quick-slot" data-slot="3"><span>◈</span><small>4</small></button>
+        </div>
+        <div class="controls-hint">WASD / SETAS · ESPAÇO ATACA · E INTERAGE</div>
+        <div class="action-buttons">
+          <button id="inventory-btn" class="hud-button">▤ <span>MOCHILA</span></button>
+          <button id="map-btn" class="hud-button">⌖ <span>MAPA</span></button>
+        </div>
+      </div>
+      <div class="mobile-controls" aria-label="Controles móveis">
+        <div class="dpad">
+          <button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
+        </div>
+        <div class="mobile-actions"><button id="mobile-attack">⚔</button><button id="mobile-interact">E</button></div>
+      </div>
+    </section>
+
+    <section class="below">
+      <div class="status-chip"><span class="sun-icon" id="day-icon">☀</span><div><small>PERÍODO</small><b id="period-label">Dia tranquilo</b></div></div>
+      <div class="status-chip"><span>⌖</span><div><small>LOCALIZAÇÃO</small><b id="location-label">Pradaria de Elaria</b></div></div>
+      <div class="status-chip"><span>⚑</span><div><small>OBJETIVO</small><b id="kills-label">Slimes derrotados: 0 / 3</b></div></div>
+      <div class="status-chip"><span>◈</span><div><small>OURO</small><b id="gold-label">25</b></div></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop show" id="character-modal">
+    <div class="modal character-modal">
+      <div class="modal-kicker">CRÔNICAS DO VÉU · NOVA JORNADA</div>
+      <h1>Desperte em <em>ETERNA</em></h1>
+      <p class="modal-intro">Crie seu aventureiro. Sua linhagem é permanente: escolha com sabedoria.</p>
+      <label class="field-label" for="character-name">NOME DO PERSONAGEM</label>
+      <input id="character-name" maxlength="16" value="Viajante" placeholder="Digite seu nome">
+      <div class="section-label">ESCOLHA UMA LINHAGEM <span>UMA ÚNICA ESCOLHA</span></div>
+      <div class="class-grid" id="class-grid">
+        <button class="class-card active" data-class="Humano"><span class="class-icon">♙</span><b>Humano</b><small>Versátil e resiliente</small><i>Equilíbrio em todos os atributos</i></button>
+        <button class="class-card" data-class="Vampiro"><span class="class-icon">☾</span><b>Vampiro</b><small>Senhor da noite</small><i>Velocidade e roubo de vida</i></button>
+        <button class="class-card" data-class="Fera"><span class="class-icon">♞</span><b>Fera</b><small>Instinto selvagem</small><i>Força e resistência elevadas</i></button>
+        <button class="class-card" data-class="Demônio"><span class="class-icon">♆</span><b>Demônio</b><small>Chama do abismo</small><i>Poder mágico destrutivo</i></button>
+        <button class="class-card" data-class="Elfo"><span class="class-icon">❧</span><b>Elfo</b><small>Guardião ancestral</small><i>Precisão e energia ampliadas</i></button>
+      </div>
+      <div class="appearance-row">
+        <div><label class="field-label">APARÊNCIA</label><div class="swatches" id="swatches"><button class="swatch active" data-color="#d7a16d" style="--swatch:#d7a16d"></button><button class="swatch" data-color="#f0c8a0" style="--swatch:#f0c8a0"></button><button class="swatch" data-color="#9a6549" style="--swatch:#9a6549"></button><button class="swatch" data-color="#e4d8c2" style="--swatch:#e4d8c2"></button></div></div>
+        <div class="preview"><canvas id="preview-canvas" width="96" height="112"></canvas><small>PRÉVIA</small></div>
+      </div>
+      <button id="start-game" class="primary-btn">INICIAR JORNADA <span>→</span></button>
+      <p class="tiny-note">O progresso é salvo neste dispositivo. Protótipo inicial — multiplayer será adicionado em uma etapa futura.</p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="inventory-modal">
+    <div class="modal panel-modal">
+      <button class="close-btn" data-close="inventory-modal">×</button>
+      <div class="modal-kicker">PERTENCES DO AVENTUREIRO</div><h2>Mochila</h2>
+      <div class="inventory-top"><span id="inventory-capacity">4 / 24 espaços</span><b>◈ <span id="inventory-gold">25</span> ouro</b></div>
+      <div class="inventory-grid" id="inventory-grid"></div>
+      <div class="item-detail" id="item-detail">Selecione um item para ver seus detalhes.</div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="map-modal">
+    <div class="modal panel-modal map-panel"><button class="close-btn" data-close="map-modal">×</button><div class="modal-kicker">CARTOGRAFIA</div><h2>Terras de Elaria</h2><div class="map-preview" id="map-preview"></div><p class="muted">Explore a pradaria, encontre a vila e descubra caminhos para regiões desconhecidas.</p></div>
+  </div>
+  <div class="modal-backdrop" id="pause-modal">
+    <div class="modal panel-modal pause-panel"><div class="modal-kicker">ETERNA</div><h2>Jornada pausada</h2><p class="muted">Respire, aventureiro. O mundo espera.</p><button id="resume-btn" class="primary-btn">CONTINUAR</button><button id="save-btn" class="secondary-btn">SALVAR PROGRESSO</button></div>
+  </div>
+  <div id="night-warning" class="night-warning">☾ A NOITE SE APROXIMA — CRIATURAS ESTÃO DESPERTANDO</div>
+  <script src="game.js"></script>
+</body>
+</html>
