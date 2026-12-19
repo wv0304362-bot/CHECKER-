@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Teste GPU 3D + Texto Controlado (5MB)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #09090b; color: #f4f4f5; font-family: system-ui, sans-serif; overflow: hidden; touch-action: none; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    .hud {
+      position: fixed; top: 12px; left: 12px; right: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+      background: rgba(15, 15, 20, 0.86); border: 1px solid #333;
+      border-radius: 10px; padding: 12px; font-size: 13px;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    input[type="range"] { flex: 1; min-width: 140px; accent-color: #ef4444; }
+    button { background: #222; color: #fff; border: 1px solid #555; border-radius: 6px; padding: 6px 10px; }
+    .fps { font-weight: 700; font-variant-numeric: tabular-nums; }
+    #hiddenMarks {
+      position: fixed; left: -800vw; top: 0;
+      width: 160px; white-space: pre-wrap; word-break: break-all;
+      opacity: 0.01; pointer-events: none; font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="glcanvas"></canvas>
+  <div id="hiddenMarks" aria-hidden="true"></div>
+
+  <div class="hud">
+    <div class="row">
+      <span>Arraste para girar</span>
+      <span class="fps" id="fps">-- FPS</span>
+      <span id="kbInfo">0 / 5120 KB</span>
+    </div>
+    <div class="row">
+      <label for="steps">Passos GPU: <strong id="stepsVal">180</strong></label>
+      <input id="steps" type="range" min="48" max="360" step="12" value="180" />
+    </div>
+    <div class="row">
+      <label for="scale">Escala: <strong id="scaleVal">1.50x</strong></label>
+      <input id="scale" type="range" min="0.5" max="3.0" step="0.25" value="1.5" />
+    </div>
+    <div class="row">
+      <label for="ao">AO / Luz extra: <strong id="aoVal">4</strong></label>
+      <input id="ao" type="range" min="0" max="8" step="1" value="4" />
+    </div>
+    <div class="row">
+      <button id="addMarks">+ Bloco marks (até 5MB)</button>
+      <button id="clearMarks">Limpar texto</button>
+      <button id="pauseBtn">Pausar</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('glcanvas');
+    const gl = canvas.getContext('webgl', { antialias: false, powerPreference: 'high-performance' });
+    const hiddenMarks = document.getElementById('hiddenMarks');
+    const fpsEl = document.getElementById('fps');
+    const kbInfo = document.getElementById('kbInfo');
+    const stepsInput = document.getElementById('steps');
+    const stepsVal = document.getElementById('stepsVal');
+    const scaleInput = document.getElementById('scale');
+    const scaleVal = document.getElementById('scaleVal');
+    const aoInput = document.getElementById('ao');
+    const aoVal = document.getElementById('aoVal');
+    const addMarksBtn = document.getElementById('addMarks');
+    const clearMarksBtn = document.getElementById('clearMarks');
+    const pauseBtn = document.getElementById('pauseBtn');
+
+    const vs = `attribute vec2 aPos; void main(){ gl_Position = vec4(aPos,0.0,1.0); }`;
+    const fs = `
+      precision highp float;
+      uniform vec2 uRes; uniform float uTime; uniform vec2 uRot; uniform float uSteps; uniform float uAo;
+      mat2 rot(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }
+      float map(vec3 p){
+        p.xz *= rot(uRot.x + uTime * 0.25);
+        p.yz *= rot(uRot.y);
+        vec3 z = p; float dr = 1.0, r = 0.0, power = 7.5;
+        for(int i=0;i<9;i++){
+          r = length(z); if(r>2.0) break;
+          float theta = acos(clamp(z.z/r,-1.0,1.0));
+          float phi = atan(z.y,z.x);
+          dr = pow(r,power-1.0)*power*dr+1.0;
+          float zr = pow(r,power);
+          theta *= power; phi *= power;
+          z = zr*vec3(sin(theta)*cos(phi),sin(phi)*sin(theta),cos(theta))+p;
+        }
+        return 0.5*log(max(r,1e-4))*r/dr;
+      }
+      vec3 normal(vec3 p){
+        vec2 e = vec2(0.0015,0.0);
+        return normalize(vec3(
+          map(p+e.xyy)-map(p-e.xyy),
+          map(p+e.yxy)-map(p-e.yxy),
+          map(p+e.yyx)-map(p-e.yyx)
+        ));
+      }
+      float calcAO(vec3 pos, vec3 nor){
+        float occ = 0.0, sca = 1.0;
+        for(int i=0; i<8; i++){
+          if (float(i) >= uAo) break;
+          float h = 0.01 + 0.12 * float(i) / 7.0;
+          float d = map(pos + h * nor);
+          occ += (h - d) * sca;
+          sca *= 0.90;
+        }
+        return clamp(1.0 - 2.5 * occ, 0.0, 1.0);
+      }
+      void main(){
+        vec2 uv = (gl_FragCoord.xy - 0.5*uRes) / min(uRes.x,uRes.y);
+        vec3 ro = vec3(0.0,0.0,2.7), rd = normalize(vec3(uv,-1.4));
+        float t=0.0, hit=0.0, iter=0.0;
+        for(int i=0;i<360;i++){
+          if(float(i)>=uSteps) break;
+          vec3 p = ro + rd*t;
+          float d = map(p);
+          if(d<0.0018){ hit=1.0; iter=float(i); break; }
+          if(t>6.0) break;
+          t += d * 0.85; iter=float(i);
+        }
+        vec3 col = vec3(0.04,0.04,0.06);
+        if(hit>0.5){
+          vec3 p = ro + rd*t;
+          vec3 n = normal(p);
+          float ao = calcAO(p, n);
+          float diff = max(dot(n,normalize(vec3(1.0,1.2,1.5))),0.0);
+          col = mix(vec3(0.65,0.08,0.12), vec3(0.95,0.85,0.85), diff) * ao * (1.0 - iter/uSteps*0.4);
+        }
+        gl_FragColor = vec4(col,1.0);
+      }
+    `;
+
+    function compile(type, src){
+      const s = gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s;
+    }
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(prog); gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(prog, 'aPos');
+    gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+    const uRes = gl.getUniformLocation(prog, 'uRes');
+    const uTime = gl.getUniformLocation(prog, 'uTime');
+    const uRot = gl.getUniformLocation(prog, 'uRot');
+    const uSteps = gl.getUniformLocation(prog, 'uSteps');
+    const uAo = gl.getUniformLocation(prog, 'uAo');
+
+    let steps = 180, renderScale = 1.5, aoSamples = 4, rotX = 0, rotY = 0, dragging = false, lastX = 0, lastY = 0, paused = false;
+    const MAX_BYTES = 5 * 1024 * 1024; // teto de 5 MB
+    const chunk = 'a\u20DD\u0F62'.repeat(2500);
+    const chunkBytes = new TextEncoder().encode(chunk).length;
+    let currentBytes = 0;
+
+    function updateKb(){
+      kbInfo.textContent = `${Math.round(currentBytes / 1024)} / ${MAX_BYTES / 1024} KB`;
+    }
+    updateKb();
+
+    addMarksBtn.addEventListener('click', () => {
+      if (currentBytes >= MAX_BYTES) return;
+      const remaining = MAX_BYTES - currentBytes;
+      if (remaining >= chunkBytes) {
+        hiddenMarks.textContent += chunk;
+        currentBytes += chunkBytes;
+      } else {
+        const ratio = remaining / chunkBytes;
+        const sliceLen = Math.max(1, Math.floor(chunk.length * ratio));
+        const part = chunk.slice(0, sliceLen);
+        hiddenMarks.textContent += part;
+        currentBytes += new TextEncoder().encode(part).length;
+      }
+      updateKb();
+    });
+
+    clearMarksBtn.addEventListener('click', () => {
+      hiddenMarks.textContent = '';
+      currentBytes = 0;
+      updateKb();
+    });
+
+    function resize(){
+      const dpr = Math.min(window.devicePixelRatio || 1, 3) * renderScale;
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    window.addEventListener('resize', resize); resize();
+
+    stepsInput.addEventListener('input', () => { steps = +stepsInput.value; stepsVal.textContent = steps; });
+    scaleInput.addEventListener('input', () => { renderScale = +scaleInput.value; scaleVal.textContent = renderScale.toFixed(2)+'x'; resize(); });
+    aoInput.addEventListener('input', () => { aoSamples = +aoInput.value; aoVal.textContent = aoSamples; });
+    pauseBtn.addEventListener('click', () => { paused = !paused; pauseBtn.textContent = paused ? 'Retomar' : 'Pausar'; });
+
+    canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      rotX += (e.clientX - lastX) * 0.01; rotY += (e.clientY - lastY) * 0.01;
+      lastX = e.clientX; lastY = e.clientY;
+    });
+    window.addEventListener('pointerup', () => dragging = false);
+
+    let frames = 0, lastFps = performance.now(), start = performance.now();
+    function loop(now){
+      requestAnimationFrame(loop);
+      if (paused) return;
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.uniform1f(uTime, (now - start) * 0.001);
+      gl.uniform2f(uRot, rotX, rotY);
+      gl.uniform1f(uSteps, steps);
+      gl.uniform1f(uAo, aoSamples);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      frames++;
+      if (now - lastFps >= 500){
+        const fps = Math.round((frames * 1000) / (now - lastFps));
+        fpsEl.textContent = `${fps} FPS`;
+        fpsEl.style.color = fps >= 45 ? '#4ade80' : fps >= 20 ? '#facc15' : '#f87171';
+        frames = 0; lastFps = now;
+      }
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
