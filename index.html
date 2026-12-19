@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>GPU 3D Stress (FPS + Pausar)</title>
+  <title>GPU 3D Stress (6MB + Max)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: #09090b; color: #f4f4f5; font-family: system-ui, sans-serif; overflow: hidden; touch-action: none; }
@@ -222,18 +222,32 @@
     const uSteps = gl.getUniformLocation(prog, 'uSteps');
     const uAo = gl.getUniformLocation(prog, 'uAo');
 
-    // Ajuste inicial equilibrado para evitar tela preta; suba renderScale no código se quiser mais peso
+    // Máximo ajustado para compatibilidade entre aparelhos (suba renderScale para 3.0 se quiser forçar mais)
     const steps = 240;
-    const renderScale = 1.5;
+    const renderScale = 2.0;
     const aoSamples = 6;
+    const MAX_BYTES = 6 * 1024 * 1024; // 6 MB
 
-    // Bloco oculto controlado (~1 MB inicial para não derrubar o renderer antes de aparecer)
-    hiddenMarks.textContent = 'a\u20DD\u0F62'.repeat(120000);
+    (function fillHiddenMarks() {
+      const unit = 'a\u20DD\u0F62';
+      const unitBytes = new TextEncoder().encode(unit).length;
+      const targetUnits = Math.floor(MAX_BYTES / unitBytes);
+      const blockUnits = 40000;
+      let added = 0;
+      function stepFill() {
+        const count = Math.min(blockUnits, targetUnits - added);
+        if (count <= 0) return;
+        hiddenMarks.textContent += unit.repeat(count);
+        added += count;
+        if (added < targetUnits) setTimeout(stepFill, 0);
+      }
+      setTimeout(stepFill, 50);
+    })();
 
     let rotX = 0, rotY = 0, dragging = false, lastX = 0, lastY = 0, paused = false;
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2) * renderScale;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5) * renderScale;
       canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
       canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
       gl.viewport(0, 0, canvas.width, canvas.height);
