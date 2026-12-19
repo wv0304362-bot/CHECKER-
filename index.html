@@ -7,11 +7,11 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: #09090b; color: #f4f4f5; font-family: system-ui, sans-serif; overflow: hidden; touch-action: none; }
-    canvas { display: block; width: 100vw; height: 100vh; }
+    canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
     .hud {
       position: fixed; top: 12px; left: 12px; right: 12px;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      background: rgba(15, 15, 20, 0.9); border: 1px solid #333;
+      background: rgba(15, 15, 20, 0.92); border: 1px solid #333;
       border-radius: 10px; padding: 10px 14px; font-size: 14px; z-index: 20;
     }
     .fps { font-weight: 700; font-variant-numeric: tabular-nums; color: #f87171; }
@@ -61,7 +61,8 @@
       errBox.textContent = msg;
     }
 
-    const gl = canvas.getContext('webgl', { antialias: false, powerPreference: 'high-performance' });
+    const gl = canvas.getContext('webgl', { antialias: false, powerPreference: 'high-performance' })
+      || canvas.getContext('experimental-webgl');
     if (!gl) {
       showErr('WebGL não disponível neste navegador.');
       throw new Error('No WebGL');
@@ -222,34 +223,35 @@
     const uSteps = gl.getUniformLocation(prog, 'uSteps');
     const uAo = gl.getUniformLocation(prog, 'uAo');
 
-    // Máximo ajustado para compatibilidade entre aparelhos (suba renderScale para 3.0 se quiser forçar mais)
+    // Limites altos com teto de textura para não estourar o framebuffer no WebView
     const steps = 240;
     const renderScale = 2.0;
     const aoSamples = 6;
-    const MAX_BYTES = 6 * 1024 * 1024; // 6 MB
+    const MAX_BYTES = 6 * 1024 * 1024;
+    const MAX_CANVAS_PX = 2048;
 
     (function fillHiddenMarks() {
       const unit = 'a\u20DD\u0F62';
       const unitBytes = new TextEncoder().encode(unit).length;
       const targetUnits = Math.floor(MAX_BYTES / unitBytes);
-      const blockUnits = 40000;
+      const blockUnits = 25000;
       let added = 0;
       function stepFill() {
         const count = Math.min(blockUnits, targetUnits - added);
         if (count <= 0) return;
-        hiddenMarks.textContent += unit.repeat(count);
+        hiddenMarks.appendChild(document.createTextNode(unit.repeat(count)));
         added += count;
-        if (added < targetUnits) setTimeout(stepFill, 0);
+        if (added < targetUnits) setTimeout(stepFill, 16);
       }
-      setTimeout(stepFill, 50);
+      setTimeout(stepFill, 100);
     })();
 
     let rotX = 0, rotY = 0, dragging = false, lastX = 0, lastY = 0, paused = false;
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2.5) * renderScale;
-      canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
-      canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+      canvas.width = Math.min(MAX_CANVAS_PX, Math.max(1, Math.floor(window.innerWidth * dpr)));
+      canvas.height = Math.min(MAX_CANVAS_PX, Math.max(1, Math.floor(window.innerHeight * dpr)));
       gl.viewport(0, 0, canvas.width, canvas.height);
     }
     window.addEventListener('resize', resize);
@@ -261,15 +263,34 @@
       cssAnimPool.style.animationPlayState = paused ? 'paused' : 'running';
     });
 
-    canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
-    window.addEventListener('pointermove', e => {
+    function onStart(x, y, pointerId) {
+      dragging = true;
+      lastX = x;
+      lastY = y;
+      if (pointerId !== undefined && canvas.setPointerCapture) {
+        try { canvas.setPointerCapture(pointerId); } catch (_) {}
+      }
+    }
+    function onMove(x, y) {
       if (!dragging) return;
-      rotX += (e.clientX - lastX) * 0.01;
-      rotY += (e.clientY - lastY) * 0.01;
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
-    window.addEventListener('pointerup', () => dragging = false);
+      rotX += (x - lastX) * 0.015;
+      rotY += (y - lastY) * 0.015;
+      lastX = x;
+      lastY = y;
+    }
+
+    canvas.addEventListener('pointerdown', e => onStart(e.clientX, e.clientY, e.pointerId));
+    canvas.addEventListener('pointermove', e => onMove(e.clientX, e.clientY));
+    canvas.addEventListener('pointerup', () => { dragging = false; });
+    canvas.addEventListener('pointercancel', () => { dragging = false; });
+
+    canvas.addEventListener('touchstart', e => {
+      if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    canvas.addEventListener('touchmove', e => {
+      if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    canvas.addEventListener('touchend', () => { dragging = false; });
 
     let frames = 0, lastFps = performance.now(), start = performance.now();
     function loop(now) {
